@@ -90,7 +90,7 @@ button{font-family:inherit}
   font:800 12.5px 'Pretendard',sans-serif;letter-spacing:-.3px;
   box-shadow:0 6px 14px -8px rgba(17,17,17,.8);transition:transform .14s}
 .dice:active{transform:scale(.96)}
-.dice .e{font-size:14px;line-height:1;filter:grayscale(1) contrast(1.05) brightness(1.05)}
+.dice .e{font-size:14px;line-height:1}
 
 /* ── filters (유형 / 동네) ─────────────────────────────────── */
 .filters{margin:9px 16px 0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:2px 0}
@@ -326,7 +326,7 @@ button{font-family:inherit}
   letter-spacing:.15em;text-transform:uppercase;color:#fff;background:var(--ink);
   border-radius:99px;padding:6px 10px}
 .qhead h2{margin:9px 0 0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.7px;color:var(--ink)}
-.qhead h2 em{font-style:normal;filter:grayscale(1) contrast(1.05)}
+.qhead h2 .qemoji{width:25px;height:25px;margin-left:2px;font-size:16px;vertical-align:-2px}
 .qhead p{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted);letter-spacing:-.2px}
 .qblock{margin-top:16px}
 .qtop{display:flex;align-items:center;gap:6px;margin-bottom:7px}
@@ -338,7 +338,18 @@ button{font-family:inherit}
   border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
   font:700 11.5px 'Pretendard',sans-serif;letter-spacing:-.25px;transition:background .14s,color .14s,border-color .14s}
 .qopt:last-child:nth-child(odd){grid-column:1/-1}
-.qopt .e{font-size:14px;line-height:1;filter:grayscale(1) brightness(1.22) contrast(1.02)}
+.qemoji,.qopt .e{
+  display:inline-grid;place-items:center;flex:0 0 auto;width:22px;height:22px;
+  border-radius:7px;background:var(--emoji-bg,#fce7ed);font-size:14px;line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:0}
+.qopt[data-v="home"],.qopt[data-v="cafe"]{--emoji-bg:#ffeadb}
+.qopt[data-v="suwon"]{--emoji-bg:#dff5e3}
+.qopt[data-v="seoul"],.qopt[data-v="all"]{--emoji-bg:#dfedff}
+.qopt[data-v="food"],.qopt[data-v="bkt"]{--emoji-bg:#fff1c9}
+.qopt[data-v="drink"]{--emoji-bg:#ffe2e8}
+.qopt[data-v="act"],.qopt[data-q="b"][data-v="any"]{--emoji-bg:#eee5ff}
+.qopt[data-v="todo"],.qopt[data-q="a"][data-v="any"]{--emoji-bg:#fff1c9}
+.qgo .qemoji{margin-left:4px;vertical-align:-2px;--emoji-bg:#ffe2e8}
 .qopt.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .qopt:active{transform:scale(.985)}
 .qnote{margin:12px 0 0;padding:9px 11px;border:1px dashed #c3c6cb;border-radius:9px;background:#fbfbfc;
@@ -445,7 +456,7 @@ button{font-family:inherit}
       <input id="q" type="search" inputmode="search" placeholder="장소·동네·메모 검색" autocomplete="off">
       <button class="clear" id="clearQ" aria-label="검색어 지우기">✕</button>
     </div>
-    <button class="dice" id="dice" aria-label="랜덤으로 한 곳 추천"><span class="e">🎲</span>랜덤 추천</button>
+    <button class="dice" id="dice" aria-label="랜덤으로 한 곳 추천"><span class="e" aria-hidden="true">🎲</span>랜덤 추천</button>
   </div>
 
   <div class="quickbar">
@@ -505,12 +516,12 @@ button{font-family:inherit}
   <div class="sbody" id="quizBody">
     <div class="qhead">
       <span class="qpill">Random Pick · 3 Questions</span>
-      <h2 id="quizTitle">오늘 어떤 데이트 할까? <em>🎲</em></h2>
+      <h2 id="quizTitle">오늘 어떤 데이트 할까? <span class="qemoji" aria-hidden="true">🎲</span></h2>
       <p>3개만 콕 집으면 딱 맞는 곳에서 뽑아줄게. 그냥 아래 버튼만 눌러도 1초 만에 뽑혀.</p>
     </div>
     <div id="qblocks"></div>
     <p class="qnote" id="qnote" hidden></p>
-    <button class="qgo" id="qgo" type="button">딱 맞는 곳 0개 중 뽑기 🎲</button>
+    <button class="qgo" id="qgo" type="button"><span id="qgoText">딱 맞는 곳 0개 중 뽑기</span><span class="qemoji" aria-hidden="true">🎲</span></button>
   </div>
 </section>
 
@@ -913,17 +924,17 @@ button{font-family:inherit}
     { k: 'a', no: 'Q1', title: '어디서 데이트할까?', opts: [
       { v: 'home', e: '🏠', t: '집 데이트' },
       { v: 'suwon', e: '🌿', t: '수원' },
-      { v: 'seoul', e: '🏙️', t: '서울' },
+      { v: 'seoul', e: '🌆', t: '서울' },
       { v: 'any', e: '✨', t: '어디든 상관없어' }] },
     { k: 'b', no: 'Q2', title: '오늘 끌리는 무드는?', opts: [
-      { v: 'food', e: '🍽️', t: '맛있는 식사' },
+      { v: 'food', e: '🍝', t: '맛있는 식사' },
       { v: 'cafe', e: '☕', t: '카페 · 디저트' },
       { v: 'drink', e: '🍷', t: '술 · LP바 · 라운지' },
       { v: 'act', e: '🎨', t: '체험 · 액티비티 · 여행' },
       { v: 'any', e: '🎲', t: '아무거나' }] },
     { k: 'c', no: 'Q3', title: '어떤 후보에서 고를까?', opts: [
       { v: 'todo', e: '✨', t: '아직 안 가본 곳만' },
-      { v: 'bkt', e: '★', t: '버킷리스트 중에서' },
+      { v: 'bkt', e: '🌟', t: '버킷리스트 중에서' },
       { v: 'all', e: '🔁', t: '다녀온 곳 포함 전체' }] }
   ];
   var QUIZ = { a: 'any', b: 'any', c: 'todo' };
@@ -990,7 +1001,8 @@ button{font-family:inherit}
     sheet: document.getElementById('quiz'),
     blocks: document.getElementById('qblocks'),
     note: document.getElementById('qnote'),
-    go: document.getElementById('qgo')
+    go: document.getElementById('qgo'),
+    goText: document.getElementById('qgoText')
   };
 
   function renderQuiz(){
@@ -1002,7 +1014,7 @@ button{font-family:inherit}
       for (var j = 0; j < q.opts.length; j++) {
         var o = q.opts[j], on = QUIZ[q.k] === o.v;
         h += '<button type="button" class="qopt' + (on ? ' on' : '') + '" data-q="' + q.k + '" data-v="' + o.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-             '<span class="e">' + o.e + '</span>' + esc(o.t) + '</button>';
+             '<span class="e" aria-hidden="true">' + o.e + '</span>' + esc(o.t) + '</button>';
       }
       h += '</div></div>';
     }
@@ -1015,7 +1027,7 @@ button{font-family:inherit}
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var r = quizPool(), n = r.pool.length;
-    elQuiz.go.textContent = (r.exact ? '딱 맞는 곳 ' : '비슷한 곳 ') + n + '개 중 뽑기 🎲';
+    elQuiz.goText.textContent = (r.exact ? '딱 맞는 곳 ' : '비슷한 곳 ') + n + '개 중 뽑기';
     if (r.exact || !n) { elQuiz.note.hidden = true; }
     else {
       elQuiz.note.hidden = false;
