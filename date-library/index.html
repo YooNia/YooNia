@@ -321,6 +321,45 @@ button{font-family:inherit}
   padding:6px 10px;border-radius:8px;font:700 10.5px 'Pretendard',sans-serif;letter-spacing:-.2px}
 .delbtn.go{border-color:#111;color:#111;font-weight:800}
 
+/* ── 랜덤 추천 3단계 퀴즈 ──────────────────────────────────── */
+.sheet.quiz{z-index:62}
+.qhead{padding-right:30px}
+.qpill{display:inline-flex;align-items:center;font:700 9px/1 'JetBrains Mono',monospace;
+  letter-spacing:.15em;text-transform:uppercase;color:#fff;background:var(--ink);
+  border-radius:99px;padding:6px 10px}
+.qhead h2{margin:9px 0 0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.7px;color:var(--ink)}
+.qhead h2 em{font-style:normal;filter:grayscale(1) contrast(1.05)}
+.qhead p{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted);letter-spacing:-.2px}
+.qblock{margin-top:16px}
+.qtop{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.qno{font:700 8.5px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink);
+  border:1px solid var(--ink);border-radius:4px;padding:3px 5px}
+.qt{font:800 12.5px 'Pretendard',sans-serif;letter-spacing:-.3px;color:var(--ink)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qopt{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 10px;text-align:left;cursor:pointer;
+  border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  font:700 11.5px 'Pretendard',sans-serif;letter-spacing:-.25px;transition:background .14s,color .14s,border-color .14s}
+.qopt:last-child:nth-child(odd){grid-column:1/-1}
+.qopt .e{font-size:14px;line-height:1;filter:grayscale(1) brightness(1.22) contrast(1.02)}
+.qopt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.qopt:active{transform:scale(.985)}
+.qnote{margin:12px 0 0;padding:9px 11px;border:1px dashed #c3c6cb;border-radius:9px;background:#fbfbfc;
+  font:600 10.5px/1.55 'Pretendard',sans-serif;color:var(--muted);letter-spacing:-.2px}
+.qnote[hidden]{display:none}
+.qnote b{color:var(--ink);font-weight:800}
+.qgo{display:block;width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;cursor:pointer;
+  background:var(--ink);color:#fff;font:800 13.5px 'Pretendard',sans-serif;letter-spacing:-.3px;
+  box-shadow:0 10px 22px -14px rgba(17,17,17,.9);transition:transform .14s}
+.qgo:active{transform:scale(.99)}
+.reroll{display:flex;gap:6px;margin-top:13px}
+.rgo{flex:1;height:44px;border:0;border-radius:11px;background:var(--ink);color:#fff;cursor:pointer;
+  font:800 12.5px 'Pretendard',sans-serif;letter-spacing:-.3px;
+  box-shadow:0 8px 18px -13px rgba(17,17,17,.9);transition:transform .14s}
+.rgo:active{transform:scale(.99)}
+.rq{flex:0 0 auto;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:#fff;
+  color:var(--ink);cursor:pointer;font:800 11.5px 'Pretendard',sans-serif;letter-spacing:-.3px}
+.qsum{margin:8px 1px 0;font:600 10.5px 'Pretendard',sans-serif;color:var(--muted);letter-spacing:-.2px;text-align:center}
+
 @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .card{animation:rise .26s ease both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -458,6 +497,21 @@ button{font-family:inherit}
     <button class="addprimary" id="addSave" type="button">라이브러리에 바로 추가</button>
     <a class="addprompt" href="prompt:데이트 라이브러리에 이 링크 분류해서 추가해줘 (아래에 링크 붙여넣기)">피클에게 링크 보내서 사진·지도까지 자동 정리하기</a>
     <p class="ahint">여기서 추가하면 이 기기에 바로 저장되고 목록 맨 위에 담겨요. 링크를 열어 사진·지도 주소까지 붙이고 깃헙 페이지에도 남기려면 위 버튼으로 피클에게 링크를 보내 주세요.</p>
+  </div>
+</section>
+
+<section class="sheet quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+  <div class="grab"></div>
+  <button class="sclose" id="qclose" aria-label="닫기">✕</button>
+  <div class="sbody" id="quizBody">
+    <div class="qhead">
+      <span class="qpill">Random Pick · 3 Questions</span>
+      <h2 id="quizTitle">오늘 어떤 데이트 할까? <em>🎲</em></h2>
+      <p>3개만 콕 집으면 딱 맞는 곳에서 뽑아줄게. 그냥 아래 버튼만 눌러도 1초 만에 뽑혀.</p>
+    </div>
+    <div id="qblocks"></div>
+    <p class="qnote" id="qnote" hidden></p>
+    <button class="qgo" id="qgo" type="button">딱 맞는 곳 0개 중 뽑기 🎲</button>
   </div>
 </section>
 
@@ -709,6 +763,12 @@ button{font-family:inherit}
     if (p.s) h += '<p class="sseason">추천 시기 · ' + esc(p.s) + '</p>';
     if (p.u) h += '<a class="smap" href="' + esc(p.u) + '" target="_blank" rel="noopener">지도에서 보기 <span>↗</span></a>';
 
+    if (currentMode === 'random') {
+      h += '<div class="reroll"><button class="rgo" data-act="reroll">🎲 다른 곳 다시 뽑기</button>' +
+           '<button class="rq" data-act="requiz">조건 바꾸기</button></div>';
+      h += '<p class="qsum">' + esc(quizSummary()) + '</p>';
+    }
+
     h += '<div class="vbox' + (p.done ? ' on' : '') + '" id="vbox">';
     h += '<button class="vtoggle' + (p.done ? ' on' : '') + '" data-act="vtoggle" aria-pressed="' + (p.done ? 'true' : 'false') + '">' +
          '<span class="box">' + CHECK + '</span>' + (p.done ? '다녀온 곳' : '다녀왔어요') + '</button>';
@@ -743,11 +803,20 @@ button{font-family:inherit}
     el.sbody.scrollTop = 0;
   }
 
-  var currentMode = '';
+  var currentMode = '', lastPickId = '';
+  function markPick(id, scroll){
+    if (!id) return;
+    var c = document.querySelector('.card[data-id="' + id + '"]');
+    if (!c) return;
+    if (scroll) { try { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { c.scrollIntoView(); } }
+    c.classList.add('pick');
+    setTimeout(function(){ c.classList.remove('pick'); }, 1900);
+  }
   function openSheet(id, mode){
     var p = BY[id];
     if (!p || p.k !== 0) return;
     current = id; currentMode = mode || '';
+    lastPickId = (currentMode === 'random') ? id : '';
     fillSheet(p);
     el.sheet.classList.add('on');
     el.scrim.classList.add('on');
@@ -760,9 +829,11 @@ button{font-family:inherit}
     el.sheet.classList.remove('on');
     el.scrim.classList.remove('on');
     document.body.classList.remove('lock');
-    current = null;
+    var picked = (currentMode === 'random') ? current : '';
+    current = null; currentMode = '';
     delArm = '';
     render();
+    if (picked) markPick(picked, true);
   }
 
   // ── list events ────────────────────────────────────────────
@@ -816,19 +887,175 @@ button{font-family:inherit}
     el.q.value = ''; state.q = ''; el.clear.classList.remove('show'); el.q.focus(); render();
   });
 
-  document.getElementById('dice').addEventListener('click', function(){
-    var vis = visible();
-    var pool = vis.filter(function(p){ return !p.done; });
-    if (!pool.length) pool = vis;
-    if (!pool.length) { toast('이 필터에는 추천할 곳이 없어요'); return; }
+  // ── 랜덤 추천: 3단계 퀴즈 ──────────────────────────────────
+  var SEOUL_AREAS = ['여의도', '한남동', '성수동', '뚝섬', '북촌', '서촌', '을지로', '망원', '합정',
+                     '서울역', '압구정', '용산·이태원'];
+  // 집 데이트: 집에서 하는 것(요리·영화·보드게임·책·퍼즐…)만. 메모의 우연한 단어는 보지 않는다.
+  var HOME_RE = /요리|보드게임|보드\s*게임|퍼즐|홈파티|넷플릭스|DVD|집콕|집\s*데이트|영화\s*보|영화보|책\s*읽|독서\s*데이트/i;
+  var QUIZ_DEF = [
+    { k: 'a', no: 'Q1', title: '어디서 데이트할까?', opts: [
+      { v: 'home', e: '🏠', t: '집 데이트' },
+      { v: 'suwon', e: '🌿', t: '수원' },
+      { v: 'seoul', e: '🏙️', t: '서울' },
+      { v: 'any', e: '✨', t: '어디든 상관없어' }] },
+    { k: 'b', no: 'Q2', title: '오늘 끌리는 무드는?', opts: [
+      { v: 'food', e: '🍽️', t: '맛있는 식사' },
+      { v: 'cafe', e: '☕', t: '카페 · 디저트' },
+      { v: 'drink', e: '🍷', t: '술 · LP바 · 라운지' },
+      { v: 'act', e: '🎨', t: '체험 · 액티비티 · 여행' },
+      { v: 'any', e: '🎲', t: '아무거나' }] },
+    { k: 'c', no: 'Q3', title: '어떤 후보에서 고를까?', opts: [
+      { v: 'todo', e: '✨', t: '아직 안 가본 곳만' },
+      { v: 'bkt', e: '★', t: '버킷리스트 중에서' },
+      { v: 'all', e: '🔁', t: '다녀온 곳 포함 전체' }] }
+  ];
+  var QUIZ = { a: 'any', b: 'any', c: 'todo' };
+  var LOC_NOTE = { home: '집에서 하는 데이트 쪽에서 골랐어요', suwon: '수원 쪽에서 골랐어요', seoul: '서울 쪽에서 골랐어요' };
+
+  function isHome(p){ return p.b === '집' || HOME_RE.test(p.t + ' ' + (p.c || '')); }
+  function matchLoc(p, a){
+    if (a === 'any') return true;
+    if (a === 'home') return isHome(p);
+    if (a === 'suwon') return p.ar === '수원';
+    return SEOUL_AREAS.indexOf(p.ar) !== -1;
+  }
+  function matchMood(p, b){
+    if (b === 'any') return true;
+    if (b === 'food') return p.ty === '맛집';
+    if (b === 'cafe') return p.ty === '카페·디저트';
+    if (b === 'drink') return p.ty === '바·LP·와인' || p.ty === '호텔 라운지';
+    return p.ty === '액티비티·버킷' || p.ty === '숙소·여행';
+  }
+  function baseSet(c){
+    if (c === 'todo') return PLACES.filter(function(p){ return !p.done; });
+    if (c === 'bkt') return PLACES.filter(function(p){ return p.bk === true || p.c === '버킷리스트'; });
+    return PLACES.slice();
+  }
+  // 딱 맞는 곳 → 없으면 한 조건씩 풀어서 가장 가까운 후보
+  function quizPool(){
+    var a = QUIZ.a, b = QUIZ.b, c = QUIZ.c;
+    var base = baseSet(c);
+    var exact = base.filter(function(p){ return matchLoc(p, a) && matchMood(p, b); });
+    var pool = exact, hint = '';
+    if (!pool.length) {
+      var order = (a !== 'any') ? ['loc', 'mood'] : ['mood', 'loc'];
+      for (var i = 0; i < order.length && !pool.length; i++) {
+        if (order[i] === 'loc' && a !== 'any') {
+          pool = base.filter(function(p){ return matchLoc(p, a); });
+          hint = LOC_NOTE[a] || '';
+        } else if (order[i] === 'mood' && b !== 'any') {
+          pool = base.filter(function(p){ return matchMood(p, b); });
+          hint = '같은 무드에서 골랐어요';
+        }
+      }
+      if (!pool.length) { pool = base; hint = '후보 전체에서 골랐어요'; }
+      if (!pool.length) { pool = PLACES.slice(); hint = '전체 후보에서 골랐어요'; }
+    }
+    if (c === 'bkt') {
+      var un = pool.filter(function(p){ return !p.done; });
+      if (un.length) pool = un;
+    }
+    return { pool: pool, exact: !!exact.length, hint: hint };
+  }
+
+  function quizSummary(){
+    var bits = [];
+    for (var i = 0; i < QUIZ_DEF.length; i++) {
+      var q = QUIZ_DEF[i];
+      for (var j = 0; j < q.opts.length; j++) {
+        if (q.opts[j].v === QUIZ[q.k]) bits.push(q.opts[j].e + ' ' + q.opts[j].t);
+      }
+    }
+    return '이번 조건 · ' + bits.join(' · ');
+  }
+
+  var elQuiz = {
+    sheet: document.getElementById('quiz'),
+    blocks: document.getElementById('qblocks'),
+    note: document.getElementById('qnote'),
+    go: document.getElementById('qgo')
+  };
+
+  function renderQuiz(){
+    var h = '';
+    for (var i = 0; i < QUIZ_DEF.length; i++) {
+      var q = QUIZ_DEF[i];
+      h += '<div class="qblock" data-q="' + q.k + '"><div class="qtop">' +
+           '<span class="qno">' + q.no + '</span><span class="qt">' + esc(q.title) + '</span></div><div class="qopts">';
+      for (var j = 0; j < q.opts.length; j++) {
+        var o = q.opts[j], on = QUIZ[q.k] === o.v;
+        h += '<button type="button" class="qopt' + (on ? ' on' : '') + '" data-q="' + q.k + '" data-v="' + o.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+             '<span class="e">' + o.e + '</span>' + esc(o.t) + '</button>';
+      }
+      h += '</div></div>';
+    }
+    elQuiz.blocks.innerHTML = h;
+  }
+  function syncQuiz(){
+    Array.prototype.forEach.call(elQuiz.blocks.querySelectorAll('.qopt'), function(b){
+      var on = QUIZ[b.getAttribute('data-q')] === b.getAttribute('data-v');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var r = quizPool(), n = r.pool.length;
+    elQuiz.go.textContent = (r.exact ? '딱 맞는 곳 ' : '비슷한 곳 ') + n + '개 중 뽑기 🎲';
+    if (r.exact || !n) { elQuiz.note.hidden = true; }
+    else {
+      elQuiz.note.hidden = false;
+      elQuiz.note.innerHTML = '<b>조건에 딱 맞는 곳이 없어 비슷한 곳으로 골랐어요</b><br>' + esc(r.hint);
+    }
+  }
+  function openQuiz(){
+    renderQuiz();
+    syncQuiz();
+    elQuiz.sheet.classList.add('on');
+    el.scrim.classList.add('on');
+    document.body.classList.add('lock');
+  }
+  function closeQuiz(){
+    elQuiz.sheet.classList.remove('on');
+    if (!el.sheet.classList.contains('on') && !elAdd.sheet.classList.contains('on')) {
+      el.scrim.classList.remove('on');
+      document.body.classList.remove('lock');
+    }
+  }
+  function doPick(){
+    var r = quizPool();
+    if (!r.pool.length) { toast('조건에 맞는 곳이 없어요'); return; }
+    var pick = r.pool[Math.floor(Math.random() * r.pool.length)];
+    closeQuiz();
+    openSheet(pick.id, 'random');
+    if (!r.exact) toast('조건에 딱 맞는 곳이 없어 비슷한 곳으로 골랐어요');
+  }
+  function rerollCurrent(){
+    if (!current) return;
+    var r = quizPool();
+    var pool = r.pool.filter(function(p){ return p.id !== current; });
+    if (!pool.length) { toast('조건에 맞는 다른 곳이 없어요 · 조건을 바꿔볼까요?'); return; }
     var pick = pool[Math.floor(Math.random() * pool.length)];
     openSheet(pick.id, 'random');
+    if (!r.exact) toast('조건에 딱 맞는 곳이 없어 비슷한 곳으로 골랐어요');
+  }
+
+  elQuiz.blocks.addEventListener('click', function(e){
+    var b = e.target.closest('.qopt');
+    if (!b) return;
+    QUIZ[b.getAttribute('data-q')] = b.getAttribute('data-v');
+    syncQuiz();
   });
+  elQuiz.go.addEventListener('click', doPick);
+  document.getElementById('qclose').addEventListener('click', closeQuiz);
+
+  document.getElementById('dice').addEventListener('click', openQuiz);
 
   // ── sheet events ──────────────────────────────────────────
   el.sbody.addEventListener('click', function(e){
     var close = e.target.closest('[data-act="close"]');
     if (close) { closeSheet(); return; }
+    var rr = e.target.closest('[data-act="reroll"]');
+    if (rr) { rerollCurrent(); return; }
+    var rq = e.target.closest('[data-act="requiz"]');
+    if (rq) { closeSheet(); openQuiz(); return; }
     var vt = e.target.closest('[data-act="vtoggle"]');
     if (vt && current) {
       var p = BY[current];
@@ -914,9 +1141,9 @@ button{font-family:inherit}
     toast('목록에서 뺐어요');
   }
 
-  el.scrim.addEventListener('click', function(){ closeSheet(); closeAdd(); });
+  el.scrim.addEventListener('click', function(){ closeSheet(); closeAdd(); closeQuiz(); });
   document.getElementById('sclose').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (current) closeSheet(); closeAdd(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeQuiz(); if (current) closeSheet(); closeAdd(); } });
   window.addEventListener('resize', function(){
     if (current && window.innerWidth >= 680) el.sbody.scrollTop = Math.min(el.sbody.scrollTop, 0);
   });
