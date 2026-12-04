@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="우리다운 결혼식이 시작되는 곳. 여덟 번의 선택으로 둘의 취향과 예산에 맞는 웨딩홀을 찾아보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yoonia.github.io/YooNia/wed-ever/">
+  <meta property="og:title" content="Wed ever">
+  <meta property="og:description" content="우리다운 결혼식이 시작되는 곳. 취향 8라운드, 예상 견적, 커플 비교.">
+  <meta property="og:image" content="https://yoonia.github.io/YooNia/wed-ever/share-card.png?v=4">
+  <title>Wed ever</title>
+  <link rel="icon" href="./wed-ever-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script src="./config.js" defer></script>
+  <script src="./engine.js" defer></script>
+  <script src="./venue-media.js" defer></script>
+  <script src="./app.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <button class="wordmark" type="button" data-action="home" aria-label="처음 화면으로">
+        <span class="brand-symbol" aria-hidden="true">∞</span>
+        <span>Wed ever<small>WEDDING VENUE TOURNAMENT</small></span>
+      </button>
+      <span class="mast-label">Whenever. Wherever.</span>
+    </div>
+  </header>
+  <main id="main-content" class="frame" tabindex="-1">
+    <div id="app" aria-busy="true"><p class="loading">홀 데이터를 불러오는 중이에요…</p></div>
+  </main>
+  <footer class="frame footer">공개된 시설·가격 정보를 참고한 비교 도구예요. 실제 계약 조건은 식장에 확인해 주세요.</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="frame">이 앱은 JavaScript가 켜져 있어야 실행할 수 있어요.</p></noscript>
+</body>
+</html>

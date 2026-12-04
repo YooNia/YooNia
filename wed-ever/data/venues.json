@@ -1,0 +1,914 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedOn": "2026-12-04",
+  "venues": [
+    {
+      "id": "the-chapel-nonhyeon-lamer",
+      "venueId": "the-chapel-nonhyeon",
+      "name": "더채플앳논현",
+      "hallName": "라메르홀",
+      "region": "강남·서초",
+      "areaDetail": "서울 강남구 논현동",
+      "address": "서울 강남구 논현로 549",
+      "darkOrBright": null,
+      "mealType": "buffet",
+      "ceremonyType": "separate",
+      "mood": null,
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": "multiple",
+      "intervalMinutes": 90,
+      "seatedCapacity": 180,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": null,
+      "parkingInfo": null,
+      "pros": [
+        "5층 라메르홀과 6층 라포레홀을 구분해 비교할 수 있어요."
+      ],
+      "cons": [
+        "단독홀 필수 조건에는 해당하지 않아요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0139",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 130000,
+            "max": 130000
+          },
+          "rentalFeeRange": {
+            "min": 13000000,
+            "max": 13000000
+          },
+          "flowerFeeRange": null,
+          "flowerIncludedInRental": true,
+          "productionFeeRange": null,
+          "productionIncludedInRental": true,
+          "drinksIncludedInMeal": true,
+          "taxIncluded": null,
+          "minGuarantee": 300,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://thechapel.co.kr/home/index",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "hallOperation"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0139",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "address",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "the-convention-yeongdeungpo-dynasty",
+      "venueId": "the-convention-yeongdeungpo",
+      "name": "더컨벤션 영등포",
+      "hallName": "다이너스티홀",
+      "region": "여의도·영등포",
+      "areaDetail": "서울 영등포구",
+      "address": "서울 영등포구 국회대로38길 2",
+      "darkOrBright": "dark",
+      "mealType": "buffet",
+      "ceremonyType": "separate",
+      "mood": "grand",
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": "multiple",
+      "intervalMinutes": 80,
+      "seatedCapacity": 200,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": {
+        "name": "영등포구청역",
+        "walkMinutes": 3,
+        "notes": "공식 안내: 4번 출구 기준."
+      },
+      "parkingInfo": {
+        "spaces": null,
+        "freeMinutes": null,
+        "notes": "건물 지하 주차 및 외부 주차장 안내가 있어요."
+      },
+      "pros": [
+        "높은 층고와 약 22m 버진로드가 공개돼 있어요."
+      ],
+      "cons": [
+        "표시된 80분 간격은 90분 이상 조건에 미달해요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0146",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 90000,
+            "max": 90000
+          },
+          "rentalFeeRange": {
+            "min": 8500000,
+            "max": 8500000
+          },
+          "flowerFeeRange": null,
+          "flowerIncludedInRental": true,
+          "productionFeeRange": null,
+          "productionIncludedInRental": null,
+          "drinksIncludedInMeal": true,
+          "taxIncluded": null,
+          "minGuarantee": 300,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://ydp.theconvention.co.kr/",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "stationInfo",
+            "parkingInfo"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0146",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "darkOrBright",
+            "hallOperation",
+            "mood",
+            "address",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "novotel-suwon-champagne",
+      "venueId": "novotel-suwon",
+      "name": "노보텔 앰배서더 수원",
+      "hallName": "샴페인홀",
+      "region": "수원·경기남부",
+      "areaDetail": "경기 수원시 팔달구",
+      "address": "경기 수원시 팔달구 덕영대로 902",
+      "darkOrBright": null,
+      "mealType": "course",
+      "ceremonyType": "simultaneous",
+      "mood": null,
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 180,
+      "seatedCapacity": 330,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": {
+        "name": "수원역",
+        "walkMinutes": null,
+        "notes": "플랫폼 안내: 역사와 연결."
+      },
+      "parkingInfo": null,
+      "pros": [
+        "수원역 접근성이 좋아요."
+      ],
+      "cons": [
+        "호텔이 공개한 극장식 700석은 예식 착석 수와 달라요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0082",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 79000,
+            "max": 129000
+          },
+          "rentalFeeRange": {
+            "min": 6600000,
+            "max": 6600000
+          },
+          "flowerFeeRange": {
+            "min": 6600000,
+            "max": 6600000
+          },
+          "flowerIncludedInRental": false,
+          "productionFeeRange": null,
+          "productionIncludedInRental": null,
+          "drinksIncludedInMeal": false,
+          "taxIncluded": null,
+          "minGuarantee": 250,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://m.ambatel.com/novotel/suwon/ko/weddingView.do?wedding_contents_seq=27",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0082",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "stationInfo",
+            "address",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "doubletree-pangyo-garden",
+      "venueId": "doubletree-pangyo",
+      "name": "더블트리 바이 힐튼 서울 판교",
+      "hallName": "더 가든",
+      "region": "분당·판교",
+      "areaDetail": "경기 성남시 분당구",
+      "address": null,
+      "darkOrBright": "bright",
+      "mealType": null,
+      "ceremonyType": null,
+      "mood": "garden_house_modern",
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": null,
+      "seatedCapacity": null,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": null,
+      "parkingInfo": null,
+      "pros": [
+        "야외 잔디 예식 공간이에요."
+      ],
+      "cons": [
+        "최대 250명은 공식 수용 수치이며 보증인원이 아니에요.",
+        "기상에 따른 실내 대체 공간을 상담할 때 확인하세요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://www.hilton.com/ko/hotels/selsedi-doubletree-seoul-pangyo/events/weddings/",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "darkOrBright",
+            "mood"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        }
+      ]
+    },
+    {
+      "id": "gravity-pangyo-space-ballroom",
+      "venueId": "gravity-pangyo",
+      "name": "그래비티 조선 서울 판교",
+      "hallName": "스페이스 볼룸",
+      "region": "분당·판교",
+      "areaDetail": "경기 성남시 분당구 판교",
+      "address": null,
+      "darkOrBright": null,
+      "mealType": "course",
+      "ceremonyType": "simultaneous",
+      "mood": null,
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 360,
+      "seatedCapacity": 180,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": {
+        "name": "판교역",
+        "walkMinutes": 2,
+        "notes": "플랫폼 안내 기준."
+      },
+      "parkingInfo": null,
+      "pros": [
+        "플랫폼에 비교적 작은 보증인원의 예시가 공개돼 있어요."
+      ],
+      "cons": [
+        "꽃장식과 필수 연출비가 대관료와 별도예요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0058",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 110000,
+            "max": 130000
+          },
+          "rentalFeeRange": {
+            "min": 13000000,
+            "max": 13000000
+          },
+          "flowerFeeRange": {
+            "min": 6500000,
+            "max": 6500000
+          },
+          "flowerIncludedInRental": false,
+          "productionFeeRange": {
+            "min": 5170000,
+            "max": 5170000
+          },
+          "productionIncludedInRental": false,
+          "drinksIncludedInMeal": false,
+          "taxIncluded": null,
+          "minGuarantee": 50,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://grp.josunhotel.com/meeting/wedding.do",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "official_venue",
+          "url": "https://grp.josunhotel.com/meeting/Spacballroom.do",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "hallName"
+          ],
+          "notes": null
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0058",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "stationInfo",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "signiel-seoul-grand-ballroom",
+      "venueId": "signiel-seoul",
+      "name": "시그니엘 서울",
+      "hallName": "그랜드 볼룸",
+      "region": "성수·송파·잠실",
+      "areaDetail": "서울 송파구 잠실",
+      "address": null,
+      "darkOrBright": null,
+      "mealType": "course",
+      "ceremonyType": "both",
+      "mood": "grand",
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 300,
+      "seatedCapacity": 200,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": null,
+      "parkingInfo": null,
+      "pros": [
+        "공식 안내 기준 8m 층고, 약 27m 버진로드와 전망이 특징이에요."
+      ],
+      "cons": [
+        "기본 대관료 외 필수 연출비와 꽃장식 비용이 표기돼 있어요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0327",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 200000,
+            "max": 320000
+          },
+          "rentalFeeRange": {
+            "min": 6500000,
+            "max": 6500000
+          },
+          "flowerFeeRange": {
+            "min": 28000000,
+            "max": 28000000
+          },
+          "flowerIncludedInRental": false,
+          "productionFeeRange": {
+            "min": 5500000,
+            "max": 5500000
+          },
+          "productionIncludedInRental": false,
+          "drinksIncludedInMeal": false,
+          "taxIncluded": null,
+          "minGuarantee": 150,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://app.lottehotel.com/seoul-signiel/ko/wedding-convention/hotel-wedding/signiel-wedding",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "mood"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0327",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "four-seasons-seoul-grand-ballroom",
+      "venueId": "four-seasons-seoul",
+      "name": "포시즌스 호텔 서울",
+      "hallName": "그랜드 볼룸",
+      "region": "종로·중구",
+      "areaDetail": "서울 종로구 광화문",
+      "address": null,
+      "darkOrBright": "bright",
+      "mealType": "course",
+      "ceremonyType": "simultaneous",
+      "mood": "grand",
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 360,
+      "seatedCapacity": 400,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": null,
+      "parkingInfo": null,
+      "pros": [
+        "공식 안내에 자연광과 샹들리에가 모두 명시돼 있어요."
+      ],
+      "cons": [
+        "플랫폼의 대관료 없음은 연출비와 꽃장식까지 무료라는 뜻이 아니에요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0497",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 180000,
+            "max": 180000
+          },
+          "rentalFeeRange": {
+            "min": 0,
+            "max": 0
+          },
+          "flowerFeeRange": {
+            "min": 18000000,
+            "max": 18000000
+          },
+          "flowerIncludedInRental": false,
+          "productionFeeRange": {
+            "min": 4500000,
+            "max": 4500000
+          },
+          "productionIncludedInRental": false,
+          "drinksIncludedInMeal": false,
+          "taxIncluded": null,
+          "minGuarantee": 250,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://www.fourseasons.com/kr/seoul/weddings/venues/function-rooms/third-floor/grand_ballroom/",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "darkOrBright",
+            "mood"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0497",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "the-grand-lotte-seoul-crystal",
+      "venueId": "the-grand-lotte-seoul",
+      "name": "더그랜드롯데 서울",
+      "hallName": "크리스탈볼룸",
+      "region": "종로·중구",
+      "areaDetail": "서울 중구 소공동",
+      "address": null,
+      "darkOrBright": null,
+      "mealType": "course",
+      "ceremonyType": "simultaneous",
+      "mood": "grand",
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 300,
+      "seatedCapacity": 550,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": {
+        "name": "을지로입구역",
+        "walkMinutes": null,
+        "notes": "플랫폼에 인근 역으로 표기."
+      },
+      "parkingInfo": null,
+      "pros": [
+        "대형 볼룸 예식을 비교하기 좋은 후보예요."
+      ],
+      "cons": [
+        "공식 추천 인원과 플랫폼 착석 표기가 다르므로 좌석 배치를 확인하세요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0186",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 165000,
+            "max": 250000
+          },
+          "rentalFeeRange": {
+            "min": 0,
+            "max": 0
+          },
+          "flowerFeeRange": {
+            "min": 16500000,
+            "max": 16500000
+          },
+          "flowerIncludedInRental": false,
+          "productionFeeRange": {
+            "min": 6600000,
+            "max": 6600000
+          },
+          "productionIncludedInRental": false,
+          "drinksIncludedInMeal": false,
+          "taxIncluded": null,
+          "minGuarantee": 300,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://app.lottehotel.com/seoul-grand/ko/wedding-convention/hotel-wedding/crystal-ballroom",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "mood"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0186",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "stationInfo",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "apelgamo-banpo-chapel",
+      "venueId": "apelgamo-banpo",
+      "name": "아펠가모 반포",
+      "hallName": "채플홀",
+      "region": "강남·서초",
+      "areaDetail": "서울 서초구 반포",
+      "address": null,
+      "darkOrBright": null,
+      "mealType": "buffet",
+      "ceremonyType": "separate",
+      "mood": null,
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 90,
+      "seatedCapacity": 160,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": null,
+      "parkingInfo": {
+        "spaces": 200,
+        "freeMinutes": null,
+        "notes": "플랫폼 표기 차량 수로 예식별 배정은 확인 필요."
+      },
+      "pros": [
+        "채플 예식과 뷔페를 원할 때 비교하기 좋은 후보예요."
+      ],
+      "cons": [
+        "최소 보증인원과 홀 착석 인원이 서로 달라요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0344",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 110000,
+            "max": 110000
+          },
+          "rentalFeeRange": {
+            "min": 11000000,
+            "max": 11000000
+          },
+          "flowerFeeRange": null,
+          "flowerIncludedInRental": true,
+          "productionFeeRange": null,
+          "productionIncludedInRental": null,
+          "drinksIncludedInMeal": true,
+          "taxIncluded": null,
+          "minGuarantee": 300,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://apelgamo.com/home/index",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0344",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "seatedCapacity",
+            "parkingInfo",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "fairmont-seoul-grand-ballroom",
+      "venueId": "fairmont-seoul",
+      "name": "페어몬트 앰배서더 서울",
+      "hallName": "그랜드 볼룸",
+      "region": "여의도·영등포",
+      "areaDetail": "서울 영등포구 여의도",
+      "address": null,
+      "darkOrBright": null,
+      "mealType": "course",
+      "ceremonyType": "simultaneous",
+      "mood": "grand",
+      "aisleStyle": null,
+      "floralStyle": null,
+      "journeyStrength": null,
+      "signatureEmphasis": null,
+      "hallOperation": null,
+      "intervalMinutes": 240,
+      "seatedCapacity": 340,
+      "minGuarantee": null,
+      "maxGuarantee": null,
+      "stationInfo": {
+        "name": "여의나루역",
+        "walkMinutes": 6,
+        "notes": "공식 5~6분 범위의 상단. 여의도역도 이용 가능."
+      },
+      "parkingInfo": {
+        "spaces": 195,
+        "freeMinutes": null,
+        "notes": "호텔 주차장 전체 규모. 예식 하객 배정과는 다를 수 있어요."
+      },
+      "pros": [
+        "공식 웨딩 안내의 340명 규모와 플랫폼 착석값이 일치해요."
+      ],
+      "cons": [
+        "연출·꽃장식이 별도이고 음주류는 실비예요."
+      ],
+      "imageUrl": null,
+      "imageRights": null,
+      "priceObservations": [
+        {
+          "kind": "platform_listing",
+          "sourceUrl": "https://www.directwedding.co.kr/weddinghall/hall0487",
+          "observedOn": "2026-12-04",
+          "applicableWeddingDate": null,
+          "mealPriceRange": {
+            "min": 150000,
+            "max": 185000
+          },
+          "rentalFeeRange": {
+            "min": 0,
+            "max": 0
+          },
+          "flowerFeeRange": {
+            "min": 18000000,
+            "max": 18000000
+          },
+          "flowerIncludedInRental": false,
+          "productionFeeRange": {
+            "min": 7800000,
+            "max": 7800000
+          },
+          "productionIncludedInRental": false,
+          "drinksIncludedInMeal": false,
+          "taxIncluded": null,
+          "minGuarantee": 200,
+          "maxGuarantee": null,
+          "notes": "표시가와 표기 최소보증인원입니다. 날짜별 적용, 세금, 음주류 실비 및 패키지 범위는 상담 필요."
+        }
+      ],
+      "sources": [
+        {
+          "type": "official_venue",
+          "url": "https://www.fairmont.com/en/hotels/seoul/fairmont-ambassador-seoul/weddings.html",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "name",
+            "hallName",
+            "region",
+            "areaDetail",
+            "mood",
+            "seatedCapacity"
+          ],
+          "notes": "업체 공식 웨딩·시설 안내. 장소와 홀 식별에 사용."
+        },
+        {
+          "type": "official_venue",
+          "url": "https://www.fairmont.com/en/hotels/seoul/fairmont-ambassador-seoul/location-contact.html",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "stationInfo",
+            "parkingInfo"
+          ],
+          "notes": null
+        },
+        {
+          "type": "platform",
+          "url": "https://www.directwedding.co.kr/weddinghall/hall0487",
+          "checkedOn": "2026-12-04",
+          "fields": [
+            "mealType",
+            "ceremonyType",
+            "intervalMinutes",
+            "priceObservations"
+          ],
+          "notes": "홀별 공개 정보. 표시 시점에 확인한 값이며, 계약 또는 현재 타임 확정가는 아닙니다."
+        }
+      ]
+    }
+  ]
+}

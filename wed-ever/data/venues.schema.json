@@ -1,0 +1,630 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wedding Venue Tournament Dataset v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "generatedOn": {
+      "type": "string",
+      "format": "date"
+    },
+    "venues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/venue"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "generatedOn",
+    "venues"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "venue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "venueId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hallName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "enum": [
+            "강남·서초",
+            "여의도·영등포",
+            "종로·중구",
+            "성수·송파·잠실",
+            "수원·경기남부",
+            "분당·판교",
+            "기타"
+          ]
+        },
+        "areaDetail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "darkOrBright": {
+          "enum": [
+            "dark",
+            "bright",
+            "both",
+            null
+          ]
+        },
+        "mealType": {
+          "enum": [
+            "buffet",
+            "course",
+            "both",
+            null
+          ]
+        },
+        "ceremonyType": {
+          "enum": [
+            "separate",
+            "simultaneous",
+            "both",
+            null
+          ]
+        },
+        "mood": {
+          "enum": [
+            "grand",
+            "garden_house_modern",
+            "both",
+            null
+          ]
+        },
+        "aisleStyle": {
+          "enum": [
+            "long_raised",
+            "low_close",
+            "both",
+            null
+          ]
+        },
+        "floralStyle": {
+          "enum": [
+            "lush_fresh",
+            "minimal_modern",
+            "both",
+            null
+          ]
+        },
+        "journeyStrength": {
+          "enum": [
+            "access",
+            "view_design",
+            "both",
+            null
+          ]
+        },
+        "signatureEmphasis": {
+          "enum": [
+            "food_value",
+            "photogenic",
+            "both",
+            null
+          ]
+        },
+        "hallOperation": {
+          "enum": [
+            "single",
+            "multiple",
+            null
+          ]
+        },
+        "intervalMinutes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seatedCapacity": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minGuarantee": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxGuarantee": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stationInfo": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "walkMinutes": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "notes": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "walkMinutes",
+                "notes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parkingInfo": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "spaces": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "freeMinutes": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "notes": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "spaces",
+                "freeMinutes",
+                "notes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pros": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "imageUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imageRights": {
+          "anyOf": [
+            {
+              "enum": [
+                "owned",
+                "licensed",
+                "permission_granted"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "priceObservations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/price"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "venueId",
+        "name",
+        "hallName",
+        "region",
+        "areaDetail",
+        "address",
+        "darkOrBright",
+        "mealType",
+        "ceremonyType",
+        "mood",
+        "aisleStyle",
+        "floralStyle",
+        "journeyStrength",
+        "signatureEmphasis",
+        "hallOperation",
+        "intervalMinutes",
+        "seatedCapacity",
+        "minGuarantee",
+        "maxGuarantee",
+        "stationInfo",
+        "parkingInfo",
+        "pros",
+        "cons",
+        "imageUrl",
+        "imageRights",
+        "priceObservations",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "imageUrl": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "imageRights": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "imageRights": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "official_venue",
+            "official_disclosure",
+            "platform",
+            "editorial_assessment"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "checkedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "url",
+        "checkedOn",
+        "fields",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "price": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "official_list",
+            "platform_listing",
+            "approved_anonymous_quote"
+          ]
+        },
+        "sourceUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "applicableWeddingDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mealPriceRange": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rentalFeeRange": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flowerFeeRange": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flowerIncludedInRental": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "taxIncluded": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "minGuarantee": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxGuarantee": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "productionFeeRange": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "productionIncludedInRental": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        },
+        "drinksIncludedInMeal": {
+          "enum": [
+            true,
+            false,
+            null
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "sourceUrl",
+        "observedOn",
+        "applicableWeddingDate",
+        "mealPriceRange",
+        "rentalFeeRange",
+        "flowerFeeRange",
+        "flowerIncludedInRental",
+        "taxIncluded",
+        "minGuarantee",
+        "maxGuarantee",
+        "notes",
+        "productionFeeRange",
+        "productionIncludedInRental",
+        "drinksIncludedInMeal"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
