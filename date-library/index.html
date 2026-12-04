@@ -134,22 +134,31 @@ button{font-family:inherit}
   background:#eeeef1;border:1px solid #edeef1;display:block}
 .th img{position:absolute;top:0;left:0;width:600%;height:100%;object-fit:cover;object-position:left center;
   transform:translateX(calc(var(--k,0) * -16.66667%))}
-.card.done .th img{filter:grayscale(65%) contrast(.92);opacity:.78}
+.card.done .th img{filter:grayscale(100%);opacity:.55}
 .th.ph{display:grid;place-items:center;background:#f2f3f5;border:1px solid #e9eaee}
 .th.ph>b{font:900 9px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:#b9bcc2}
 
-/* ── 다녀온 곳 도장 (솔드아웃 스탬프) ─────────────────────── */
-.stamp{position:absolute;left:50%;top:50%;z-index:2;display:flex;flex-direction:column;
-  align-items:center;gap:1px;transform:translate(-50%,-50%) rotate(-11deg);
-  padding:3px 6px 2px;border:2px solid #111;border-radius:3px;
-  background:rgba(255,255,255,.55);color:#111;pointer-events:none;
-  mix-blend-mode:multiply;box-shadow:0 0 0 .5px rgba(17,17,17,.22)}
-.stamp::before{content:'';position:absolute;inset:1px;border:1px solid #111;border-radius:1px;opacity:.75}
-.stamp b{font:900 9.5px/1 'Pretendard',sans-serif;letter-spacing:.05em;text-indent:.05em;white-space:nowrap}
-.stamp i{font:700 4.5px/1 'JetBrains Mono',monospace;letter-spacing:.1em;font-style:normal;opacity:.72;white-space:nowrap}
-.card.done .cmain{opacity:.94}
+/* ── 다녀온 곳 도장 (COMPLETE 스탬프) ─────────────────────── */
+.stamp{position:absolute;left:50%;top:50%;z-index:3;display:flex;align-items:center;justify-content:center;
+  transform:translate(-50%,-50%) rotate(-12deg);
+  padding:4px 6px;border:2.5px solid #111;border-radius:2px;
+  background:rgba(255,255,255,.9);color:#111;pointer-events:none;
+  font:900 12.5px/1 'Pretendard',sans-serif;letter-spacing:.1em;text-indent:.1em;white-space:nowrap;
+  box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3px rgba(17,17,17,.16),0 10px 20px -10px rgba(0,0,0,.45)}
+.stamp::after{content:'';position:absolute;inset:1.5px;border:1px solid rgba(17,17,17,.8);border-radius:1px}
+.card.done .cmain{opacity:.92}
 .card:active{border-color:#b9bcc2}
-.card.done{background:#fbfbfc}
+.card.done{background:#f3f4f6;border-color:#e2e4e8;box-shadow:none}
+.card.done h3{color:#6b7280}
+.card.done .memo{color:#9ca3af}
+.card.done .ty{color:#6b7280;border-color:#c9ccd2;background:transparent}
+.card.done .ar{color:#9ca3af;border-color:#dfe1e5}
+.card.done .bkt{background:#8b8f96}
+.card.done .map{color:#9ca3af}
+.card.done .map span{color:#b3b7bd}
+.card.done .chk{background:transparent;border-color:#d3d6db;color:#6b7280}
+.card.done .chk.on{background:#6b7280;border-color:#6b7280;color:#fff}
+.card.done .th{border-color:#e1e3e7}
 .card.pick{border-color:var(--ink);box-shadow:0 0 0 2px rgba(17,17,17,.08)}
 .meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .ty{font:800 9.5px 'Pretendard',sans-serif;letter-spacing:-.2px;color:var(--ink2);background:#fff;
@@ -221,10 +230,9 @@ button{font-family:inherit}
 .sphoto{position:relative;margin:0 0 13px;border-radius:14px;overflow:hidden;background:#eeeef1;aspect-ratio:3/2}
 .sphoto img{position:absolute;top:0;left:0;width:600%;height:100%;object-fit:cover;object-position:left center;
   transform:translateX(calc(var(--k,0) * -16.66667%))}
-.sphoto img.gs{filter:grayscale(65%) contrast(.92);opacity:.78}
-.sphoto .stamp{padding:6px 12px 5px}
-.sphoto .stamp b{font-size:15px}
-.sphoto .stamp i{font-size:6.5px;letter-spacing:.16em}
+.sphoto img.gs{filter:grayscale(100%);opacity:.55}
+.sphoto .stamp{padding:7px 12px;border-width:4px;font-size:24px;letter-spacing:.12em;text-indent:.12em}
+.sphoto .stamp::after{inset:2.5px;border-width:1.5px}
 .sheet h2{margin:8px 0 0;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.6px}
 .smemo{margin:7px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.2px}
 .smap{display:inline-flex;align-items:center;gap:5px;margin-top:10px;text-decoration:none;
@@ -263,11 +271,11 @@ button{font-family:inherit}
   border-right:1px solid var(--line2);padding-right:8px;margin-top:1px}
 .rec .rbody{min-width:0;flex:1}
 .rec .rt{display:block;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.35}
-.rec .rmeta{display:block;margin-top:2px;font:600 9.5px 'Pretendard',sans-serif;color:var(--faint);letter-spacing:-.1px}
+.rec .rmeta{display:block;margin-top:0;font:600 9.5px 'Pretendard',sans-serif;color:var(--faint);letter-spacing:-.1px}
+.rec .rline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.rec .rline .rmeta{margin-top:0}
 .rec .rmemo{display:none;margin-top:5px;font-size:11px;line-height:1.55;color:var(--muted);letter-spacing:-.2px}
-.rec.open .rmemo{display:block}
-.rec.course .rmemo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rec.course.open .rmemo{display:block}
+.rec.place .rmemo{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .rec.place{border-style:dashed}
 .rec.place .rt::after{content:' ↗';color:var(--faint);font-size:10px}
 
@@ -355,9 +363,8 @@ button{font-family:inherit}
   .card{flex-direction:column-reverse;padding:9px 9px 11px;gap:9px}
   .cmain{padding:0 4px}
   .th{flex:none;width:100%;height:auto;aspect-ratio:3/2;border-radius:10px}
-  .stamp{padding:5px 10px 4px}
-  .stamp b{font-size:14px}
-  .stamp i{font-size:6px;letter-spacing:.14em}
+  .stamp{font-size:25px;padding:8px 14px;border-width:4px}
+  .stamp::after{inset:2.5px;border-width:1.5px}
   .card h3{font-size:15px}
 }
 </style>
@@ -368,12 +375,12 @@ button{font-family:inherit}
 
 <header class="hero">
   <div class="hero-in">
-    <span class="pill">Date Archive · 2026</span>
+    <span class="pill">Date Archive</span>
     <div class="say">
       <span class="q">오늘 우리 어디 갈까?</span>
       <span class="s" id="bubbleSub">둘이서 <b>0</b>곳 다녀왔어</span>
     </div>
-    <img class="puppy" src="hero-puppy.png" alt="우리를 기다리는 강아지 두 마리" width="520" height="413">
+    <img class="puppy" src="hero-puppy.png" alt="나란히 앉아 하트를 함께 든 강아지 두 마리" width="560" height="359">
     <h1>우리의 데이트 라이브러리</h1>
     <div class="prog">
       <div class="progrow">
@@ -416,7 +423,7 @@ button{font-family:inherit}
 
   <div class="pagefoot">
     <a class="plink" href="prompt:데이트 라이브러리에 새 장소 추가해줘">새 장소 추가 요청</a>
-    <p class="credit">노션 ‘데이트 장소 발굴’ 19개 페이지 · 커플 버킷 리스트 · 데이트 코스 아이디어 139개.<br>
+    <p class="credit">노션 ‘데이트 장소 발굴’ 19개 페이지 · 커플 버킷 리스트.<br>
     체크한 곳·날짜·후기와 링크로 직접 추가한 장소는 저장되어 다시 열어도 그대로예요.</p>
   </div>
 </div>
@@ -543,7 +550,7 @@ button{font-family:inherit}
   var current = null, toastTimer = null, qTimer = null, revTimer = null, delArm = '';
 
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.6l5 5L20 6.4"/></svg>';
-  var STAMP = '<span class="stamp"><b>다녀옴</b><i>VISITED ✓</i></span>';
+  var STAMP = '<span class="stamp" aria-label="COMPLETE">COMPLETE</span>';
 
   function toast(msg){
     el.toast.textContent = msg;
@@ -586,7 +593,7 @@ button{font-family:inherit}
       if (key === 'ty') {
         var bn = 0;
         for (var b = 0; b < PLACES.length; b++) if (PLACES[b].c === '버킷리스트') bn++;
-        html += '<button class="chip star" data-k="ty" data-v="__bkt">★ 버킷리스트만<span class="c">' + bn + '</span></button>';
+        html += '<button class="chip star" data-k="ty" data-v="__bkt">★ 버킷리스트<span class="c">' + bn + '</span></button>';
       }
       for (var i = 0; i < heads.length; i++) {
         var h = heads[i], n = 0;
@@ -594,7 +601,8 @@ button{font-family:inherit}
           if (key === 'ty' ? PLACES[j].ty === h : PLACES[j].ar === h) n++;
         }
         if (!n) continue;
-        html += '<button class="chip" data-k="' + key + '" data-v="' + esc(h) + '">' + esc(h) + '<span class="c">' + n + '</span></button>';
+        var lab = key === 'ty' ? tyLabel(h) : h;
+        html += '<button class="chip" data-k="' + key + '" data-v="' + esc(h) + '">' + esc(lab) + '<span class="c">' + n + '</span></button>';
       }
       box.innerHTML = html;
     }
@@ -669,49 +677,25 @@ button{font-family:inherit}
     el.list.innerHTML = out;
   }
 
-  // ── 추천: 코스 2 + 같은 동네 장소 2 ───────────────────────────
-  function ioLabel(io){ return io === 'out' ? '야외' : (io === 'in' ? '실내' : '실내·야외'); }
-
-  function recommend(p){
-    var px = p.x || [], pio = p.io || 'mix';
-    var scored = [];
-    for (var i = 0; i < ITEMS.length; i++) {
-      var z = ITEMS[i];
-      if (z.k !== 1) continue;
-      var s = 0;
-      for (var a = 0; a < z.v.length; a++) if (px.indexOf(z.v[a]) !== -1) s += 2;
-      if (z.ar && z.ar.indexOf(p.ar) !== -1) s += 5;
-      if (z.io === pio) s += 1.2; else if (z.io === 'mix' || pio === 'mix') s += 0.6;
-      s += (hash(p.id + z.id) % 9) / 10;
-      scored.push({ z: z, s: s });
-    }
-    scored.sort(function(a, b){ return b.s - a.s; });
-    var picks = [scored[0].z, scored[1].z];
-
+  // ── 추천: 같은 동네 장소만 (최대 4곳, 안 가본 곳 먼저) ──────────
+  function nearby(p){
+    if (!p.ar || p.ar === '기타·전국') return [];
     var near = [];
-    if (p.ar !== '기타·전국') {
-      for (var j = 0; j < PLACES.length; j++) {
-        var n = PLACES[j];
-        if (n.id === p.id || n.ar !== p.ar) continue;
-        near.push(n);
-      }
-      near.sort(function(a, b){
-        var at = a.ty === p.ty ? 0 : 1, bt = b.ty === p.ty ? 0 : 1;
-        if (at !== bt) return at - bt;
-        if (a.done !== b.done) return a.done ? 1 : -1;
-        return a.t < b.t ? -1 : 1;
-      });
-      near = near.slice(0, 2);
-      picks = picks.concat(near);
+    for (var j = 0; j < PLACES.length; j++) {
+      var n = PLACES[j];
+      if (n.id === p.id || n.ar !== p.ar) continue;
+      near.push(n);
     }
-    var k = 2;
-    while (picks.length < 4 && k < scored.length) picks.push(scored[k++].z);
-    return { courses: [scored[0].z, scored[1].z], near: near, all: picks.slice(0, 4) };
+    near.sort(function(a, b){
+      if (a.done !== b.done) return a.done ? 1 : -1;   // 안 가본 곳 먼저
+      var at = a.ty === p.ty ? 0 : 1, bt = b.ty === p.ty ? 0 : 1;
+      if (at !== bt) return at - bt;                    // 같은 유형 먼저
+      return a.t < b.t ? -1 : 1;
+    });
+    return near.slice(0, 4);
   }
 
   function fillSheet(p){
-    var areaWord = p.ar === '기타·전국' ? '전국' : p.ar;
-    var rec = recommend(p);
     var h = '';
     if (p.sp) h += '<div class="sphoto" style="--k:' + p.ci + '"><img src="imgs/' + esc(p.sp) + '.jpg" alt=""' + (p.done ? ' class="gs"' : '') + '>' + (p.done ? STAMP : '') + '</div>';
     h += '<div class="smeta">' +
@@ -737,28 +721,24 @@ button{font-family:inherit}
 
     if (p.cu) h += '<div class="delbox" id="delbox"><button class="delbtn" data-act="del">추가한 장소 삭제</button></div>';
 
-    h += '<div class="recs"><div class="rechead"><h3>이런 코스로 가보세요 <em>✨</em></h3>' +
-         '<p>' + (p.ar === '기타·전국' ? '코스 아이디어 139개 중 결이 맞는 걸로 골랐어요' : '코스 아이디어 139개와 ' + esc(areaWord) + ' 근처 장소에서 골랐어요') + '</p></div><div class="reclist">';
-    var n = 1;
-    for (var i = 0; i < rec.all.length && i < 4; i++) {
-      var it = rec.all[i], no = pad(n++);
-      if (it.k === 1) {
-        h += '<button class="rec course" data-rec="' + it.id + '">' +
-             '<span class="rno">' + no + '</span><span class="rbody">' +
-             '<span class="rt">' + esc(it.t) + '</span>' +
-             '<span class="rmeta">코스 아이디어 · ' + ioLabel(it.io) + (it.ar && it.ar.length ? ' · ' + esc(it.ar[0]) : '') + '</span>' +
-             (it.m ? '<span class="rmemo">' + esc(it.m) + '</span>' : '') +
-             '</span></button>';
-      } else {
+    // 근처 추천: 같은 동네 장소만. 같은 동네가 없거나 '기타·전국'이면 섹션 자체를 숨김
+    var near = nearby(p);
+    if (near.length) {
+      h += '<div class="recs"><div class="rechead"><h3>근처에서 같이 가기 좋은 곳 <em>📍</em></h3>' +
+           '<p>' + esc(p.ar) + ' · 같은 동네라 이어서 들르기 좋은 ' + near.length + '곳</p></div><div class="reclist">';
+      for (var i = 0; i < near.length; i++) {
+        var it = near[i];
         h += '<button class="rec place" data-open="' + it.id + '">' +
-             '<span class="rno">' + no + '</span><span class="rbody">' +
+             '<span class="rno">' + pad(i + 1) + '</span><span class="rbody">' +
              '<span class="rt">' + esc(it.t) + '</span>' +
-             '<span class="rmeta">' + (it.bk ? '★ 버킷 · ' : '') + esc(tyLabel(it.ty)) + ' · ' + esc(it.ar) + ' · ' + (it.done ? '다녀온 곳' : '안 가본 곳') + '</span>' +
+             '<span class="rline"><span class="ty">' + esc(tyLabel(it.ty)) + '</span>' +
+             (it.bk ? '<span class="bkt">★ 버킷</span>' : '') +
+             '<span class="rmeta">' + esc(it.ar) + ' · ' + (it.done ? '다녀온 곳' : '안 가본 곳') + '</span></span>' +
              (it.m ? '<span class="rmemo">' + esc(it.m) + '</span>' : '') +
              '</span></button>';
       }
+      h += '</div></div>';
     }
-    h += '</div></div>';
     el.sbody.innerHTML = h;
     el.sbody.scrollTop = 0;
   }
@@ -993,7 +973,8 @@ button{font-family:inherit}
   function addChips(box, list, which){
     var h = '';
     for (var i = 0; i < list.length; i++) {
-      h += '<button class="chip" type="button" data-av="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
+      var lab = which === 'ty' ? tyLabel(list[i]) : list[i];
+      h += '<button class="chip" type="button" data-av="' + esc(list[i]) + '">' + esc(lab) + '</button>';
     }
     box.innerHTML = h;
     box.addEventListener('click', function(e){
@@ -1013,7 +994,7 @@ button{font-family:inherit}
       c.classList.toggle('on', c.getAttribute('data-av') === addAr);
     });
     var bits = [];
-    if (addTy) bits.push('<b>' + esc(addTy) + '</b>');
+    if (addTy) bits.push('<b>' + esc(tyLabel(addTy)) + '</b>');
     if (addAr) bits.push('<b>' + esc(addAr) + '</b>');
     elAdd.auto.innerHTML = bits.length ? '자동으로 골라 뒀어요 · ' + bits.join(' · ') + ' (다르면 눌러서 바꿔요)' : '';
   }
