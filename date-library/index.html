@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>우리의 데이트 라이브러리</title>
+<style>
+:root{
+  --ink:#111111; --ink2:#1f2937; --muted:#6b7280; --faint:#9ca3af;
+  --bg:#f7f7f8; --card:#ffffff; --soft:#f3f4f6; --line:#e5e7eb; --line2:#f1f2f4;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+body.lock{overflow:hidden}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+
+/* ── hero (중앙 3D 강아지 + 말풍선) ─────────────────────────── */
+.hero{position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(180deg,#f4f5f7 0%,#fafafb 52%,#ffffff 100%);
+  border-bottom:1px solid var(--line);
+  padding:calc(13px + env(safe-area-inset-top)) 18px 17px}
+.hero-in{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.pill{display:inline-flex;align-items:center;font:700 9px/1 'JetBrains Mono',monospace;letter-spacing:.17em;
+  color:#63676c;text-transform:uppercase;background:rgba(255,255,255,.9);
+  border:1px solid #e4e5e8;border-radius:99px;padding:7px 12px;
+  box-shadow:0 1px 2px rgba(17,17,17,.03)}
+.say{position:relative;margin-top:13px;background:#fff;border:1px solid #ededf0;border-radius:17px;
+  padding:11px 17px 12px;max-width:calc(100% - 8px);
+  box-shadow:0 12px 26px -20px rgba(17,17,17,.6),0 1px 2px rgba(17,17,17,.04)}
+.say::after{content:'';position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;
+  border-right:1px solid #ededf0;border-bottom:1px solid #ededf0;
+  transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:2px}
+.say .q{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.5px;line-height:1.3;color:var(--ink)}
+.say .s{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.2px}
+.say .s b{color:var(--ink);font-weight:800}
+.puppy{display:block;height:170px;width:auto;margin:15px auto 0;
+  filter:drop-shadow(0 16px 20px rgba(17,17,17,.10))}
+.hero h1{margin:9px 0 0;font-size:23px;line-height:1.2;font-weight:900;letter-spacing:-.9px;color:var(--ink)}
+.prog{margin-top:10px;width:min(300px,78vw)}
+.progrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.nums{font:600 10px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:-.02em}
+.nums b{font-size:13.5px;font-weight:700;color:var(--ink)}
+.pct{font:700 9.5px 'JetBrains Mono',monospace;color:var(--ink);letter-spacing:0}
+.bar{display:block;height:4px;border-radius:99px;background:#e8eaed;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--ink);
+  transition:width .5s cubic-bezier(.2,.75,.3,1)}
+
+/* ── status tabs ────────────────────────────────────────────── */
+.tabs{display:flex;gap:4px;margin:12px 16px 0;padding:4px;background:#fff;
+  border:1px solid var(--line);border-radius:13px}
+.tab{flex:1;min-width:0;border:0;cursor:pointer;background:transparent;color:var(--muted);
+  font:700 12.5px 'Pretendard',sans-serif;letter-spacing:-.3px;
+  padding:9px 2px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px;
+  transition:background .16s,color .16s}
+.tab .n{font:700 9px 'JetBrains Mono',monospace;color:var(--faint);letter-spacing:0}
+.tab.on{background:var(--ink);color:#fff}
+.tab.on .n{color:#bdbdbd}
+.tab:active{transform:scale(.99)}
+
+/* ── search + dice ──────────────────────────────────────────── */
+.tools{display:flex;gap:8px;margin:10px 16px 0}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 11px}
+.search svg{flex:0 0 auto;opacity:.55}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+  font:600 13.5px 'Pretendard',sans-serif;color:var(--ink);letter-spacing:-.3px}
+.search input::placeholder{color:#b6b9be;font-weight:600}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.clear{border:0;background:var(--soft);color:var(--muted);width:19px;height:19px;border-radius:50%;
+  font:700 10px/1 sans-serif;cursor:pointer;display:none;flex:0 0 auto}
+.clear.show{display:block}
+.dice{flex:0 0 auto;height:42px;padding:0 13px;border:0;border-radius:12px;cursor:pointer;
+  background:var(--ink);color:#fff;display:flex;align-items:center;gap:5px;
+  font:800 12.5px 'Pretendard',sans-serif;letter-spacing:-.3px;
+  box-shadow:0 6px 14px -8px rgba(17,17,17,.8);transition:transform .14s}
+.dice:active{transform:scale(.96)}
+.dice .e{font-size:14px;line-height:1;filter:grayscale(1) contrast(1.05) brightness(1.05)}
+
+/* ── filters (유형 / 동네) ─────────────────────────────────── */
+.filters{margin:9px 16px 0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:2px 0}
+.frow{display:flex;align-items:center;gap:8px;padding:7px 10px;position:relative}
+.frow + .frow{border-top:1px dashed var(--line)}
+.frow.type{align-items:flex-start}
+.frow.type .chips{flex-wrap:wrap;overflow:visible}
+.frow.area::after{content:'';position:absolute;right:0;top:0;bottom:0;width:26px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none;border-radius:0 13px 13px 0}
+.flabel{flex:0 0 30px;font:700 9px/1 'JetBrains Mono',monospace;letter-spacing:.1em;
+  color:var(--faint);padding-top:7px}
+.chips{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;padding:1px 0;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;
+  white-space:nowrap;padding:3px 7px;border-radius:99px;
+  font:600 10.5px 'Pretendard',sans-serif;letter-spacing:-.3px;transition:.15s}
+.chip .c{font:600 8px 'JetBrains Mono',monospace;color:var(--faint);margin-left:3px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on .c{color:#b9b9b9}
+.chip.star{border-color:var(--line);color:var(--ink2);font-weight:700}
+.chip.star.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:active{transform:scale(.97)}
+
+/* ── 링크로 장소 추가 ───────────────────────────────────────── */
+.quickbar{display:flex;align-items:center;gap:8px;margin:9px 16px 0}
+.addbtn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;cursor:pointer;
+  border:1px dashed #c3c6cb;background:#fff;border-radius:11px;color:var(--ink);
+  font:800 12px 'Pretendard',sans-serif;letter-spacing:-.3px;transition:.15s}
+.addbtn .p{font-size:13px;line-height:1;color:var(--ink)}
+.addbtn:active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.addbtn:active .p{color:#fff}
+.qhint{font:600 10.5px 'Pretendard',sans-serif;color:var(--faint);letter-spacing:-.2px}
+.cu{font:800 9.5px 'Pretendard',sans-serif;letter-spacing:-.2px;color:var(--ink);
+  padding:2px 7px;border-radius:5px;border:1px dashed var(--ink)}
+
+/* ── list ───────────────────────────────────────────────────── */
+.countline{display:flex;justify-content:space-between;align-items:baseline;
+  margin:13px 18px 8px;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.09em;
+  color:var(--faint);text-transform:uppercase}
+.countline b{color:var(--ink);font-size:11px}
+.list{display:grid;grid-template-columns:1fr;gap:9px;padding:0 16px;align-items:start}
+.card{position:relative;display:flex;align-items:flex-start;gap:11px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:11px 11px 10px 13px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(17,17,17,.03);transition:border-color .15s,box-shadow .15s}
+.cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.th{position:relative;flex:0 0 auto;width:104px;aspect-ratio:3/2;border-radius:11px;overflow:hidden;
+  background:#eeeef1;border:1px solid #edeef1;display:block}
+.th img{position:absolute;top:0;left:0;width:600%;height:100%;object-fit:cover;object-position:left center;
+  transform:translateX(calc(var(--k,0) * -16.66667%))}
+.card.done .th img{filter:grayscale(65%) contrast(.92);opacity:.78}
+.th.ph{display:grid;place-items:center;background:#f2f3f5;border:1px solid #e9eaee}
+.th.ph>b{font:900 9px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:#b9bcc2}
+
+/* ── 다녀온 곳 도장 (솔드아웃 스탬프) ─────────────────────── */
+.stamp{position:absolute;left:50%;top:50%;z-index:2;display:flex;flex-direction:column;
+  align-items:center;gap:1px;transform:translate(-50%,-50%) rotate(-11deg);
+  padding:3px 6px 2px;border:2px solid #111;border-radius:3px;
+  background:rgba(255,255,255,.55);color:#111;pointer-events:none;
+  mix-blend-mode:multiply;box-shadow:0 0 0 .5px rgba(17,17,17,.22)}
+.stamp::before{content:'';position:absolute;inset:1px;border:1px solid #111;border-radius:1px;opacity:.75}
+.stamp b{font:900 9.5px/1 'Pretendard',sans-serif;letter-spacing:.05em;text-indent:.05em;white-space:nowrap}
+.stamp i{font:700 4.5px/1 'JetBrains Mono',monospace;letter-spacing:.1em;font-style:normal;opacity:.72;white-space:nowrap}
+.card.done .cmain{opacity:.94}
+.card:active{border-color:#b9bcc2}
+.card.done{background:#fbfbfc}
+.card.pick{border-color:var(--ink);box-shadow:0 0 0 2px rgba(17,17,17,.08)}
+.meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ty{font:800 9.5px 'Pretendard',sans-serif;letter-spacing:-.2px;color:var(--ink2);background:#fff;
+  padding:2px 7px;border-radius:5px;border:1px solid var(--ink2)}
+.ar{font:700 9.5px 'Pretendard',sans-serif;letter-spacing:-.2px;color:var(--muted);
+  padding:3px 7px;border-radius:5px;border:1px solid var(--line)}
+.bkt{display:inline-flex;align-items:center;gap:3px;font:800 9.5px 'Pretendard',sans-serif;
+  letter-spacing:-.2px;color:#fff;background:var(--ink);padding:3px 7px;border-radius:5px}
+.season{margin-left:auto;font:600 9px 'JetBrains Mono',monospace;color:var(--faint);letter-spacing:-.1em;white-space:nowrap}
+.sseason{margin:7px 0 0;font:600 10.5px 'JetBrains Mono',monospace;color:var(--faint)}
+.today{display:inline-flex;align-items:center;gap:3px;font:700 9.5px 'Pretendard',sans-serif;
+  color:var(--ink);padding:3px 6px;border:1px solid var(--ink);border-radius:5px}
+.today i{width:4px;height:4px;border-radius:50%;background:var(--ink);display:block}
+.card h3{margin:1px 0 0;font-size:14.5px;line-height:1.35;font-weight:800;letter-spacing:-.45px;color:var(--ink)}
+.card .memo{margin:0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:-.2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .memo:empty{display:none}
+.vline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:1px;
+  font:600 10.5px 'Pretendard',sans-serif;color:var(--muted);letter-spacing:-.2px}
+.vline .vdate{font:700 9.5px 'JetBrains Mono',monospace;color:#fff;background:var(--ink);
+  border-radius:4px;padding:2px 5px;letter-spacing:0}
+.vline .rv{color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+.map{font:700 10.5px 'Pretendard',sans-serif;color:var(--ink2);text-decoration:none;letter-spacing:-.2px}
+.map span{color:var(--muted)}
+.map.off{color:#c3c6cb;font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);cursor:pointer;
+  background:#fff;color:var(--ink2);padding:5px 9px 5px 8px;border-radius:8px;
+  font:700 10.5px 'Pretendard',sans-serif;letter-spacing:-.2px;transition:.15s}
+.chk .box{width:12px;height:12px;display:grid;place-items:center;color:currentColor}
+.chk .box svg{width:10px;height:10px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chk.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chk:active{transform:scale(.97)}
+
+/* ── empty / footer ────────────────────────────────────────── */
+.empty{grid-column:1/-1;text-align:center;padding:34px 18px 30px;color:var(--faint)}
+.empty .ep{width:64px;height:64px;margin:0 auto 8px;opacity:.55;object-fit:contain}
+.empty p{margin:0;font-size:12.5px;font-weight:700;line-height:1.65;color:var(--muted)}
+.pagefoot{padding:26px 16px 8px;text-align:center}
+.plink{display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  border:1px solid var(--ink);color:var(--ink);background:#fff;border-radius:99px;
+  padding:10px 18px;font:800 12.5px 'Pretendard',sans-serif;letter-spacing:-.3px}
+.plink:active{background:var(--ink);color:#fff}
+.credit{margin:14px auto 0;max-width:340px;font-size:10.5px;line-height:1.75;color:var(--faint);letter-spacing:-.1px}
+
+/* ── toast ─────────────────────────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;
+  font:700 11.5px 'Pretendard',sans-serif;letter-spacing:-.2px;white-space:nowrap;
+  transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── detail sheet ──────────────────────────────────────────── */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(17,17,17,.38);opacity:0;
+  pointer-events:none;transition:opacity .22s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;flex-direction:column;
+  background:#fff;border-radius:20px 20px 0 0;max-height:89vh;
+  transform:translateY(102%);transition:transform .3s cubic-bezier(.22,.85,.25,1);
+  box-shadow:0 -18px 40px rgba(0,0,0,.16)}
+.sheet.on{transform:none}
+.grab{flex:0 0 auto;width:38px;height:4px;border-radius:99px;background:#e2e4e8;margin:8px auto 0}
+.sclose{position:absolute;right:12px;top:12px;z-index:2;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);font:700 12px/1 sans-serif;cursor:pointer}
+.sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+.smeta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-right:34px}
+.sphoto{position:relative;margin:0 0 13px;border-radius:14px;overflow:hidden;background:#eeeef1;aspect-ratio:3/2}
+.sphoto img{position:absolute;top:0;left:0;width:600%;height:100%;object-fit:cover;object-position:left center;
+  transform:translateX(calc(var(--k,0) * -16.66667%))}
+.sphoto img.gs{filter:grayscale(65%) contrast(.92);opacity:.78}
+.sphoto .stamp{padding:6px 12px 5px}
+.sphoto .stamp b{font-size:15px}
+.sphoto .stamp i{font-size:6.5px;letter-spacing:.16em}
+.sheet h2{margin:8px 0 0;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.6px}
+.smemo{margin:7px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.2px}
+.smap{display:inline-flex;align-items:center;gap:5px;margin-top:10px;text-decoration:none;
+  border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--ink);
+  font:800 11px 'Pretendard',sans-serif;letter-spacing:-.2px}
+.smap span{color:var(--muted)}
+
+.vbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfbfc}
+.vbox.on{background:#fff;border-color:#d6d8dc}
+.vtoggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:38px;
+  border:1px solid var(--ink);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer;
+  font:800 12px 'Pretendard',sans-serif;letter-spacing:-.3px;transition:.15s}
+.vtoggle .box{display:grid;place-items:center}
+.vtoggle .box svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vtoggle.on{background:var(--ink);color:#fff}
+.vfields{display:grid;gap:8px;margin-top:10px}
+.fld{display:block}
+.fld > span{display:block;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.1em;
+  color:var(--faint);margin-bottom:4px}
+.fld input{width:100%;height:37px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  padding:0 10px;font:600 12.5px 'Pretendard',sans-serif;color:var(--ink);letter-spacing:-.2px;outline:0}
+.fld input[type=date]{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0}
+.fld input:focus{border-color:var(--ink)}
+.fld input::placeholder{color:#b6b9be;font-weight:500}
+.vhint{margin:7px 1px 0;font-size:10.5px;line-height:1.5;color:var(--faint);letter-spacing:-.2px}
+
+.recs{margin-top:18px}
+.rechead h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:5px}
+.rechead h3 em{font-style:normal;font-size:13px}
+.rechead p{margin:4px 0 0;font-size:10.5px;color:var(--faint);letter-spacing:-.2px}
+.reclist{display:grid;gap:7px;margin-top:10px}
+.rec{display:flex;gap:9px;text-align:left;width:100%;cursor:pointer;
+  border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;transition:.15s}
+.rec:active{border-color:#b9bcc2}
+.rec .rno{flex:0 0 auto;font:700 9px 'JetBrains Mono',monospace;color:var(--faint);
+  border-right:1px solid var(--line2);padding-right:8px;margin-top:1px}
+.rec .rbody{min-width:0;flex:1}
+.rec .rt{display:block;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.35}
+.rec .rmeta{display:block;margin-top:2px;font:600 9.5px 'Pretendard',sans-serif;color:var(--faint);letter-spacing:-.1px}
+.rec .rmemo{display:none;margin-top:5px;font-size:11px;line-height:1.55;color:var(--muted);letter-spacing:-.2px}
+.rec.open .rmemo{display:block}
+.rec.course .rmemo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec.course.open .rmemo{display:block}
+.rec.place{border-style:dashed}
+.rec.place .rt::after{content:' ↗';color:var(--faint);font-size:10px}
+
+/* ── add sheet ─────────────────────────────────────────────── */
+.afld{display:block;margin-top:12px}
+.afld>span{display:block;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.1em;
+  color:var(--faint);margin-bottom:5px}
+.afld input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  padding:0 11px;font:600 12.5px 'Pretendard',sans-serif;color:var(--ink);letter-spacing:-.2px;outline:0}
+.afld textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;
+  padding:9px 11px;font:600 12.5px/1.55 'Pretendard',sans-serif;color:var(--ink);letter-spacing:-.2px;
+  outline:0;resize:vertical;min-height:76px;font-family:'Pretendard',sans-serif}
+.afld input:focus,.afld textarea:focus{border-color:var(--ink)}
+.atoggle{display:flex;align-items:center;gap:8px;margin-top:14px;padding:11px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+.atoggle input{width:17px;height:17px;margin:0;flex:0 0 auto;accent-color:#111;cursor:pointer}
+.atoggle .tk{font:800 12px 'Pretendard',sans-serif;letter-spacing:-.2px;color:var(--ink)}
+.atoggle input:checked+.tk{font-weight:900}
+#addSeasonWrap[hidden]{display:none}
+.afld input::placeholder,.afld textarea::placeholder{color:#b6b9be;font-weight:500}
+.achips{display:flex;flex-wrap:wrap;gap:4px}
+.achips .chip{font-size:11px;padding:4px 9px}
+.aplat{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.aplat:empty{display:none}
+.aplat span{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--ink);color:var(--ink);
+  border-radius:5px;padding:3px 8px;font:800 9.5px 'Pretendard',sans-serif;letter-spacing:-.2px}
+.aplat span.auto{border-style:dashed;border-color:#c3c6cb;color:var(--muted);font-weight:700}
+.aauto{margin:8px 1px 0;font-size:10.5px;line-height:1.55;color:var(--faint);letter-spacing:-.2px}
+.aauto b{color:var(--ink);font-weight:800}
+.addprimary{display:block;width:100%;height:47px;margin-top:15px;border:0;border-radius:12px;
+  background:var(--ink);color:#fff;cursor:pointer;font:800 13.5px 'Pretendard',sans-serif;
+  letter-spacing:-.3px;box-shadow:0 8px 18px -12px rgba(17,17,17,.9)}
+.addprimary:active{transform:scale(.99)}
+.addprompt{display:flex;align-items:center;justify-content:center;text-align:center;
+  margin-top:8px;min-height:46px;padding:8px 12px;border:1px dashed var(--ink);border-radius:12px;
+  text-decoration:none;color:var(--ink);background:#fff;
+  font:800 12px/1.35 'Pretendard',sans-serif;letter-spacing:-.3px}
+.addprompt:active{background:var(--ink);color:#fff}
+.ahint{margin:10px 2px 0;font-size:10.5px;line-height:1.6;color:var(--faint);letter-spacing:-.2px}
+.delbox{margin-top:14px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.delq{font:700 11px 'Pretendard',sans-serif;color:var(--muted);letter-spacing:-.2px}
+.delbtn{border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;
+  padding:6px 10px;border-radius:8px;font:700 10.5px 'Pretendard',sans-serif;letter-spacing:-.2px}
+.delbtn.go{border-color:#111;color:#111;font-weight:800}
+
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{animation:rise .26s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── wide ──────────────────────────────────────────────────── */
+@media(min-width:680px){
+  .hero{padding:20px 24px 22px}
+  .puppy{height:186px;margin-top:17px}
+  .hero h1{font-size:27px;margin-top:12px}
+  .say .q{font-size:15.5px}
+  .say .s{font-size:12px}
+  .prog{width:min(340px,60vw);margin-top:13px}
+  .card{padding:12px 12px 11px 15px}
+  .th{flex-basis:118px;width:118px;border-radius:12px}
+  .tabs,.tools,.quickbar,.filters,.countline,.list,.pagefoot{max-width:1060px;margin-left:auto;margin-right:auto}
+  .tabs{margin-top:16px}
+  .tools{margin-top:12px}
+  .filters{margin-top:10px}
+  .list{grid-template-columns:repeat(2,1fr);gap:12px;padding:0 24px}
+  .frow{padding:8px 12px}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(620px,92vw);max-height:86vh;
+    border-radius:18px;transform:translate(-50%,-46%);opacity:0;
+    transition:transform .26s cubic-bezier(.22,.85,.25,1),opacity .2s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1}
+  .grab{display:none}
+  .sbody{padding:22px 24px 24px}
+  .vfields{grid-template-columns:1fr 1fr}
+}
+@media(min-width:860px){
+  .hero{padding:20px 28px 20px}
+  .puppy{height:184px;margin-top:15px}
+  .hero h1{font-size:30px;letter-spacing:-1.1px;margin-top:11px}
+  .say{padding:11px 20px 12px}
+  .say .q{font-size:16px}
+  .prog{margin-top:11px}
+}
+@media(min-width:1040px){
+  .list{grid-template-columns:repeat(3,1fr);padding:0 24px;gap:14px;align-items:stretch}
+  .card{flex-direction:column-reverse;padding:9px 9px 11px;gap:9px}
+  .cmain{padding:0 4px}
+  .th{flex:none;width:100%;height:auto;aspect-ratio:3/2;border-radius:10px}
+  .stamp{padding:5px 10px 4px}
+  .stamp b{font-size:14px}
+  .stamp i{font-size:6px;letter-spacing:.14em}
+  .card h3{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="pill">Date Archive · 2026</span>
+    <div class="say">
+      <span class="q">오늘 우리 어디 갈까?</span>
+      <span class="s" id="bubbleSub">둘이서 <b>0</b>곳 다녀왔어</span>
+    </div>
+    <img class="puppy" src="hero-puppy.png" alt="우리를 기다리는 강아지 두 마리" width="520" height="413">
+    <h1>우리의 데이트 라이브러리</h1>
+    <div class="prog">
+      <div class="progrow">
+        <span class="nums"><b id="doneNum">0</b> / <span id="totalNum">0</span>곳</span>
+        <span class="pct" id="pct">0%</span>
+      </div>
+      <span class="bar"><i id="barFill"></i></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="all">전체 <span class="n" data-c="all">0</span></button>
+    <button class="tab" data-tab="todo">안 가본 곳 <span class="n" data-c="todo">0</span></button>
+    <button class="tab" data-tab="done">다녀온 곳 <span class="n" data-c="done">0</span></button>
+  </nav>
+
+  <div class="tools">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="장소·동네·메모 검색" autocomplete="off">
+      <button class="clear" id="clearQ" aria-label="검색어 지우기">✕</button>
+    </div>
+    <button class="dice" id="dice" aria-label="랜덤으로 한 곳 추천"><span class="e">🎲</span>랜덤 추천</button>
+  </div>
+
+  <div class="quickbar">
+    <button class="addbtn" id="openAdd" type="button"><span class="p">＋</span>장소 추가</button>
+    <span class="qhint">링크 붙여넣으면 자동 분류</span>
+  </div>
+
+  <div class="filters">
+    <div class="frow type"><span class="flabel">유형</span><div class="chips" id="chipsType"></div></div>
+    <div class="frow area"><span class="flabel">동네</span><div class="chips" id="chipsArea"></div></div>
+  </div>
+
+  <div class="countline"><span><b id="visCount">0</b>곳 보이는 중</span><span>안 가본 <b id="todoCount">0</b></span></div>
+  <main class="list" id="list"></main>
+
+  <div class="pagefoot">
+    <a class="plink" href="prompt:데이트 라이브러리에 새 장소 추가해줘">새 장소 추가 요청</a>
+    <p class="credit">노션 ‘데이트 장소 발굴’ 19개 페이지 · 커플 버킷 리스트 · 데이트 코스 아이디어 139개.<br>
+    체크한 곳·날짜·후기와 링크로 직접 추가한 장소는 저장되어 다시 열어도 그대로예요.</p>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <button class="sclose" id="sclose" data-act="close" aria-label="닫기">✕</button>
+  <div class="sbody" id="sbody"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<section class="sheet" id="addsheet" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="grab"></div>
+  <button class="sclose" id="addclose" aria-label="닫기">✕</button>
+  <div class="sbody" id="addbody">
+    <div class="smeta"><span class="ty">＋ 장소 추가</span><span class="ar">링크 자동 분류</span></div>
+    <h2 id="addTitle">새 데이트 장소 담기</h2>
+    <p class="smemo">쓰레드·인스타·네이버 플레이스·카카오맵 링크를 붙여넣으면 유형과 동네를 알아서 골라 둘게요. 다르면 눌러서 바꿔요.</p>
+    <label class="afld"><span>링크 / 메모</span>
+      <textarea id="addPaste" rows="3" placeholder="https://www.threads.net/... 링크를 붙여넣거나&#10;성수동 새로 생긴 브런치 카페, 주말엔 웨이팅 있다고 함"></textarea>
+    </label>
+    <div class="aplat" id="addPlat"></div>
+    <label class="afld"><span>장소 이름</span><input id="addName" type="text" maxlength="60" placeholder="예) 본지르트 수원" autocomplete="off"></label>
+    <div class="afld"><span>유형</span><div class="achips" id="addTypes"></div></div>
+    <div class="afld"><span>동네</span><div class="achips" id="addAreas"></div></div>
+    <p class="aauto" id="addAuto"></p>
+    <label class="afld"><span>메모 (선택)</span><input id="addMemo" type="text" maxlength="140" placeholder="가고 싶은 이유·추천 메뉴 등" autocomplete="off"></label>
+    <label class="atoggle"><input type="checkbox" id="addBucket"><span class="tk">★ 버킷리스트로 추가하기</span></label>
+    <label class="afld" id="addSeasonWrap" hidden><span>추천 시기 (선택)</span><input id="addSeason" type="text" maxlength="30" placeholder="예) 12월·겨울" autocomplete="off"></label>
+    <button class="addprimary" id="addSave" type="button">라이브러리에 바로 추가</button>
+    <a class="addprompt" href="prompt:데이트 라이브러리에 이 링크 분류해서 추가해줘 (아래에 링크 붙여넣기)">피클에게 링크 보내서 사진·지도까지 자동 정리하기</a>
+    <p class="ahint">여기서 추가하면 이 기기에 바로 저장되고 목록 맨 위에 담겨요. 링크를 열어 사진·지도 주소까지 붙이고 깃헙 페이지에도 남기려면 위 버튼으로 피클에게 링크를 보내 주세요.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var ITEMS = [{"id":"yeo1","t":"페어몬트 마리포사 & M29","b":"여의도","c":"여의도","m":"29층 한강 야경 다이닝·바 · 토 17:30~21:30 · 노션 '호텔 라운지바'에도 있던 곳","u":"https://place.map.kakao.com/570257290","d":false,"f":true,"k":0,"ty":"맛집","ar":"여의도","x":["drink","food","night","outdoor","romantic"],"io":"in","sp":"s01","ci":0},{"id":"yeo2","t":"콘래드 숯 · 더 붓처스 엣지 & 37바","b":"여의도","c":"여의도","m":"37층 파노라마 한강 야경·그릴 · 토 18:00~22:30","u":"https://place.map.kakao.com/21536589","d":false,"f":true,"k":0,"ty":"맛집","ar":"여의도","x":["food","night","outdoor","romantic"],"io":"in","sp":"s01","ci":1},{"id":"yeo3","t":"워킹온더클라우드","b":"여의도","c":"여의도","m":"63빌딩 59층 한강 야경 가든 레스토랑 · 카카오맵 ★4.2 · 토 17:00~21:30","u":"https://place.map.kakao.com/10693192","d":false,"f":true,"k":0,"ty":"맛집","ar":"여의도","x":["food","night","outdoor","romantic"],"io":"in","sp":"s01","ci":2},{"id":"yeo4","t":"심퍼티쿠시 여의도점","b":"여의도","c":"여의도","m":"TP타워 2층 퓨전 양식·와인 다이닝 · 토 11:00~21:30","u":"https://place.map.kakao.com/228613367","d":false,"f":true,"k":0,"ty":"맛집","ar":"여의도","x":["drink","food"],"io":"in","sp":"s01","ci":3},{"id":"yeo5","t":"라케이브","b":"여의도","c":"여의도","m":"태양빌딩 B1 은은한 조명의 로맨틱 와인바 · 카카오맵 ★4.4 · 토 17:30~23:00","u":"https://place.map.kakao.com/1225321192","d":false,"f":true,"k":0,"ty":"바·LP·와인","ar":"여의도","x":["drink","music","night","romantic"],"io":"in","sp":"s01","ci":4},{"id":"lp1","t":"헤르츠","b":"수원","c":"LP바","m":"수원 영통 대학로 60 리치프라자 3관 1층 · 집에서 제일 가까운 LP 바","u":"https://naver.me/52aqZfg2","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"수원","x":["drink","music","night"],"io":"in","sp":"s01","ci":5},{"id":"lp2","t":"피즈소셜클럽 을지로","b":"을지로","c":"LP바","m":"을지로35길 51-4 4층 · 을지로 LP 바","u":"https://naver.me/GprN3MGe","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"을지로","x":["drink","music","night"],"io":"in","sp":"s02","ci":0},{"id":"lp3","t":"피터폴앤드메리","b":"압구정","c":"LP바","m":"압구정로28길 22-9 · LP 바","u":"https://naver.me/5imnqQDy","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"압구정","x":["drink","music","night"],"io":"in","sp":"s02","ci":1},{"id":"lp4","t":"꼮.남산","b":"용산·이태원","c":"LP바","m":"용산 소월로20길 64 · 남산 아래 LP 바","u":"https://naver.me/xNpvhqMr","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"용산·이태원","x":["drink","music","night"],"io":"in","sp":"s02","ci":2},{"id":"lp5","t":"디거이즈디깅","b":"용산·이태원","c":"LP바","m":"용산 한강대로87길 8 3F · 지나가는 전철을 바라보며 칵테일과 음악","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"용산·이태원","x":["drink","music","night","outdoor"],"io":"in","sp":"s02","ci":3},{"id":"lp6","t":"컴피","b":"합정","c":"LP바","m":"마포 양화로6길 32 2F · 60년대 영화관 스피커 음악과 우드 인테리어 · 예약하고 가기 추천","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"합정","x":["drink","music","night"],"io":"in","sp":"s02","ci":4},{"id":"lp7","t":"바이브드볼레바드","b":"용산·이태원","c":"LP바","m":"용산 한강대로 164 2F · 70~80년대 LP 1만 장","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"용산·이태원","x":["drink","music","night","outdoor"],"io":"in","sp":"s02","ci":5},{"id":"lp8","t":"몽크투바흐","b":"압구정","c":"LP바","m":"강남 도산대로27길 21 2F · 재즈부터 클래식까지, 매주 토 15:30~18:00 클래식 감상회","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"압구정","x":["drink","music","night"],"io":"in","sp":"s03","ci":0},{"id":"lp9","t":"전축","b":"을지로","c":"LP바","m":"중구 충무로 23 2F · 전통주와 특선요리, 아날로그 LP","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"을지로","x":["drink","music","night"],"io":"in","sp":"s03","ci":1},{"id":"lp10","t":"리저브","b":"용산·이태원","c":"LP바","m":"용산 녹사평대로26가길 9 5F · 이태원 골목 풍경과 남산타워 뷰","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"용산·이태원","x":["drink","music","night","outdoor","romantic"],"io":"in","sp":"s03","ci":2},{"id":"hl1","t":"웨스틴 조선 서울 라운지앤바","b":"시청","c":"호텔 라운지","m":"중구 소공로 106 웨스틴 조선 서울 로비층 · 시청","u":"https://naver.me/F05MUOCZ","d":false,"f":false,"k":0,"ty":"호텔 라운지","ar":"기타·전국","x":["drink","night","relax","romantic"],"io":"in","sp":"s03","ci":3},{"id":"hl2","t":"호텔 나루 서울 라운지 앤 데크","b":"마포","c":"호텔 라운지","m":"마포대로 8 호텔나루서울 20층 · 한강뷰+높은 층고, 와인·파스타 세트 4만원대, 2인 12만원이면 플래터+와인 무제한 프로모션","u":"https://naver.me/xHESaALs","d":false,"f":false,"k":0,"ty":"호텔 라운지","ar":"기타·전국","x":["drink","night","outdoor","relax","romantic"],"io":"in","sp":"s03","ci":4},{"id":"hl3","t":"시그니엘서울 더 라운지","b":"잠실","c":"호텔 라운지","m":"롯데월드타워 79층 · Bar 81 말고 티타임 즐길 수 있는 더 라운지","u":"https://naver.me/5PW5H7Pv","d":false,"f":false,"k":0,"ty":"호텔 라운지","ar":"기타·전국","x":["drink","night","relax","romantic"],"io":"in","sp":"s03","ci":5},{"id":"hl4","t":"그랜드 하얏트 서울 로비","b":"용산·이태원","c":"호텔 라운지","m":"조금 어두운 무드 · 기획·회고 같은 생각 정리하러 차분히 앉기 좋은 공간","u":"","d":false,"f":false,"k":0,"ty":"호텔 라운지","ar":"용산·이태원","x":["drink","night","relax","romantic"],"io":"in","sp":"s04","ci":0},{"id":"hl5","t":"판교 그래비티 조선 로비 카페","b":"판교","c":"호텔 라운지","m":"판교 · 이탈리안 로비 카페 ★4.46","u":"","d":false,"f":false,"k":0,"ty":"호텔 라운지","ar":"기타·전국","x":["cafe","drink","night","relax","romantic"],"io":"in","sp":"s04","ci":1},{"id":"st1","t":"고요한 오후 (제주 귤밭 나무집)","b":"제주","c":"숙소","m":"서귀포 · 귤밭에 동화같은 나무집 · 2박 기준 40만원","u":"https://www.airbnb.co.kr/rooms/842958668818026702","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","sp":"s04","ci":2},{"id":"etc1","t":"어둠속의대화 동탄점","b":"동탄","c":"경기","m":"화성 동탄역로 160 롯데백화점 동탄점 7층 · 체험형 전시","u":"https://naver.me/GxO80RkM","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","craft","culture"],"io":"in","sp":"s04","ci":3},{"id":"etc2","t":"어둠속의대화 북촌점","b":"북촌","c":"각종 추천","m":"종로 북촌로 71 · 비싸다고 느낄 수 있지만 꼭 한 번은 경험해볼 만한 체험, 이상한 거 아님","u":"https://naver.me/GqBssAY9","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"북촌","x":["active","craft","culture"],"io":"in","sp":"s04","ci":4},{"id":"food1","t":"뮬 연남","b":"연남","c":"맛집","m":"마포 동교로 262-8 2층 · 기념일에 가기 좋은 4.9만원 파인다이닝","u":"https://naver.me/GVNqLRQA","d":false,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food","romantic"],"io":"in","sp":"s04","ci":5},{"id":"hn1","t":"리움미술관","b":"한남동","c":"한남동","m":"날 더워지기 전에 가기 · 락카무료 오디오가이드 무료","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"한남동","x":["active","culture"],"io":"in","sp":"s05","ci":0},{"id":"hn2","t":"맥심플랜트","b":"한남동","c":"한남동","m":"커피 · 검나 넓어서 여유롭게 앉을 수 있는 게 제일 좋은 이유","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"한남동","x":["cafe","relax"],"io":"in","sp":"s05","ci":1},{"id":"hn3","t":"아트라이브러리","b":"한남동","c":"한남동","m":"사람 없고 조용 · 다이브앱 깔거나 현대카드 하나 만들기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"한남동","x":["active","craft","culture","music","night"],"io":"in","sp":"s05","ci":2},{"id":"hn4","t":"뮤직라이브러리 (현대카드)","b":"한남동","c":"한남동","m":"감각 끝판왕 현대카드의 셀렉션을 느껴보기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"한남동","x":["active","culture","music","night"],"io":"in","sp":"s05","ci":3},{"id":"hn5","t":"사운즈 한남","b":"한남동","c":"한남동","m":"둘러보기 좋은 편집숍","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"한남동","x":["active","culture"],"io":"in","sp":"s05","ci":4},{"id":"hn6","t":"올댓재즈","b":"용산·이태원","c":"한남동","m":"이태원로 216 2층 · 밤에 분위기 잡기 좋은 재즈바 ★4.52","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"한남동","x":["drink","music","night","romantic"],"io":"in","sp":"s05","ci":5},{"id":"hn7","t":"한남동 편집숍 (그로브·낫닝리틀·마르디·미닛뮤트·드파운드 한남)","b":"한남동","c":"한남동","m":"여자옷 구경 · 드파운드 한남 ★4.52, 어차피 여자친구가 더 잘 안다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"한남동","x":["active","culture"],"io":"in","sp":"s06","ci":0},{"id":"hn8","t":"한남 남자옷 쇼룸 (포터리·비이커)","b":"한남동","c":"한남동","m":"비이커 셀렉 뻔하긴 한데 조용하게 구경하기 좋음 · 근처에 무탠다드도 생겼다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"한남동","x":["active","culture"],"io":"in","sp":"s06","ci":1},{"id":"ss1","t":"글월 Letter Room 성수점","b":"성수동","c":"성수동","m":"문구·펜시용품 · 성수역 3번 출구 606m · 여자친구랑 편지 쓰고 아날로그 감성으로 시작","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","culture"],"io":"in","sp":"s06","ci":2},{"id":"ss2","t":"LCDC SEOUL","b":"성수동","c":"성수동","m":"복합문화공간 · 성동구 연무장17길 10 · 카페·옷가게·소품샵, 여기서만 2시간은 간다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","cafe","culture"],"io":"in","sp":"s06","ci":3},{"id":"ss3","t":"스탠다드브레드","b":"성수동","c":"성수동","m":"LCDC 앞 · 목장 컨셉 카페, 여자친구 사진 찍어주기","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"성수동","x":["cafe","photo","relax"],"io":"in","sp":"s06","ci":4},{"id":"ss4","t":"프롤라도","b":"성수동","c":"성수동","m":"리얼 이탈리안 감성 · 조금 좁음","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"성수동","x":["cafe","relax"],"io":"in","sp":"s06","ci":5},{"id":"ss5","t":"아더에러","b":"성수동","c":"성수동","m":"옷 좋아하면 · 2층에 텅플래닛 카페도 있음","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","cafe","culture"],"io":"in","sp":"s07","ci":0},{"id":"ss6","t":"성수 편집숍 (미닛뮤트·모노하·스탠드오일)","b":"성수동","c":"성수동","m":"여자옷 · 어차피 여자친구가 더 잘 안다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","culture"],"io":"in","sp":"s07","ci":1},{"id":"ss7","t":"이구홈 성수","b":"성수동","c":"성수동","m":"29CM · 원래 TTRS로 운영, 주말엔 사람 많아 입장 못 할 수도","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","culture"],"io":"in","sp":"s07","ci":2},{"id":"ss8","t":"로우로우","b":"성수동","c":"성수동","m":"브랜드나 스토리 좋아하면 방문 강추","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","culture"],"io":"in","sp":"s07","ci":3},{"id":"ss9","t":"올리브영N 성수","b":"성수동","c":"성수동","m":"3층짜리, 종류도 많음","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","culture"],"io":"in","sp":"s07","ci":4},{"id":"ss10","t":"미오도코다이닝","b":"성수동","c":"성수동","m":"일본 있던 분이 운영하는 밥집, 개맛집","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"성수동","x":["food"],"io":"in","sp":"s07","ci":5},{"id":"tk1","t":"램버린즈","b":"뚝섬","c":"뚝섬","m":"건물 기가막힘 · 외국인들 많아 입장은 못 할 수 있으니 사진만 찍고 오기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"뚝섬","x":["active","culture","photo"],"io":"in","sp":"s08","ci":0},{"id":"tk2","t":"디올 성수","b":"뚝섬","c":"뚝섬","m":"예약 번거로운데 할 수 있음 · 여자친구는 입장시켜주는 게 남자다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"뚝섬","x":["active","culture"],"io":"in","sp":"s08","ci":1},{"id":"tk3","t":"로우키","b":"뚝섬","c":"뚝섬","m":"커피매니아가 다 아는 근본 카페 · 지하도 있어 넓고 시원","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"뚝섬","x":["cafe","relax"],"io":"in","sp":"s08","ci":2},{"id":"tk4","t":"뉴믹스커피","b":"뚝섬","c":"뚝섬","m":"배민하시던 분이 만든 곳 · 스토리텔링도 꼭 해주기","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"뚝섬","x":["cafe","relax"],"io":"in","sp":"s08","ci":3},{"id":"tk5","t":"무비랜드","b":"뚝섬","c":"뚝섬","m":"모베러웍스 예전에 했던 분들이 만든 극장","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"뚝섬","x":["active","culture"],"io":"in","sp":"s08","ci":4},{"id":"tk6","t":"포어플랜","b":"뚝섬","c":"뚝섬","m":"건축사무소 컨셉 카페 · 성수동에서는 원래 하루에 카페 세 번 가는 거다","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"뚝섬","x":["cafe","relax"],"io":"in","sp":"s08","ci":5},{"id":"tk7","t":"뚝섬 편집숍 (루에브르·아카이브앱크·오소이)","b":"뚝섬","c":"뚝섬","m":"여자옷","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"뚝섬","x":["active","culture"],"io":"in","sp":"s09","ci":0},{"id":"bc1","t":"설화수의 집","b":"북촌","c":"북촌","m":"전시도 하고 클래스도 함 · 미리 알아보고 가기, 지금은 뭐 인상하는 듯","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"북촌","x":["active","craft","culture"],"io":"in","sp":"s09","ci":1},{"id":"bc2","t":"안암 (국밥)","b":"북촌","c":"북촌","m":"우리가 아는 국밥이 아니다 · 여기서도 한 10번 먹음","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"북촌","x":["food"],"io":"in","sp":"s09","ci":2},{"id":"bc3","t":"블루보틀 북촌","b":"북촌","c":"북촌","m":"이제 뻔한 거 아니지만 그래도 좋다 · 한옥 카페도 많음","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"북촌","x":["cafe","culture","relax"],"io":"in","sp":"s09","ci":3},{"id":"bc4","t":"현대카드 디자인 라이브러리","b":"북촌","c":"북촌","m":"비싸고 희귀한 아트책, 패션 컬렉션을 볼 수 있음 · 현대카드 만들거나 다이브앱","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"북촌","x":["active","culture","music","night"],"io":"in","sp":"s09","ci":4},{"id":"bc5","t":"논픽션","b":"북촌","c":"북촌","m":"향 브랜드 · 지나가는 길에 들를 만하다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"북촌","x":["active","culture"],"io":"in","sp":"s09","ci":5},{"id":"bc6","t":"국립현대미술관 서울","b":"북촌","c":"북촌","m":"근본 미술관 · 시즌 지나면서 전시도 바뀌니 두고두고 올 만하다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"북촌","x":["active","culture"],"io":"in","sp":"s10","ci":0},{"id":"bc7","t":"뮤직컴플렉스서울","b":"북촌","c":"북촌","m":"오면서 공예박물관 찍고 한글 간판 구경하고, 가게 보고 4컷 사진도 찍고, 음악 들으며 술 한잔 하고 여친 집보내기","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"북촌","x":["culture","drink","music","night","photo"],"io":"in","sp":"s10","ci":1},{"id":"mw1","t":"당인리책발전소","b":"망원","c":"망원","m":"1층 서점 2층 카페 · 가끔 독서 데이트도 필요하다","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"망원","x":["cafe","relax","romantic"],"io":"in","sp":"s10","ci":2},{"id":"mw2","t":"앤트러사이트 서교","b":"망원","c":"망원","m":"근본 카페 · 서울 핫플 오면 카페 세 개씩 가는 거다","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"망원","x":["cafe","relax"],"io":"in","sp":"s10","ci":3},{"id":"mw3","t":"파인드스터프","b":"망원","c":"망원","m":"취향의 끝은 결국 소품·인테리어 · 이제 인테리어도 좀 보기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"망원","x":["active","culture"],"io":"in","sp":"s10","ci":4},{"id":"mw4","t":"그래더스","b":"망원","c":"망원","m":"신발 브랜드 · 나름 기술력으로 초반에 유행 탔고, 공간 하나만큼은 꽤 멋있게 만들어 구경할 만하다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"망원","x":["active","culture"],"io":"in","sp":"s10","ci":5},{"id":"mw5","t":"크레이지카츠","b":"망원","c":"망원","m":"이름에 미친(positive)을 달 정도로 레전드 · 문에 달린 리본 및 리뷰 개수만 봐도 안다","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"망원","x":["food","night","romantic"],"io":"in","sp":"s11","ci":0},{"id":"mw6","t":"책바","b":"망원","c":"망원","m":"거의 10년 된 책바 · 근본이고 인테리어 좋고 자주 가고 싶은 곳","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"망원","x":["drink","music","night"],"io":"in","sp":"s11","ci":1},{"id":"ej1","t":"아커드서울","b":"을지로","c":"을지로","m":"리얼 워크웨어 만드는 곳 · 진짜 워크웨어는 용접, 안전","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"을지로","x":["active","culture"],"io":"in","sp":"s11","ci":2},{"id":"ej2","t":"선데이클로즈","b":"을지로","c":"을지로","m":"예약만 됨 · 을지로에서 셀렉 좋은 샵이 흔치 않다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"을지로","x":["active","culture"],"io":"in","sp":"s11","ci":3},{"id":"ej3","t":"마인명스","b":"을지로","c":"을지로","m":"미감은 절대 놓지 마라 · 취향의 끝은 인테리어","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"을지로","x":["active","culture"],"io":"in","sp":"s11","ci":4},{"id":"ej4","t":"공간갑","b":"을지로","c":"을지로","m":"을지로 괜찮은 카페 · 을지빈, 호텔수선화, 도탑다, 작은물, 커피사 등 많다","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"을지로","x":["cafe","relax"],"io":"in","sp":"s11","ci":5},{"id":"ej5","t":"을지오뎅","b":"을지로","c":"을지로","m":"오뎅, 도루묵 · 을지로는 이런 걸 먹으러 오는 데다, 2차 테이블에서 사람들이랑 소통하며 먹는 맛","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"을지로","x":["food"],"io":"in","sp":"s12","ci":0},{"id":"ej6","t":"을지로 술집 (평균율·만선호프·야장)","b":"을지로","c":"을지로","m":"10분의 1씩 지분 만들어졌다는 술집들 · 동선 맞춰 저장하고 두고두고 재활용","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"을지로","x":["drink","music","night"],"io":"in","sp":"s12","ci":1},{"id":"sy1","t":"서소문성지역사박물관","b":"서울역","c":"서울역","m":"인스타 사진 찍으러 많이 당긴다 · 사진 잘 나오고 볼 것도 꽤","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서울역","x":["active","culture","photo"],"io":"in","sp":"s12","ci":2},{"id":"sy2","t":"드로우에스프레소바","b":"서울역","c":"서울역","m":"아아 그만 먹고 가끔은 에스프레소","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"서울역","x":["cafe","food","relax"],"io":"in","sp":"s12","ci":3},{"id":"sy3","t":"호수집","b":"서울역","c":"서울역","m":"유명하신 분들이 사라왔다고 · 서울에서 한 따까리 하는 곳은 평타 이상","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"서울역","x":["food","outdoor"],"io":"in","sp":"s12","ci":4},{"id":"sy4","t":"서울로 PH","b":"서울역","c":"서울역","m":"브런치·카페 · 전망 죽인다, 가격은 좀 있음","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"서울역","x":["cafe","night","relax","romantic"],"io":"in","sp":"s12","ci":5},{"id":"sy5","t":"문화역서울284","b":"서울역","c":"서울역","m":"일제강점기 경성역이었던 곳 · 여자친구 데려가면 역사 해설 해주기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서울역","x":["active","culture"],"io":"in","sp":"s13","ci":0},{"id":"sy6","t":"피크닉 (전시)","b":"서울역","c":"서울역","m":"요즘 젊은 애들 입맛에 잘 맞춘 전시 · 굿즈도 많고 주제도 트렌디","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서울역","x":["active","culture"],"io":"in","sp":"s13","ci":1},{"id":"sy7","t":"리피트랩","b":"서울역","c":"서울역","m":"리바이스 위주로 전개하는 빈티지샵","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서울역","x":["active","culture"],"io":"in","sp":"s13","ci":2},{"id":"sc1","t":"얼스어스","b":"서촌","c":"서촌","m":"디저트 · 든든하게 시작 ★4.52","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"서촌","x":["cafe","relax"],"io":"in","sp":"s13","ci":3},{"id":"sc2","t":"아모멘토","b":"서촌","c":"서촌","m":"여자옷 남자옷 다 있음 · 금성장한 편집샵","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서촌","x":["active","culture"],"io":"in","sp":"s13","ci":4},{"id":"sc3","t":"바버샵 (편집숍)","b":"서촌","c":"서촌","m":"테이크아이비, 무스크, 더일마, 팔러 등 · 근본 편집샵","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서촌","x":["active","culture"],"io":"in","sp":"s13","ci":5},{"id":"sc4","t":"ofr seoul","b":"서촌","c":"서촌","m":"파리에 있는 서점의 분점? 라이선스? · 감성 죽인다, 여자분들 겁나 많다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서촌","x":["active","culture"],"io":"in","sp":"s14","ci":0},{"id":"sc5","t":"잠빠진메밀","b":"서촌","c":"서촌","m":"개맛있다 · 한 10번 먹었고 술도 종류 많다","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"서촌","x":["food"],"io":"in","sp":"s14","ci":1},{"id":"sc6","t":"타이드워터","b":"서촌","c":"서촌","m":"아까 카페 갔으니 에스프레소 종류 하나 고르기 · 에디션덴마크도 근처에 있다","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"서촌","x":["cafe","relax"],"io":"in","sp":"s14","ci":2},{"id":"sc7","t":"홍건익가옥","b":"서촌","c":"서촌","m":"근대한옥 특징이 다 들어간 한옥 · 여친이 싫어하면 빼자","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서촌","x":["active","culture"],"io":"in","sp":"s14","ci":3},{"id":"sc8","t":"그라운드시소 서촌","b":"서촌","c":"서촌","m":"전시를 요즘스럽게 잘 푸는 곳","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서촌","x":["active","culture"],"io":"in","sp":"s14","ci":4},{"id":"hg1","t":"본지르트 수원","b":"수원","c":"수원","m":"분위기 좋다 · 원래 카페는 분위기다","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"수원","x":["cafe","relax","romantic"],"io":"in","sp":"s14","ci":5},{"id":"hg2","t":"아이엠샵","b":"수원","c":"수원","m":"한국 대표 편집샵 · 오래됐고 요즘 여기저기 입점 많이 했지만 그래도 오리지널","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture"],"io":"in","sp":"s15","ci":0},{"id":"hg3","t":"수원시립미술관","b":"수원","c":"수원","m":"전시 자주 보러 당기기 · 젊을 때 안목과 미감은 필수","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture"],"io":"in","sp":"s15","ci":1},{"id":"hg4","t":"화성행궁","b":"수원","c":"수원","m":"넓고 좋다 · 구경할 거리도 간혹 있고 걷거나 사람들 구경하는 걸로도 충분히 재밌다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture","outdoor"],"io":"mix","sp":"s15","ci":2},{"id":"hg5","t":"위해브투데이","b":"수원","c":"수원","m":"행궁동 근처 카페 이쁜 데 많다 · 마음 가는 대로 가도 평타 이상","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"수원","x":["cafe","outdoor","relax"],"io":"in","sp":"s15","ci":3},{"id":"hg6","t":"방화수류정","b":"수원","c":"수원","m":"행궁동은 약간 서울의 익선동 같다 · 한옥과 전통 느낌이 물씬","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture","outdoor"],"io":"mix","sp":"s15","ci":4},{"id":"hg7","t":"앰버스","b":"수원","c":"수원","m":"가죽공방 · 가죽 헬멧백 등 약세사리","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","craft","culture"],"io":"in","sp":"s15","ci":5},{"id":"hg8","t":"수원지관서가","b":"수원","c":"수원","m":"요즘 핫한 북카페 · 위치가 애매하면 택시 타고 가기","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"수원","x":["cafe","relax"],"io":"in","sp":"s16","ci":0},{"id":"hg9","t":"플라잉수원","b":"수원","c":"수원","m":"열기구 · 꽤 오래 됐고 약간 비싸지만 할 만하다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture"],"io":"in","sp":"s16","ci":1},{"id":"hj1","t":"아틀리에크레타","b":"합정","c":"합정","m":"슈퍼·마트 · 암튼 힙하게 이것저것 판다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"합정","x":["active","culture"],"io":"in","sp":"s16","ci":2},{"id":"hj2","t":"메종키츠네 서울","b":"합정","c":"합정","m":"귀여운 토끼 문양 소품들 · 취향의 끝은 인테리어","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"합정","x":["active","culture"],"io":"in","sp":"s16","ci":3},{"id":"hj3","t":"세상끝의 라멘","b":"합정","c":"합정","m":"홍대·합정은 라멘 맛집이 너무 많다 · 라무라, 오레노 등","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"합정","x":["food"],"io":"in","sp":"s16","ci":4},{"id":"hj4","t":"스컬프스토어·포터리","b":"합정","c":"합정","m":"남자 옷 좀 구경하고","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"합정","x":["active","culture"],"io":"in","sp":"s16","ci":5},{"id":"hj5","t":"드파운드 합정","b":"합정","c":"합정","m":"여자 옷도 좀 구경하라고","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"합정","x":["active","culture"],"io":"in","sp":"s17","ci":0},{"id":"hj6","t":"뱅스북스","b":"합정","c":"합정","m":"독립서점으로 오래 생존 · 색도 명확하다, 그 느낌을 느껴보기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"합정","x":["active","culture"],"io":"in","sp":"s17","ci":1},{"id":"hj7","t":"문학살롱 초고","b":"합정","c":"합정","m":"책바라기 비슷한 느낌의 곳 · 근본 클래식 바들은 이미 많이 소개됐다","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"합정","x":["drink","music","night"],"io":"in","sp":"s17","ci":2},{"id":"hj8","t":"합정 카페 (앤트러사이트·빈브라더스·어반플랜트·레드플랜트·그로니)","b":"합정","c":"합정","m":"합정 쪽은 카페 좋은 게 많아서 끝이 없다 · 마지막에 정리","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"합정","x":["cafe","relax"],"io":"in","sp":"s17","ci":3},{"id":"ap1","t":"에르제","b":"압구정","c":"압구정","m":"잠봉뷰르 맛있다 · 데이트는 든든하게 시작","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"압구정","x":["food","night","romantic"],"io":"in","sp":"s17","ci":4},{"id":"ap2","t":"위글위글집","b":"압구정","c":"압구정","m":"귀여운 거 보면서 좀 쉬고","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","culture"],"io":"in","sp":"s17","ci":5},{"id":"ap3","t":"버켄스탁 플래그십","b":"압구정","c":"압구정","m":"여름엔 버켄스탁 · 종류 다양하니 신어보기","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","culture"],"io":"in","sp":"s18","ci":0},{"id":"ap4","t":"현대카드 쿠킹라이브러리","b":"압구정","c":"압구정","m":"1층 카페 2·3층 도서관 · 신청하면 쿠킹클래스도 된다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","cafe","craft","culture","music","night"],"io":"in","sp":"s18","ci":1},{"id":"ap5","t":"베리시","b":"압구정","c":"압구정","m":"베리시 잘한다 · 근처에 카시나, 오프너, 에딕티드, 그로브 등 구경할 곳 많다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","culture"],"io":"in","sp":"s18","ci":2},{"id":"ap6","t":"맨메이드 도산","b":"압구정","c":"압구정","m":"우영미, 솔옴 플래그십 · 남자라면 한번쯤 거쳐갈 만한 브랜드","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","culture"],"io":"in","sp":"s18","ci":3},{"id":"ap7","t":"홀릭스안경","b":"압구정","c":"압구정","m":"안경 중요하다 · 몸에 맨날 붙어다니는 거 하나 사자, 유명한 곳","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","culture"],"io":"in","sp":"s18","ci":4},{"id":"ap8","t":"10꼬르소꼬모","b":"압구정","c":"압구정","m":"삼성물산 소유 편집샵 · 근본 중에 근본, 안에 카페도 있다","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"압구정","x":["active","cafe","culture"],"io":"in","sp":"s18","ci":5},{"id":"ap9","t":"르챔버","b":"압구정","c":"압구정","m":"근본 바다 · 술 한잔 하고 여친 보내자","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"압구정","x":["drink","music","night","outdoor"],"io":"in","sp":"s19","ci":0},{"id":"bk_76ffa2002f","t":"한강 자전거","b":"서울","c":"버킷리스트","m":"피크닉","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"10월·11월","sp":"s19","ci":1},{"id":"bk_bd982cb118","t":"대전 성심당 방문","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food"],"io":"in","bk":true,"s":"","sp":"s19","ci":2},{"id":"bk_4d8eb932c4","t":"같이 콘서트 가보기","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s19","ci":3},{"id":"bk_3cd1351300","t":"세인트41 월화 저녁식사","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food"],"io":"in","bk":true,"s":"","sp":"s19","ci":4},{"id":"bk_8a9d3aa41b","t":"에버랜드","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s19","ci":5},{"id":"bk_6a6daf444c","t":"대하구이 먹기 / 전어회","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food"],"io":"in","bk":true,"s":"10월·11월","sp":"s20","ci":0},{"id":"bk_4e3bc18e32","t":"롯데월드","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s20","ci":1},{"id":"bk_dabd94db86","t":"랜덤지도여행(Rule필수)","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s20","ci":2},{"id":"bk_c2af1592a3","t":"갱얼쥐고영희캎훼","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"기타·전국","x":["cafe","relax"],"io":"in","bk":true,"s":"","sp":"s20","ci":3},{"id":"bk_1d48cea588","t":"인생네컷 찍기","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s20","ci":4},{"id":"bk_be1c8e6b00","t":"배드민턴 치기","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s20","ci":5},{"id":"bk_ccf73f8a68","t":"빙어낚시","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s21","ci":0},{"id":"bk_7e13c3cff2","t":"바지락캐기","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s21","ci":1},{"id":"bk_016a2432f7","t":"쭈꾸미낚시","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s21","ci":2},{"id":"bk_8ab13ecc6d","t":"용산 아이맥스","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"용산·이태원","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s21","ci":3},{"id":"bk_b642bef12f","t":"토이 구매해보기","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s21","ci":4},{"id":"bk_e5835d0c13","t":"같이 요리 만들어먹기","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","food"],"io":"in","bk":true,"s":"","sp":"s21","ci":5},{"id":"bk_e88e445f16","t":"아모레퍼시픽 전시회","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s22","ci":0},{"id":"bk_3231c42f88","t":"피나클랜드 수목원","b":"천안","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"4월·5월","sp":"s22","ci":1},{"id":"bk_9b268597be","t":"오징어 먹기","b":"동해","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food","romantic"],"io":"in","bk":true,"s":"","sp":"s22","ci":2},{"id":"bk_ded669b126","t":"영등포 야시장","b":"서울 영등포","c":"버킷리스트","m":"맛집 탐방","u":"","d":true,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food","romantic"],"io":"in","bk":true,"s":"4월·5월·6월","sp":"s22","ci":3},{"id":"bk_97477d3f27","t":"대부도","b":"여행","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s22","ci":4},{"id":"bk_3400a28288","t":"제부도","b":"여행","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s22","ci":5},{"id":"bk_1491bc21d9","t":"가평","b":"여행","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s23","ci":0},{"id":"bk_7dd3486621","t":"대학로에서 연극보기","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s23","ci":1},{"id":"bk_a25226eed8","t":"볼링치기","b":"","c":"버킷리스트","m":"","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s23","ci":2},{"id":"bk_be5a801ced","t":"포켓볼 치기","b":"","c":"버킷리스트","m":"","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s23","ci":3},{"id":"bk_d342fafeb2","t":"용산가족공원, 미군장교숙소","b":"서울","c":"버킷리스트","m":"공원/산책","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"용산·이태원","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"","sp":"s23","ci":4},{"id":"bk_424cfabff5","t":"야구장 가서 응원","b":"서울","c":"버킷리스트","m":"스포츠","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s23","ci":5},{"id":"bk_bfbcb58e0a","t":"찜질방 가기","b":"서울","c":"버킷리스트","m":"힐링","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","relax"],"io":"in","bk":true,"s":"","sp":"s24","ci":0},{"id":"bk_804deb8c27","t":"노래방에서 무아지경","b":"서울","c":"버킷리스트","m":"노래방","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s24","ci":1},{"id":"bk_bde3f027ac","t":"요리 만들어 먹기","b":"집","c":"버킷리스트","m":"요리","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","food"],"io":"in","bk":true,"s":"","sp":"s24","ci":2},{"id":"bk_5c04c2142a","t":"별 보러 가기","b":"강원","c":"버킷리스트","m":"여행","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s24","ci":3},{"id":"bk_12057fb76a","t":"뮤지컬","b":"서울","c":"버킷리스트","m":"공연","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s24","ci":4},{"id":"bk_b94172b357","t":"방탈출","b":"서울","c":"버킷리스트","m":"게임 · 강남, 꽃길사전예약","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture"],"io":"in","bk":true,"s":"","sp":"s24","ci":5},{"id":"bk_90c1d49786","t":"기차 타고 여행","b":"국내","c":"버킷리스트","m":"여행","u":"","d":true,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s25","ci":0},{"id":"bk_b7eb57cf85","t":"온천 여행","b":"국내","c":"버킷리스트","m":"여행","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s25","ci":1},{"id":"bk_d74f51c34d","t":"바다 일출 보러가기","b":"동해","c":"버킷리스트","m":"여행","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s25","ci":2},{"id":"bk_d5e2172a8d","t":"미쉘린 맛집 투어","b":"국내","c":"버킷리스트","m":"맛집 · 기념일(사전예약필요)","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"기타·전국","x":["food","romantic"],"io":"in","bk":true,"s":"","sp":"s25","ci":3},{"id":"bk_d6f50fcbb9","t":"글램핑","b":"국내","c":"버킷리스트","m":"캠핑","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"10월·11월","sp":"s25","ci":4},{"id":"bk_a909ccd9b5","t":"해외 휴양지 리조트","b":"해외","c":"버킷리스트","m":"여행","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s25","ci":5},{"id":"bk_b5931fbe04","t":"제주도 여행","b":"제주","c":"버킷리스트","m":"여행","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"","sp":"s26","ci":0},{"id":"bk_dc1cb24cb6","t":"무의도 하나개해수욕장","b":"인천","c":"버킷리스트","m":"바다","u":"","d":false,"f":false,"k":0,"ty":"숙소·여행","ar":"기타·전국","x":["outdoor","relax","romantic"],"io":"mix","bk":true,"s":"10월·11월","sp":"s26","ci":1},{"id":"bk_5d2369b444","t":"행궁동 사진 찍기","b":"수원","c":"버킷리스트","m":"사진","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture","outdoor","photo","romantic"],"io":"mix","bk":true,"s":"","sp":"s26","ci":2},{"id":"bk_e3b1361197","t":"플라잉수원","b":"수원","c":"버킷리스트","m":"체험","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","craft","culture","romantic"],"io":"in","bk":true,"s":"","sp":"s26","ci":3},{"id":"bk_3abeb65554","t":"수원통닭거리","b":"수원","c":"버킷리스트","m":"맛집","u":"","d":false,"f":false,"k":0,"ty":"맛집","ar":"수원","x":["food","outdoor","romantic"],"io":"in","bk":true,"s":"","sp":"s26","ci":4},{"id":"bk_86be63d1a0","t":"수원 스타필드","b":"수원","c":"버킷리스트","m":"쇼핑몰","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture","romantic"],"io":"in","bk":true,"s":"","sp":"s26","ci":5},{"id":"bk_6d5e6f94b1","t":"광교호수공원","b":"수원","c":"버킷리스트","m":"산책","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"수원","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"","sp":"s27","ci":0},{"id":"bk_cf5b06dd60","t":"루프탑 바 가보기","b":"서울","c":"버킷리스트","m":"바","u":"","d":false,"f":false,"k":0,"ty":"바·LP·와인","ar":"기타·전국","x":["drink","music","night","romantic"],"io":"in","bk":true,"s":"","sp":"s27","ci":1},{"id":"bk_5b109d5a64","t":"한강 피크닉","b":"서울","c":"버킷리스트","m":"피크닉","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"10월·11월","sp":"s27","ci":2},{"id":"bk_2f2d807eb7","t":"안양천 벚꽃","b":"서울/경기","c":"버킷리스트","m":"벚꽃 · 봄","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","romantic"],"io":"in","bk":true,"s":"","sp":"s27","ci":3},{"id":"bk_e1f8bbcd65","t":"영등포 타임스퀘어","b":"서울","c":"버킷리스트","m":"쇼핑 · 2026/03/29","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","romantic"],"io":"in","bk":true,"s":"","sp":"s27","ci":4},{"id":"bk_bc4fb12d12","t":"양화한강공원 + 선유도공원","b":"서울","c":"버킷리스트","m":"공원","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"10월·11월","sp":"s27","ci":5},{"id":"bk_3793fe0617","t":"올림픽공원","b":"서울","c":"버킷리스트","m":"공원","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"5월·6월","sp":"s28","ci":0},{"id":"bk_22ec2f86fe","t":"예술의 전당","b":"서울","c":"버킷리스트","m":"공연","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","romantic"],"io":"in","bk":true,"s":"","sp":"s28","ci":1},{"id":"bk_0100ca26b0","t":"국립중앙박물관","b":"서울","c":"버킷리스트","m":"전시","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","romantic"],"io":"in","bk":true,"s":"여름·겨울","sp":"s28","ci":2},{"id":"bk_07be57ef46","t":"안국역 근처","b":"서울","c":"버킷리스트","m":"한옥거리","u":"","d":true,"f":false,"k":0,"ty":"액티비티·버킷","ar":"북촌","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"","sp":"s28","ci":3},{"id":"bk_adaa39771d","t":"서촌","b":"서울","c":"버킷리스트","m":"골목","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"서촌","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"","sp":"s28","ci":4},{"id":"bk_ef5343bf39","t":"문래 창작촌","b":"서울","c":"버킷리스트","m":"예술거리","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"기타·전국","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"","sp":"s28","ci":5},{"id":"bk_4afe16ccd6","t":"해방촌","b":"서울","c":"버킷리스트","m":"골목/카페 · 야경","u":"","d":false,"f":false,"k":0,"ty":"카페·디저트","ar":"용산·이태원","x":["cafe","night","outdoor","relax","romantic"],"io":"in","bk":true,"s":"","sp":"s29","ci":0},{"id":"bk_98bff1bc5b","t":"성수 (서울숲)","b":"서울","c":"버킷리스트","m":"공원/산책 · 피크닉","u":"","d":false,"f":false,"k":0,"ty":"액티비티·버킷","ar":"성수동","x":["active","culture","outdoor","romantic"],"io":"mix","bk":true,"s":"4월·5월·10월·11월","sp":"s29","ci":1},{"id":"zip001","t":"크리스마스 트리 꾸미기","m":"","k":1,"v":["season","craft","romantic"],"io":"in","ar":[]},{"id":"zip002","t":"찜질방/스파","m":"서울 근교 추천: 숲속한방랜드(서대문), 스파렉스 굿모닝시티(중구), 아쿠아필드(고양·하남), 스파디움24(남양주), 북수원 온천, 미리내힐빙클럽(양평), 숲속숯가마(용인), 네이처스파(파주), 율암온천(화성)","k":1,"v":["relax"],"io":"in","ar":[]},{"id":"zip003","t":"해방촌 신흥시장","m":"","k":1,"v":["food","outdoor"],"io":"mix","ar":["용산·이태원"]},{"id":"zip004","t":"커플 요가/필라테스","m":"","k":1,"v":["active","relax"],"io":"in","ar":[]},{"id":"zip005","t":"아이스 스케이트","m":"그랜드하얏트서울 아이스링크도 여기에","k":1,"v":["season","active","romantic"],"io":"mix","ar":["한남동"]},{"id":"zip006","t":"등산","m":"","k":1,"v":["active","outdoor"],"io":"out","ar":[]},{"id":"zip007","t":"이케아 구경","m":"이케아 크리스마스 마켓 시즌에","k":1,"v":["cafe","food"],"io":"in","ar":[]},{"id":"zip008","t":"스몹","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip009","t":"원데이클래스 체험","m":"도자기·터프팅·향수·드로잉까지","k":1,"v":["craft","romantic"],"io":"in","ar":[]},{"id":"zip010","t":"보드게임카페","m":"졸리앤로저, 스플렌더, 카후나, 로스트시티, 산토리니, 클라스크, 카르카손, 캐스캐디아, 7원더스, 윙스팬 등","k":1,"v":["active","cafe"],"io":"in","ar":[]},{"id":"zip011","t":"서울 근교 대형 카페","m":"김포·파주·남양주·포천","k":1,"v":["cafe","outdoor"],"io":"mix","ar":[]},{"id":"zip012","t":"민속촌","m":"","k":1,"v":["culture","outdoor"],"io":"mix","ar":[]},{"id":"zip013","t":"PC방","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip014","t":"자동차 극장","m":"","k":1,"v":["romantic","photo"],"io":"in","ar":[]},{"id":"zip015","t":"식물원","m":"일월수목원, 가평수목원, 서울식물원","k":1,"v":["outdoor","culture","relax"],"io":"mix","ar":[]},{"id":"zip016","t":"혜화 연극","m":"나의 장례식","k":1,"v":["culture","night"],"io":"in","ar":[]},{"id":"zip017","t":"족욕카페","m":"","k":1,"v":["relax","cafe"],"io":"in","ar":[]},{"id":"zip018","t":"단풍 명소 가기","m":"남산, 덕수궁길, 삼청동길, 화담숲","k":1,"v":["outdoor","photo","season"],"io":"out","ar":[]},{"id":"zip019","t":"클라이밍","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip020","t":"한강 산책 + 오리배/유람선","m":"","k":1,"v":["outdoor","romantic","active"],"io":"out","ar":["여의도"]},{"id":"zip021","t":"스크린야구","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip022","t":"동묘 구제시장","m":"","k":1,"v":["culture","food"],"io":"mix","ar":[]},{"id":"zip023","t":"시장 데이트","m":"광장시장, 통인시장, 망원시장","k":1,"v":["food","outdoor"],"io":"mix","ar":["망원"]},{"id":"zip024","t":"다도체험","m":"","k":1,"v":["craft","culture","relax"],"io":"in","ar":[]},{"id":"zip025","t":"커플 심리카페","m":"","k":1,"v":["cafe","craft"],"io":"in","ar":[]},{"id":"zip026","t":"서울 둘레길 도장깨기","m":"","k":1,"v":["outdoor","active"],"io":"out","ar":[]},{"id":"zip027","t":"크리스마스 팝업","m":"신세계, 더현대","k":1,"v":["season","culture","photo"],"io":"in","ar":["여의도","성수동"]},{"id":"zip028","t":"서로의 대학교 탐방","m":"","k":1,"v":["outdoor","photo"],"io":"mix","ar":[]},{"id":"zip029","t":"교복 데이트","m":"","k":1,"v":["photo","romantic"],"io":"mix","ar":[]},{"id":"zip030","t":"VR 체험","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip031","t":"재즈바/라이브바","m":"","k":1,"v":["night","drink","music"],"io":"in","ar":["을지로","용산·이태원"]},{"id":"zip032","t":"만화카페","m":"","k":1,"v":["cafe","relax"],"io":"in","ar":[]},{"id":"zip033","t":"서울 근교 아울렛 쇼핑","m":"김포, 여주, 기흥, 이천, 파주, 송도","k":1,"v":["food","cafe"],"io":"in","ar":[]},{"id":"zip034","t":"K리그 직관","m":"","k":1,"v":["active","outdoor"],"io":"out","ar":[]},{"id":"zip035","t":"커플 사주·신년운세 보러가기","m":"","k":1,"v":["culture","season"],"io":"in","ar":[]},{"id":"zip036","t":"아쿠아리움","m":"","k":1,"v":["culture","romantic"],"io":"in","ar":[]},{"id":"zip037","t":"핀란드식 사우나 펜션/카페","m":"","k":1,"v":["relax","cafe"],"io":"mix","ar":[]},{"id":"zip038","t":"세빛섬 튜브스터","m":"","k":1,"v":["active","romantic","night"],"io":"out","ar":["여의도"]},{"id":"zip039","t":"오락실","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip040","t":"실내양궁","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip041","t":"시립서울천문대","m":"","k":1,"v":["night","culture","romantic"],"io":"in","ar":[]},{"id":"zip042","t":"동대문 DDP","m":"","k":1,"v":["culture","night","photo"],"io":"mix","ar":[]},{"id":"zip043","t":"커플 마사지","m":"","k":1,"v":["relax"],"io":"in","ar":[]},{"id":"zip044","t":"임장 데이트","m":"","k":1,"v":["active","outdoor"],"io":"mix","ar":[]},{"id":"zip045","t":"낙산공원","m":"","k":1,"v":["outdoor","night","romantic"],"io":"out","ar":["성북"]},{"id":"zip046","t":"남한산성","m":"","k":1,"v":["outdoor","active"],"io":"out","ar":[]},{"id":"zip047","t":"미디어아트 전시 관람","m":"","k":1,"v":["culture","photo"],"io":"in","ar":[]},{"id":"zip048","t":"와인 시음회","m":"","k":1,"v":["drink","romantic"],"io":"in","ar":[]},{"id":"zip049","t":"군고구마, 붕어빵 사먹기","m":"","k":1,"v":["food","season"],"io":"out","ar":[]},{"id":"zip050","t":"스키장 / 스노우보드","m":"","k":1,"v":["season","active","outdoor"],"io":"out","ar":[]},{"id":"zip051","t":"피크닉 전시 (회현)","m":"","k":1,"v":["culture","romantic","photo"],"io":"in","ar":[]},{"id":"zip052","t":"플스방","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip053","t":"남산골 한옥마을","m":"서울 중구","k":1,"v":["culture","outdoor","photo"],"io":"mix","ar":[]},{"id":"zip054","t":"온천 워터파크","m":"","k":1,"v":["relax","active"],"io":"mix","ar":[]},{"id":"zip055","t":"호텔 애프터눈티 세트 먹기","m":"시그니엘 더 라운지, 롯데 페닌슐라 라운지바, 그랜드하얏트 갤러리, 소피텔 레스파스, 호텔 나루 라운지 앤 데크","k":1,"v":["food","romantic","relax"],"io":"in","ar":["잠실","마포"]},{"id":"zip056","t":"노량진 수산시장","m":"방어 🫶","k":1,"v":["food","outdoor"],"io":"mix","ar":[]},{"id":"zip057","t":"크리스마스 카페","m":"","k":1,"v":["cafe","season","photo"],"io":"in","ar":[]},{"id":"zip058","t":"향수공방","m":"","k":1,"v":["craft","romantic"],"io":"in","ar":[]},{"id":"zip059","t":"셀프사진관","m":"","k":1,"v":["photo"],"io":"in","ar":[]},{"id":"zip060","t":"양떼목장","m":"","k":1,"v":["outdoor","photo","active"],"io":"out","ar":[]},{"id":"zip061","t":"LP 카페/바","m":"뮤직컴플렉스서울(인사동), 바이닐 성수, 피즈소셜클럽(을지로), 카페 마나랑(잠실), 시노라 서촌, 하우스오브바이닐(연희), 바숨(목동), 울프소셜클럽(한남)","k":1,"v":["night","drink","music"],"io":"in","ar":["을지로","성수동","합정","한남동","서촌","잠실"]},{"id":"zip062","t":"인천 차이나타운","m":"","k":1,"v":["food","outdoor"],"io":"out","ar":[]},{"id":"zip063","t":"루지 체험","m":"","k":1,"v":["active","outdoor"],"io":"out","ar":[]},{"id":"zip064","t":"렛츠런파크","m":"서울, 부산, 제주","k":1,"v":["active","outdoor"],"io":"out","ar":[]},{"id":"zip065","t":"상암 하늘공원","m":"","k":1,"v":["outdoor","night","photo"],"io":"out","ar":["마포"]},{"id":"zip066","t":"안마의자 카페","m":"","k":1,"v":["relax","cafe"],"io":"in","ar":[]},{"id":"zip067","t":"돈의문박물관마을","m":"","k":1,"v":["culture","outdoor"],"io":"mix","ar":[]},{"id":"zip068","t":"영화음악 콘서트","m":"","k":1,"v":["culture","night","romantic"],"io":"in","ar":[]},{"id":"zip069","t":"파주 콩치노콩크리트","m":"음악감상 데이트","k":1,"v":["culture","night","music"],"io":"in","ar":[]},{"id":"zip070","t":"정동길 산책","m":"","k":1,"v":["outdoor","romantic","culture"],"io":"out","ar":[]},{"id":"zip071","t":"캠핑","m":"","k":1,"v":["outdoor","season","romantic"],"io":"out","ar":[]},{"id":"zip072","t":"서울 경희궁","m":"","k":1,"v":["culture","outdoor"],"io":"out","ar":[]},{"id":"zip073","t":"테크런 - 발판게임","m":"","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip074","t":"커피/티 오마카세","m":"","k":1,"v":["cafe","romantic"],"io":"in","ar":[]},{"id":"zip075","t":"을지로 망우삼림 20세기인쇄사무실","m":"필름현상 👍","k":1,"v":["culture","photo"],"io":"in","ar":["을지로"]},{"id":"zip076","t":"원주 뮤지엄산","m":"","k":1,"v":["culture"],"io":"mix","ar":[]},{"id":"zip077","t":"야외방탈출","m":"","k":1,"v":["active","outdoor"],"io":"out","ar":[]},{"id":"zip078","t":"사격장","m":"스크린 사격, 클레이 사격","k":1,"v":["active"],"io":"in","ar":[]},{"id":"zip079","t":"커플스냅 / 스튜디오 커플 사진","m":"","k":1,"v":["photo","romantic"],"io":"mix","ar":[]},{"id":"zip080","t":"파주 미메시스아트뮤지엄","m":"","k":1,"v":["culture"],"io":"in","ar":[]},{"id":"zip081","t":"석파정 서울미술관","m":"","k":1,"v":["culture","outdoor"],"io":"mix","ar":[]},{"id":"zip082","t":"프라이빗 영화관","m":"","k":1,"v":["romantic","culture"],"io":"in","ar":[]},{"id":"zip083","t":"북카페","m":"소전서림(청담), 블루도어북스(한남), 카페꼼마(합정), 여의도 레스트, 더숲 초소책방, 지혜의 숲(파주) 외 다수","k":1,"v":["cafe","culture","relax"],"io":"in","ar":["한남동","합정","여의도"]},{"id":"zip084","t":"양조장 투어","m":"","k":1,"v":["drink","culture"],"io":"in","ar":[]},{"id":"zip085","t":"서울스카이","m":"","k":1,"v":["night","romantic","photo"],"io":"in","ar":["잠실"]},{"id":"zip086","t":"연말 콘서트 보러가기","m":"","k":1,"v":["culture","night","season"],"io":"in","ar":[]},{"id":"zip087","t":"용산공원 부분개방부지","m":"","k":1,"v":["outdoor","romantic"],"io":"out","ar":["용산·이태원"]},{"id":"zip088","t":"원데이 드로잉 클래스","m":"","k":1,"v":["craft","culture"],"io":"in","ar":[]},{"id":"zip089","t":"새해 계획 세우기","m":"","k":1,"v":["season","cafe"],"io":"in","ar":[]},{"id":"zip090","t":"창경궁 대온실","m":"","k":1,"v":["culture","outdoor","photo"],"io":"mix","ar":[]},{"id":"zip091","t":"크리스마스 리스 만들기","m":"","k":1,"v":["season","craft"],"io":"in","ar":[]},{"id":"zip092","t":"오디오 박물관 - 오디움","m":"서초","k":1,"v":["culture","music"],"io":"in","ar":[]},{"id":"zip093","t":"파주 마장호수","m":"출렁다리, 카누, 카약","k":1,"v":["outdoor","active","photo"],"io":"out","ar":[]},{"id":"zip094","t":"별마당도서관","m":"서울, 수원","k":1,"v":["culture","cafe","photo"],"io":"in","ar":[]},{"id":"zip095","t":"고양이 카페","m":"","k":1,"v":["cafe","relax"],"io":"in","ar":[]},{"id":"zip096","t":"터프팅 체험","m":"","k":1,"v":["craft"],"io":"in","ar":[]},{"id":"zip097","t":"현대카드 스토리지","m":"한남동","k":1,"v":["culture","cafe"],"io":"in","ar":["한남동"]},{"id":"zip098","t":"연희 크리스마스 타운","m":"","k":1,"v":["season","night","photo"],"io":"out","ar":["마포"]},{"id":"zip099","t":"플립북 포토부스","m":"연남동","k":1,"v":["photo"],"io":"in","ar":["연남"]},{"id":"zip100","t":"겨울바다 보러가기","m":"","k":1,"v":["outdoor","season","romantic"],"io":"out","ar":[]},{"id":"zip101","t":"타로 보러가기","m":"","k":1,"v":["culture","romantic"],"io":"in","ar":[]},{"id":"zip102","t":"스탬프 투어","m":"","k":1,"v":["active","outdoor"],"io":"mix","ar":[]},{"id":"zip103","t":"실내 캠핑","m":"","k":1,"v":["romantic","season","relax"],"io":"in","ar":[]},{"id":"zip104","t":"겨울 빛 축제 보러가기","m":"","k":1,"v":["season","night","photo"],"io":"out","ar":[]},{"id":"zip105","t":"뱅쇼 만들어보기","m":"","k":1,"v":["drink","craft","season"],"io":"in","ar":[]},{"id":"zip106","t":"새해 카운트다운 명소 가기","m":"","k":1,"v":["season","night"],"io":"out","ar":[]},{"id":"zip107","t":"홈 베이킹","m":"쿠키, 케이크, 구움과자","k":1,"v":["craft","food","cafe"],"io":"in","ar":[]},{"id":"zip108","t":"필름카메라로 데이트 기록","m":"","k":1,"v":["photo","romantic"],"io":"mix","ar":[]},{"id":"zip109","t":"딸기 농장 체험","m":"","k":1,"v":["outdoor","food","season"],"io":"out","ar":[]},{"id":"zip110","t":"겨울스팟 구경","m":"나홀로나무, 경복궁 향원정, 은평 한옥마을","k":1,"v":["outdoor","photo","season"],"io":"out","ar":[]},{"id":"zip111","t":"헤드스파","m":"","k":1,"v":["relax"],"io":"in","ar":[]},{"id":"zip112","t":"맥주공방 수제맥주 만들기","m":"","k":1,"v":["drink","craft"],"io":"in","ar":[]},{"id":"zip113","t":"실내 동물원","m":"","k":1,"v":["culture","active"],"io":"in","ar":[]},{"id":"zip114","t":"애견카페","m":"","k":1,"v":["cafe","relax"],"io":"in","ar":["성수동"]},{"id":"zip115","t":"뮤지컬 펍","m":"","k":1,"v":["culture","night","drink"],"io":"in","ar":[]},{"id":"zip116","t":"가구 쇼룸 구경","m":"","k":1,"v":["cafe","craft"],"io":"in","ar":[]},{"id":"zip117","t":"전통주/담금주 원데이 클래스","m":"","k":1,"v":["drink","craft"],"io":"in","ar":[]},{"id":"zip118","t":"건강검진 데이트","m":"","k":1,"v":["relax"],"io":"in","ar":[]},{"id":"zip119","t":"해외여행","m":"","k":1,"v":["romantic"],"io":"out","ar":[]},{"id":"zip120","t":"아르떼뮤지엄","m":"제주, 강릉, 여수, 부산","k":1,"v":["culture","photo"],"io":"in","ar":[]},{"id":"zip121","t":"템플 스테이","m":"","k":1,"v":["relax","culture"],"io":"mix","ar":[]},{"id":"zip122","t":"친구 커플과 더블 데이트","m":"","k":1,"v":["food","drink"],"io":"in","ar":[]},{"id":"zip123","t":"설산 등산하기","m":"","k":1,"v":["outdoor","active","season"],"io":"out","ar":[]},{"id":"zip124","t":"눈썰매 타러가기","m":"","k":1,"v":["season","active","outdoor"],"io":"out","ar":[]},{"id":"zip125","t":"현대카드 아트 라이브러리","m":"","k":1,"v":["culture"],"io":"in","ar":["한남동"]},{"id":"zip126","t":"ChatGPT로 커플 궁합보기","m":"","k":1,"v":["culture"],"io":"in","ar":[]},{"id":"zip127","t":"타코야키 만들기 체험 카페","m":"","k":1,"v":["food","craft"],"io":"in","ar":[]},{"id":"zip128","t":"한옥 스테이","m":"","k":1,"v":["romantic","relax","culture"],"io":"in","ar":[]},{"id":"zip129","t":"풋샵 발 마사지","m":"","k":1,"v":["relax"],"io":"in","ar":[]},{"id":"zip130","t":"디즈니랜드","m":"상해, 홍콩, 도쿄","k":1,"v":["active","romantic"],"io":"out","ar":[]},{"id":"zip131","t":"아쿠아리움 카페","m":"","k":1,"v":["cafe","culture"],"io":"in","ar":[]},{"id":"zip132","t":"노천탕 숙소","m":"","k":1,"v":["relax","romantic","season"],"io":"mix","ar":[]},{"id":"zip133","t":"닌텐도카페","m":"","k":1,"v":["active","cafe"],"io":"in","ar":[]},{"id":"zip134","t":"인사동 컬러풀뮤지엄","m":"","k":1,"v":["culture","photo"],"io":"in","ar":[]},{"id":"zip135","t":"북악 스카이웨이 드라이브","m":"","k":1,"v":["night","romantic"],"io":"in","ar":[]},{"id":"zip136","t":"하남/고양 스타필드 찜질스파","m":"","k":1,"v":["relax"],"io":"in","ar":[]},{"id":"zip137","t":"낚시 카페","m":"","k":1,"v":["active","relax"],"io":"in","ar":[]},{"id":"zip138","t":"트레킹","m":"","k":1,"v":["outdoor","active"],"io":"out","ar":[]},{"id":"zip139","t":"커플 심리 검사","m":"","k":1,"v":["culture","romantic"],"io":"in","ar":[]}];
+  var TYPES = ["맛집", "카페·디저트", "바·LP·와인", "호텔 라운지", "숙소·여행", "액티비티·버킷"];
+  var AREAS = ["여의도", "한남동", "성수동", "뚝섬", "북촌", "서촌", "을지로", "망원", "합정", "서울역", "압구정", "용산·이태원", "수원", "기타·전국"];
+  var BY = {}, PLACES = [];
+  for (var i = 0; i < ITEMS.length; i++) {
+    var it = ITEMS[i];
+    BY[it.id] = it;
+    if (it.k === 0) PLACES.push(it);
+  }
+
+  // ── 링크로 직접 추가한 장소 (localStorage dl_custom_<id>) ─────
+  var CUSTOM = (function(){
+    var out = [];
+    try {
+      for (var n = 0; n < localStorage.length; n++) {
+        var ck = localStorage.key(n);
+        if (!ck || ck.indexOf('dl_custom_') !== 0) continue;
+        var craw = localStorage.getItem(ck);
+        if (!craw) continue;
+        try {
+          var co = JSON.parse(craw);
+          if (!co || !co.t) continue;
+          co.id = ck.slice(10);
+          co.k = 0; co.cu = 1; co.d = false; co.f = false;
+          co.ty = co.ty || '액티비티·버킷'; co.ar = co.ar || '기타·전국';
+          co.m = co.m || ''; co.u = co.u || '';
+          co.x = co.x || []; co.io = co.io || 'mix';
+          out.push(co);
+        } catch (e2) {}
+      }
+    } catch (e) {}
+    out.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+    return out;
+  })();
+  for (var cvi = 0; cvi < CUSTOM.length; cvi++) {
+    ITEMS.unshift(CUSTOM[cvi]);
+    BY[CUSTOM[cvi].id] = CUSTOM[cvi];
+    PLACES.unshift(CUSTOM[cvi]);
+  }
+
+  function get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
+  function set(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+  function fmtDate(v){ return v ? String(v).replace(/-/g, '.') : ''; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function hash(s){ var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100000; return h; }
+  function tyLabel(t){ return t === '액티비티·버킷' ? '액티비티' : t; }
+
+  // 저장값은 읽기만 한다 (로드 시 덮어쓰기 금지)
+  for (var j = 0; j < PLACES.length; j++) {
+    var p = PLACES[j];
+    p.done = !!p.d; p.date = ''; p.rev = '';
+    var dv = get('dl_done_' + p.id);
+    var dt = get('dl_date_' + p.id);
+    var rv = get('dl_review_' + p.id);
+    if (dv === '1') p.done = true; else if (dv === '0') p.done = false;
+    if (dt) p.date = dt;
+    if (rv) p.rev = rv;
+  }
+
+  var state = { tab: 'all', ty: '', ar: '', q: '' };
+  var el = {
+    list: document.getElementById('list'),
+    chipsType: document.getElementById('chipsType'),
+    chipsArea: document.getElementById('chipsArea'),
+    q: document.getElementById('q'),
+    clear: document.getElementById('clearQ'),
+    doneNum: document.getElementById('doneNum'),
+    totalNum: document.getElementById('totalNum'),
+    pct: document.getElementById('pct'),
+    bar: document.getElementById('barFill'),
+    sub: document.getElementById('bubbleSub'),
+    visCount: document.getElementById('visCount'),
+    todoCount: document.getElementById('todoCount'),
+    sheet: document.getElementById('sheet'),
+    scrim: document.getElementById('scrim'),
+    sbody: document.getElementById('sbody'),
+    toast: document.getElementById('toast')
+  };
+  var current = null, toastTimer = null, qTimer = null, revTimer = null, delArm = '';
+
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.6l5 5L20 6.4"/></svg>';
+  var STAMP = '<span class="stamp"><b>다녀옴</b><i>VISITED ✓</i></span>';
+
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove('on'); }, 2200);
+  }
+
+  function saveDone(p, val){
+    p.done = val;
+    set('dl_done_' + p.id, val ? '1' : '0');
+    if (val && !p.date) {
+      p.date = todayStr();
+      set('dl_date_' + p.id, p.date);
+    }
+  }
+
+  function counts(){
+    var total = PLACES.length, done = 0;
+    for (var i = 0; i < PLACES.length; i++) if (PLACES[i].done) done++;
+    return { total: total, done: done, todo: total - done };
+  }
+
+  function renderStats(){
+    var c = counts();
+    var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+    el.doneNum.textContent = c.done;
+    el.totalNum.textContent = c.total;
+    el.pct.textContent = pct + '%';
+    el.bar.style.width = pct + '%';
+    el.sub.innerHTML = '둘이서 <b>' + c.done + '</b>곳 다녀왔어';
+    document.querySelector('.tab[data-tab="all"] .n').textContent = c.total;
+    document.querySelector('.tab[data-tab="todo"] .n').textContent = c.todo;
+    document.querySelector('.tab[data-tab="done"] .n').textContent = c.done;
+  }
+
+  function buildChips(){
+    function row(box, heads, key){
+      var html = '<button class="chip on" data-k="' + key + '" data-v="">전체</button>';
+      if (key === 'ty') {
+        var bn = 0;
+        for (var b = 0; b < PLACES.length; b++) if (PLACES[b].c === '버킷리스트') bn++;
+        html += '<button class="chip star" data-k="ty" data-v="__bkt">★ 버킷리스트만<span class="c">' + bn + '</span></button>';
+      }
+      for (var i = 0; i < heads.length; i++) {
+        var h = heads[i], n = 0;
+        for (var j = 0; j < PLACES.length; j++) {
+          if (key === 'ty' ? PLACES[j].ty === h : PLACES[j].ar === h) n++;
+        }
+        if (!n) continue;
+        html += '<button class="chip" data-k="' + key + '" data-v="' + esc(h) + '">' + esc(h) + '<span class="c">' + n + '</span></button>';
+      }
+      box.innerHTML = html;
+    }
+    row(el.chipsType, TYPES, 'ty');
+    row(el.chipsArea, AREAS, 'ar');
+  }
+
+  function matchTab(p){
+    if (state.tab === 'todo') return !p.done;
+    if (state.tab === 'done') return p.done;
+    return true;
+  }
+  function matchType(p){
+    if (!state.ty) return true;
+    if (state.ty === '__bkt') return p.c === '버킷리스트';
+    return p.ty === state.ty;
+  }
+  function matchArea(p){ return !state.ar || p.ar === state.ar; }
+  function matchQ(p){
+    if (!state.q) return true;
+    var s = (p.t + ' ' + p.m + ' ' + p.ty + ' ' + p.ar + ' ' + (p.c || '') + ' ' + (p.b || '')).toLowerCase();
+    return s.indexOf(state.q.toLowerCase()) !== -1;
+  }
+  function visible(){
+    return PLACES.filter(function(p){ return matchTab(p) && matchType(p) && matchArea(p) && matchQ(p); });
+  }
+
+  function visitLine(p){
+    if (!p.done || (!p.date && !p.rev)) return '';
+    var d = p.date ? '<span class="vdate">' + fmtDate(p.date) + ' 방문</span>' : '';
+    var r = p.rev ? '<span class="rv">“' + esc(p.rev) + '”</span>' : '';
+    return '<div class="vline">' + d + r + '</div>';
+  }
+
+  function render(){
+    renderStats();
+    var vis = visible();
+    var todo = 0;
+    for (var i = 0; i < vis.length; i++) if (!vis[i].done) todo++;
+    el.visCount.textContent = vis.length;
+    el.todoCount.textContent = todo;
+
+    if (!vis.length) {
+      el.list.innerHTML = '<div class="empty"><img class="ep" src="hero-puppy.png" alt="">' +
+        '<p>' + (state.q ? '검색 결과가 없어요.<br>다른 말로 찾아볼까요?' : '이 필터에는 아직 담긴 곳이 없어요.<br>다른 유형이나 동네를 눌러보세요.') + '</p></div>';
+      return;
+    }
+    var out = '';
+    for (var k = 0; k < vis.length; k++) {
+      var p = vis[k];
+      out += '<article class="card' + (p.done ? ' done' : '') + '" data-id="' + esc(p.id) + '">';
+      out += '<div class="cmain"><div class="meta">' +
+             (p.cu ? '<span class="cu">＋ 직접 추가</span>' : '') +
+             (p.bk ? '<span class="bkt">★ 버킷</span>' : '') +
+             '<span class="ty">' + esc(tyLabel(p.ty)) + '</span><span class="ar">' + esc(p.ar) + '</span>' +
+             (p.f ? '<span class="today"><i></i>이번 주말</span>' : '') +
+             (p.s ? '<span class="season">추천 ' + esc(p.s) + '</span>' : '') + '</div>';
+      out += '<h3>' + esc(p.t) + '</h3>';
+      if (p.m) out += '<p class="memo">' + esc(p.m) + '</p>';
+      out += visitLine(p);
+      out += '<div class="foot">' +
+             (p.u ? '<a class="map" href="' + esc(p.u) + '" target="_blank" rel="noopener">지도 보기 <span>↗</span></a>'
+                  : '<span class="map off">지도 없음</span>') +
+             '<button class="chk' + (p.done ? ' on' : '') + '" data-act="chk" aria-pressed="' + (p.done ? 'true' : 'false') + '">' +
+             '<span class="box">' + CHECK + '</span>' + (p.done ? '다녀온 곳' : '다녀왔어요') + '</button>';
+      out += '</div></div>';
+      out += (p.sp
+        ? '<span class="th" style="--k:' + p.ci + '"><img src="imgs/' + esc(p.sp) + '.jpg" alt="" loading="lazy" decoding="async">' + (p.done ? STAMP : '') + '</span>'
+        : '<span class="th ph">' + (p.done ? STAMP : '<b>NEW</b>') + '</span>');
+      out += '</article>';
+    }
+    el.list.innerHTML = out;
+  }
+
+  // ── 추천: 코스 2 + 같은 동네 장소 2 ───────────────────────────
+  function ioLabel(io){ return io === 'out' ? '야외' : (io === 'in' ? '실내' : '실내·야외'); }
+
+  function recommend(p){
+    var px = p.x || [], pio = p.io || 'mix';
+    var scored = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var z = ITEMS[i];
+      if (z.k !== 1) continue;
+      var s = 0;
+      for (var a = 0; a < z.v.length; a++) if (px.indexOf(z.v[a]) !== -1) s += 2;
+      if (z.ar && z.ar.indexOf(p.ar) !== -1) s += 5;
+      if (z.io === pio) s += 1.2; else if (z.io === 'mix' || pio === 'mix') s += 0.6;
+      s += (hash(p.id + z.id) % 9) / 10;
+      scored.push({ z: z, s: s });
+    }
+    scored.sort(function(a, b){ return b.s - a.s; });
+    var picks = [scored[0].z, scored[1].z];
+
+    var near = [];
+    if (p.ar !== '기타·전국') {
+      for (var j = 0; j < PLACES.length; j++) {
+        var n = PLACES[j];
+        if (n.id === p.id || n.ar !== p.ar) continue;
+        near.push(n);
+      }
+      near.sort(function(a, b){
+        var at = a.ty === p.ty ? 0 : 1, bt = b.ty === p.ty ? 0 : 1;
+        if (at !== bt) return at - bt;
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        return a.t < b.t ? -1 : 1;
+      });
+      near = near.slice(0, 2);
+      picks = picks.concat(near);
+    }
+    var k = 2;
+    while (picks.length < 4 && k < scored.length) picks.push(scored[k++].z);
+    return { courses: [scored[0].z, scored[1].z], near: near, all: picks.slice(0, 4) };
+  }
+
+  function fillSheet(p){
+    var areaWord = p.ar === '기타·전국' ? '전국' : p.ar;
+    var rec = recommend(p);
+    var h = '';
+    if (p.sp) h += '<div class="sphoto" style="--k:' + p.ci + '"><img src="imgs/' + esc(p.sp) + '.jpg" alt=""' + (p.done ? ' class="gs"' : '') + '>' + (p.done ? STAMP : '') + '</div>';
+    h += '<div class="smeta">' +
+         (p.cu ? '<span class="cu">＋ 직접 추가</span>' : '') +
+         (p.bk ? '<span class="bkt">★ 버킷</span>' : '') +
+         '<span class="ty">' + esc(tyLabel(p.ty)) + '</span><span class="ar">' + esc(p.ar) + '</span>' +
+         (p.f ? '<span class="today"><i></i>이번 주말</span>' : '') +
+         (currentMode === 'random' ? '<span class="today"><i></i>랜덤 픽</span>' : '') + '</div>';
+    h += '<h2 id="sheetTitle">' + esc(p.t) + '</h2>';
+    if (p.m) h += '<p class="smemo">' + esc(p.m) + '</p>';
+    if (p.s) h += '<p class="sseason">추천 시기 · ' + esc(p.s) + '</p>';
+    if (p.u) h += '<a class="smap" href="' + esc(p.u) + '" target="_blank" rel="noopener">지도에서 보기 <span>↗</span></a>';
+
+    h += '<div class="vbox' + (p.done ? ' on' : '') + '" id="vbox">';
+    h += '<button class="vtoggle' + (p.done ? ' on' : '') + '" data-act="vtoggle" aria-pressed="' + (p.done ? 'true' : 'false') + '">' +
+         '<span class="box">' + CHECK + '</span>' + (p.done ? '다녀온 곳' : '다녀왔어요') + '</button>';
+    h += '<div class="vfields">';
+    h += '<label class="fld"><span>다녀온 날짜</span><input type="date" id="vdate" value="' + esc(p.date) + '"></label>';
+    h += '<label class="fld"><span>한줄 후기</span><input type="text" id="vrev" maxlength="80" value="' + esc(p.rev) + '" placeholder="오늘 어땠어? (선택)"></label>';
+    h += '</div>';
+    h += '<p class="vhint">' + (p.done ? '날짜와 후기는 언제든 고칠 수 있어요.' : '날짜를 넣으면 다녀온 곳에 담겨요.') + '</p>';
+    h += '</div>';
+
+    if (p.cu) h += '<div class="delbox" id="delbox"><button class="delbtn" data-act="del">추가한 장소 삭제</button></div>';
+
+    h += '<div class="recs"><div class="rechead"><h3>이런 코스로 가보세요 <em>✨</em></h3>' +
+         '<p>' + (p.ar === '기타·전국' ? '코스 아이디어 139개 중 결이 맞는 걸로 골랐어요' : '코스 아이디어 139개와 ' + esc(areaWord) + ' 근처 장소에서 골랐어요') + '</p></div><div class="reclist">';
+    var n = 1;
+    for (var i = 0; i < rec.all.length && i < 4; i++) {
+      var it = rec.all[i], no = pad(n++);
+      if (it.k === 1) {
+        h += '<button class="rec course" data-rec="' + it.id + '">' +
+             '<span class="rno">' + no + '</span><span class="rbody">' +
+             '<span class="rt">' + esc(it.t) + '</span>' +
+             '<span class="rmeta">코스 아이디어 · ' + ioLabel(it.io) + (it.ar && it.ar.length ? ' · ' + esc(it.ar[0]) : '') + '</span>' +
+             (it.m ? '<span class="rmemo">' + esc(it.m) + '</span>' : '') +
+             '</span></button>';
+      } else {
+        h += '<button class="rec place" data-open="' + it.id + '">' +
+             '<span class="rno">' + no + '</span><span class="rbody">' +
+             '<span class="rt">' + esc(it.t) + '</span>' +
+             '<span class="rmeta">' + (it.bk ? '★ 버킷 · ' : '') + esc(tyLabel(it.ty)) + ' · ' + esc(it.ar) + ' · ' + (it.done ? '다녀온 곳' : '안 가본 곳') + '</span>' +
+             (it.m ? '<span class="rmemo">' + esc(it.m) + '</span>' : '') +
+             '</span></button>';
+      }
+    }
+    h += '</div></div>';
+    el.sbody.innerHTML = h;
+    el.sbody.scrollTop = 0;
+  }
+
+  var currentMode = '';
+  function openSheet(id, mode){
+    var p = BY[id];
+    if (!p || p.k !== 0) return;
+    current = id; currentMode = mode || '';
+    fillSheet(p);
+    el.sheet.classList.add('on');
+    el.scrim.classList.add('on');
+    document.body.classList.add('lock');
+    var c = document.querySelector('.card[data-id="' + id + '"]');
+    if (c) c.classList.add('pick');
+    setTimeout(function(){ if (c) c.classList.remove('pick'); }, 1600);
+  }
+  function closeSheet(){
+    el.sheet.classList.remove('on');
+    el.scrim.classList.remove('on');
+    document.body.classList.remove('lock');
+    current = null;
+    delArm = '';
+    render();
+  }
+
+  // ── list events ────────────────────────────────────────────
+  el.list.addEventListener('click', function(e){
+    if (e.target.closest('a')) return;
+    var card = e.target.closest('.card');
+    if (!card) return;
+    var p = BY[card.getAttribute('data-id')];
+    if (!p) return;
+    var chk = e.target.closest('[data-act="chk"]');
+    if (chk) {
+      e.preventDefault();
+      saveDone(p, !p.done);
+      render();
+      toast(p.done ? '다녀온 곳에 담았어요 · 카드를 눌러 날짜·후기를 적어보세요' : '다녀온 곳에서 뺐어요');
+      return;
+    }
+    openSheet(p.id);
+  });
+
+  // ── tabs / chips / search / dice ──────────────────────────
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if (!b) return;
+    state.tab = b.getAttribute('data-tab');
+    Array.prototype.forEach.call(this.querySelectorAll('.tab'), function(t){ t.classList.toggle('on', t === b); });
+    render();
+  });
+
+  function chipHandler(box){
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      var key = b.getAttribute('data-k');
+      var val = b.getAttribute('data-v') || '';
+      if (key === 'ty') state.ty = val; else state.ar = val;
+      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c === b); });
+      if (b.scrollIntoView) { try { b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch(err) {} }
+      render();
+    });
+  }
+  chipHandler(el.chipsType);
+  chipHandler(el.chipsArea);
+
+  el.q.addEventListener('input', function(){
+    el.clear.classList.toggle('show', !!el.q.value);
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ state.q = el.q.value.trim(); render(); }, 120);
+  });
+  el.clear.addEventListener('click', function(){
+    el.q.value = ''; state.q = ''; el.clear.classList.remove('show'); el.q.focus(); render();
+  });
+
+  document.getElementById('dice').addEventListener('click', function(){
+    var vis = visible();
+    var pool = vis.filter(function(p){ return !p.done; });
+    if (!pool.length) pool = vis;
+    if (!pool.length) { toast('이 필터에는 추천할 곳이 없어요'); return; }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    openSheet(pick.id, 'random');
+  });
+
+  // ── sheet events ──────────────────────────────────────────
+  el.sbody.addEventListener('click', function(e){
+    var close = e.target.closest('[data-act="close"]');
+    if (close) { closeSheet(); return; }
+    var vt = e.target.closest('[data-act="vtoggle"]');
+    if (vt && current) {
+      var p = BY[current];
+      saveDone(p, !p.done);
+      fillSheet(p);
+      render();
+      toast(p.done ? (p.date ? fmtDate(p.date) + ' 방문으로 저장했어요' : '다녀온 곳에 담았어요') : '다녀온 곳에서 뺐어요');
+      return;
+    }
+    var rec = e.target.closest('[data-rec]');
+    if (rec) { rec.classList.toggle('open'); return; }
+    var dv = e.target.closest('[data-act="del"]');
+    if (dv && current) {
+      var dp = BY[current];
+      if (delArm !== current) {
+        delArm = current;
+        var db = document.getElementById('delbox');
+        if (db) db.innerHTML = '<span class="delq">목록에서 뺄까요?</span>' +
+          '<button class="delbtn go" data-act="del">삭제</button>' +
+          '<button class="delbtn" data-act="delcancel">취소</button>';
+        return;
+      }
+      removeCustom(dp);
+      return;
+    }
+    var dc = e.target.closest('[data-act="delcancel"]');
+    if (dc) { delArm = ''; var db2 = document.getElementById('delbox'); if (db2) db2.innerHTML = '<button class="delbtn" data-act="del">추가한 장소 삭제</button>'; return; }
+    var op = e.target.closest('[data-open]');
+    if (op) { openSheet(op.getAttribute('data-open')); return; }
+  });
+
+  el.sbody.addEventListener('change', function(e){
+    if (e.target.id === 'vdate' && current) {
+      var p = BY[current];
+      p.date = e.target.value;
+      set('dl_date_' + p.id, p.date);
+      if (p.date && !p.done) saveDone(p, true);
+      var box = document.getElementById('vbox');
+      if (box) box.classList.add('on');
+      var vt = el.sbody.querySelector('.vtoggle');
+      if (vt) { vt.classList.add('on'); vt.setAttribute('aria-pressed', 'true'); vt.innerHTML = '<span class="box">' + CHECK + '</span>다녀온 곳'; }
+      render();
+      toast(p.date ? fmtDate(p.date) + ' 방문으로 저장했어요' : '날짜를 지웠어요');
+    }
+  });
+
+  el.sbody.addEventListener('input', function(e){
+    if (e.target.id === 'vrev' && current) {
+      var p = BY[current];
+      var val = e.target.value;
+      clearTimeout(revTimer);
+      revTimer = setTimeout(function(){
+        p.rev = val;
+        set('dl_review_' + p.id, val);
+        render();
+      }, 400);
+    }
+  });
+  el.sbody.addEventListener('blur', function(e){
+    if (e.target.id === 'vrev' && current) {
+      var p = BY[current];
+      p.rev = e.target.value;
+      set('dl_review_' + p.id, p.rev);
+      render();
+    }
+  }, true);
+
+  function removeCustom(p){
+    if (!p || !p.cu) return;
+    try {
+      localStorage.removeItem('dl_custom_' + p.id);
+      localStorage.removeItem('dl_done_' + p.id);
+      localStorage.removeItem('dl_date_' + p.id);
+      localStorage.removeItem('dl_review_' + p.id);
+    } catch (e) {}
+    ITEMS = ITEMS.filter(function(x){ return x.id !== p.id; });
+    PLACES = PLACES.filter(function(x){ return x.id !== p.id; });
+    delete BY[p.id];
+    delArm = '';
+    closeSheet();
+    buildChips();
+    render();
+    toast('목록에서 뺐어요');
+  }
+
+  el.scrim.addEventListener('click', function(){ closeSheet(); closeAdd(); });
+  document.getElementById('sclose').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (current) closeSheet(); closeAdd(); } });
+  window.addEventListener('resize', function(){
+    if (current && window.innerWidth >= 680) el.sbody.scrollTop = Math.min(el.sbody.scrollTop, 0);
+  });
+
+  // ── 장소 추가 시트 ──────────────────────────────────────────
+  var elAdd = {
+    sheet: document.getElementById('addsheet'),
+    paste: document.getElementById('addPaste'),
+    name: document.getElementById('addName'),
+    memo: document.getElementById('addMemo'),
+    types: document.getElementById('addTypes'),
+    areas: document.getElementById('addAreas'),
+    plat: document.getElementById('addPlat'),
+    auto: document.getElementById('addAuto'),
+    bucket: document.getElementById('addBucket'),
+    seasonWrap: document.getElementById('addSeasonWrap'),
+    season: document.getElementById('addSeason'),
+    save: document.getElementById('addSave')
+  };
+  var addTy = '', addAr = '', addMap = '', addPlat = '', touchedTy = false, touchedAr = false, addTimer = null;
+
+  var PLAT_RULES = [
+    ['Threads', /threads\.(net|com)/i],
+    ['Instagram', /instagram\.com|instagr\.am/i],
+    ['네이버 플레이스', /naver\.me|map\.naver\.com|place\.naver\.com|m\.place\.naver/i],
+    ['카카오맵', /place\.map\.kakao\.com|map\.kakao\.com/i],
+    ['유튜브', /youtube\.com|youtu\.be/i]
+  ];
+  var URL_RE = /https?:\/\/[^\s<>"']+/gi;
+  var MAP_RE = /^https?:\/\/(?:naver\.me|map\.naver\.com|place\.naver\.com|m\.place\.naver|place\.map\.kakao\.com|map\.kakao\.com)/i;
+  var AREA_RULES = [
+    ['여의도', /여의도|더현대|파크원/],
+    ['한남동', /한남|리움|블루스퀘어/],
+    ['성수동', /성수|서울숲|연무장|에스팩토리/],
+    ['뚝섬', /뚝섬|자벌레/],
+    ['북촌', /북촌|안국|삼청|경복궁|창덕궁|인사동/],
+    ['서촌', /서촌|통인동|체부동|필운/],
+    ['을지로', /을지로|익선동|종로|충무로|명동/],
+    ['망원', /망원|망리단길/],
+    ['합정', /합정|홍대|연남|상수|동교/],
+    ['서울역', /서울역|중림동|만리동|후암/],
+    ['압구정', /압구정|청담|신사|가로수길|도산/],
+    ['용산·이태원', /용산|이태원|해방촌|경리단|한강진|남산/],
+    ['수원', /수원|행궁동|화성행궁|방화수류정|영통|광교|인계동|매탄/]
+  ];
+  var TYPE_RULES = [
+    ['호텔 라운지', /호텔\s*(라운지|바)|라운지\s*바|루프탑\s*바|호텔\s*칵테일/],
+    ['숙소·여행', /숙소|스테이(?!크)|펜션|리조트|호텔|글램핑|캠핑|풀빌라|에어비앤비|료칸|민박|게스트하우스/],
+    ['바·LP·와인', /와인|칵테일|위스키|하이볼|사케|술집|이자카야|포차|재즈|LP|펍|브루어리|전통주|막걸리/],
+    ['카페·디저트', /카페|커피|디저트|베이커리|빵|케이크|도넛|브런치|마카롱|젤라또|빙수|티룸|에스프레소/],
+    ['맛집', /맛집|식당|국밥|라멘|파스타|스시|초밥|오마카세|스테이크|고기|삼겹|곱창|갈비|쌀국수|마라|떡볶이|분식|백반|코스요리|미쉐린|다이닝|비스트로|뷔페|냉면|칼국수|해산물|조개/]
+  ];
+
+  function addChips(box, list, which){
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      h += '<button class="chip" type="button" data-av="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
+    }
+    box.innerHTML = h;
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      var v = b.getAttribute('data-av');
+      if (which === 'ty') { addTy = (addTy === v ? '' : v); touchedTy = true; }
+      else { addAr = (addAr === v ? '' : v); touchedAr = true; }
+      syncAddChips();
+    });
+  }
+  function syncAddChips(){
+    Array.prototype.forEach.call(elAdd.types.querySelectorAll('.chip'), function(c){
+      c.classList.toggle('on', c.getAttribute('data-av') === addTy);
+    });
+    Array.prototype.forEach.call(elAdd.areas.querySelectorAll('.chip'), function(c){
+      c.classList.toggle('on', c.getAttribute('data-av') === addAr);
+    });
+    var bits = [];
+    if (addTy) bits.push('<b>' + esc(addTy) + '</b>');
+    if (addAr) bits.push('<b>' + esc(addAr) + '</b>');
+    elAdd.auto.innerHTML = bits.length ? '자동으로 골라 뒀어요 · ' + bits.join(' · ') + ' (다르면 눌러서 바꿔요)' : '';
+  }
+
+  function guessFrom(txt){
+    var urls = txt.match(URL_RE) || [];
+    var g = { urls: urls, plat: '', map: '', name: '', ty: '', ar: '' };
+    for (var i = 0; i < urls.length; i++) {
+      if (!g.plat) {
+        for (var p = 0; p < PLAT_RULES.length; p++) {
+          if (PLAT_RULES[p][1].test(urls[i])) { g.plat = PLAT_RULES[p][0]; break; }
+        }
+      }
+      if (!g.map && MAP_RE.test(urls[i])) g.map = urls[i];
+    }
+    var hint = txt;
+    var q = txt.match(/[?&](?:query|q|search)=([^&\s]+)/);
+    if (q) { try { hint += ' ' + decodeURIComponent(q[1].replace(/\+/g, ' ')); } catch (e) {} }
+    var plain = txt.replace(URL_RE, ' ').replace(/[#@][^\s]+/g, ' ');
+    var lines = plain.split(/[\n\r]+/).map(function(s){ return s.replace(/\s+/g, ' ').trim(); })
+      .filter(function(s){ return s.length >= 2; });
+    if (lines.length) g.name = lines[0].replace(/^[\s\-\u2013\u00b7\u2022|>:]+|[\s\-\u2013\u00b7\u2022|]+$/g, '').slice(0, 60);
+    for (var t = 0; t < TYPE_RULES.length; t++) if (TYPE_RULES[t][1].test(hint)) { g.ty = TYPE_RULES[t][0]; break; }
+    for (var a = 0; a < AREA_RULES.length; a++) if (AREA_RULES[a][1].test(hint)) { g.ar = AREA_RULES[a][0]; break; }
+    return g;
+  }
+
+  function openAdd(){
+    elAdd.paste.value = ''; elAdd.name.value = ''; elAdd.memo.value = '';
+    elAdd.plat.innerHTML = ''; elAdd.auto.innerHTML = '';
+    elAdd.bucket.checked = false; elAdd.season.value = ''; elAdd.seasonWrap.hidden = true;
+    addTy = ''; addAr = ''; addMap = ''; addPlat = ''; touchedTy = false; touchedAr = false;
+    syncAddChips();
+    elAdd.sheet.classList.add('on');
+    el.scrim.classList.add('on');
+    document.body.classList.add('lock');
+  }
+  function closeAdd(){
+    if (!elAdd.sheet.classList.contains('on')) return;
+    elAdd.sheet.classList.remove('on');
+    el.scrim.classList.remove('on');
+    document.body.classList.remove('lock');
+  }
+
+  function saveCustom(){
+    var name = (elAdd.name.value || '').trim();
+    if (!name) { toast('장소 이름을 먼저 적어주세요'); try { elAdd.name.focus(); } catch (e) {} return; }
+    var id = 'cu' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var obj = {
+      t: name, ty: addTy || '액티비티·버킷', ar: addAr || '기타·전국',
+      m: (elAdd.memo.value || '').trim(), u: addMap || '',
+      ts: Date.now(), src: addPlat || ''
+    };
+    if (elAdd.bucket.checked) {
+      obj.bk = true; obj.c = '버킷리스트';
+      var season = (elAdd.season.value || '').trim();
+      if (season) obj.s = season;
+    }
+    try { localStorage.setItem('dl_custom_' + id, JSON.stringify(obj)); } catch (e) { toast('저장 공간이 꽉 찼어요'); return; }
+    obj.id = id; obj.k = 0; obj.cu = 1; obj.d = false; obj.f = false; obj.done = false; obj.date = ''; obj.rev = '';
+    obj.x = []; obj.io = 'mix';
+    ITEMS.unshift(obj); BY[id] = obj; PLACES.unshift(obj);
+    closeAdd();
+    state.tab = 'all'; state.ty = ''; state.ar = ''; state.q = '';
+    el.q.value = ''; el.clear.classList.remove('show');
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+      t.classList.toggle('on', t.getAttribute('data-tab') === 'all');
+    });
+    buildChips();
+    render();
+    toast('라이브러리에 담았어요 · 목록 맨 위에 있어요');
+  }
+
+  addChips(elAdd.types, TYPES, 'ty');
+  addChips(elAdd.areas, AREAS, 'ar');
+  document.getElementById('openAdd').addEventListener('click', openAdd);
+  document.getElementById('addclose').addEventListener('click', closeAdd);
+  elAdd.save.addEventListener('click', saveCustom);
+  elAdd.bucket.addEventListener('change', function(){
+    elAdd.seasonWrap.hidden = !elAdd.bucket.checked;
+    if (!elAdd.bucket.checked) elAdd.season.value = '';
+  });
+  elAdd.paste.addEventListener('input', function(){
+    clearTimeout(addTimer);
+    addTimer = setTimeout(function(){
+      var g = guessFrom(elAdd.paste.value);
+      addMap = g.map || '';
+      addPlat = g.plat || '';
+      var ph = '';
+      if (g.plat) ph += '<span>' + esc(g.plat) + '</span>';
+      if (g.map) ph += '<span class="auto">지도 링크 인식</span>';
+      if (g.urls.length && !g.plat) ph += '<span class="auto">링크 ' + g.urls.length + '개 인식</span>';
+      elAdd.plat.innerHTML = ph;
+      if (!touchedTy) addTy = g.ty || '';
+      if (!touchedAr) addAr = g.ar || '';
+      if (!elAdd.name.value.trim() && g.name) elAdd.name.value = g.name;
+      syncAddChips();
+    }, 130);
+  });
+
+  buildChips();
+  render();
+})();
+</script>
+</body>
+</html>
