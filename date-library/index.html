@@ -1367,10 +1367,12 @@ button{font-family:inherit}
     }
     var nav = navigator.clipboard;
     if (nav && nav.writeText && window.isSecureContext) {
-      nav.writeText(txt).then(function(){ cb(true); }, legacy);
-    } else {
-      legacy();
+      try {
+        nav.writeText(txt).then(function(){ cb(true); }, legacy);
+        return;
+      } catch (e) {}
     }
+    legacy();
   }
   function showPromptNote(note, txt, ok){
     if (!note) return;
