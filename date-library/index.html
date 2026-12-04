@@ -963,7 +963,7 @@ button{font-family:inherit}
     for (var i = 0; i < QUIZ_DEF.length; i++) {
       var q = QUIZ_DEF[i];
       for (var j = 0; j < q.opts.length; j++) {
-        if (q.opts[j].v === QUIZ[q.k]) bits.push(q.opts[j].e + ' ' + q.opts[j].t);
+        if (q.opts[j].v === QUIZ[q.k]) bits.push(q.opts[j].t);
       }
     }
     return '이번 조건 · ' + bits.join(' · ');
