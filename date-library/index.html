@@ -315,6 +315,16 @@ button{font-family:inherit}
   font:800 12px/1.35 'Pretendard',sans-serif;letter-spacing:-.3px}
 .addprompt:active{background:var(--ink);color:#fff}
 .ahint{margin:10px 2px 0;font-size:10.5px;line-height:1.6;color:var(--faint);letter-spacing:-.2px}
+/* ── prompt: 링크 → 깃헙 페이지(사파리·크롬)에선 요청 문구 복사 ── */
+.pcopied{margin:9px 0 0;padding:10px 11px;border:1px solid var(--ink);border-radius:10px;
+  background:#fffaf0;color:var(--ink);text-align:left;
+  font:700 10.5px/1.65 'Pretendard',sans-serif;letter-spacing:-.2px}
+.pcopied[hidden]{display:none}
+.pcopied b{display:block;font-weight:900;letter-spacing:-.25px}
+.pcopied code{display:block;margin-top:6px;padding:7px 8px;border-radius:7px;background:#f2f1ec;
+  font:600 10.5px/1.55 'Pretendard',sans-serif;color:#3c3e42;letter-spacing:-.2px;
+  white-space:pre-wrap;word-break:break-word;-webkit-user-select:all;user-select:all}
+.pagefoot .pcopied{max-width:360px;margin:12px auto 0}
 .delbox{margin-top:14px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
 .delq{font:700 11px 'Pretendard',sans-serif;color:var(--muted);letter-spacing:-.2px}
 .delbtn{border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;
@@ -461,7 +471,8 @@ button{font-family:inherit}
   <main class="list" id="list"></main>
 
   <div class="pagefoot">
-    <a class="plink" href="prompt:데이트 라이브러리에 새 장소 추가해줘">새 장소 추가 요청</a>
+    <a class="plink" id="footPromptLink" href="prompt:데이트 라이브러리에 새 장소 추가해줘">새 장소 추가 요청</a>
+    <p class="pcopied" id="footPromptNote" role="status" hidden></p>
     <p class="credit">노션 ‘데이트 장소 발굴’ 19개 페이지 · 커플 버킷 리스트.<br>
     체크한 곳·날짜·후기와 링크로 직접 추가한 장소는 저장되어 다시 열어도 그대로예요.</p>
   </div>
@@ -495,7 +506,8 @@ button{font-family:inherit}
     <label class="atoggle"><input type="checkbox" id="addBucket"><span class="tk">★ 버킷리스트로 추가하기</span></label>
     <label class="afld" id="addSeasonWrap" hidden><span>추천 시기 (선택)</span><input id="addSeason" type="text" maxlength="30" placeholder="예) 12월·겨울" autocomplete="off"></label>
     <button class="addprimary" id="addSave" type="button">라이브러리에 바로 추가</button>
-    <a class="addprompt" href="prompt:데이트 라이브러리에 이 링크 분류해서 추가해줘 (아래에 링크 붙여넣기)">피클에게 링크 보내서 사진·지도까지 자동 정리하기</a>
+    <a class="addprompt" id="addPromptLink" href="prompt:데이트 라이브러리에 이 링크 분류해서 추가해줘 (아래에 링크 붙여넣기)">피클에게 링크 보내서 사진·지도까지 자동 정리하기</a>
+    <p class="pcopied" id="addPromptNote" role="status" hidden></p>
     <p class="ahint">여기서 추가하면 이 기기에 바로 저장되고 목록 맨 위에 담겨요. 링크를 열어 사진·지도 주소까지 붙이고 깃헙 페이지에도 남기려면 위 버튼으로 피클에게 링크를 보내 주세요.</p>
   </div>
 </section>
@@ -1161,7 +1173,9 @@ button{font-family:inherit}
     bucket: document.getElementById('addBucket'),
     seasonWrap: document.getElementById('addSeasonWrap'),
     season: document.getElementById('addSeason'),
-    save: document.getElementById('addSave')
+    save: document.getElementById('addSave'),
+    promptNote: document.getElementById('addPromptNote'),
+    footNote: document.getElementById('footPromptNote')
   };
   var addTy = '', addAr = '', addMap = '', addPlat = '', touchedTy = false, touchedAr = false, addTimer = null;
 
@@ -1253,6 +1267,7 @@ button{font-family:inherit}
     elAdd.paste.value = ''; elAdd.name.value = ''; elAdd.memo.value = '';
     elAdd.plat.innerHTML = ''; elAdd.auto.innerHTML = '';
     elAdd.bucket.checked = false; elAdd.season.value = ''; elAdd.seasonWrap.hidden = true;
+    if (elAdd.promptNote) elAdd.promptNote.hidden = true;
     addTy = ''; addAr = ''; addMap = ''; addPlat = ''; touchedTy = false; touchedAr = false;
     syncAddChips();
     elAdd.sheet.classList.add('on');
@@ -1321,6 +1336,64 @@ button{font-family:inherit}
       syncAddChips();
     }, 130);
   });
+
+  // ── 'prompt:' 링크: 피클 앱 안에선 그대로 열리고, 깃헙 페이지·브라우저에선 요청 문구를 복사 ──
+  function inPickleApp(){
+    var h = location.hostname || '';
+    if (/github\.io$/i.test(h)) return false;                    // 공개 깃헙 페이지 = 실제 브라우저
+    if (/pickle/i.test(navigator.userAgent || '')) return true;  // 피클 앱 미니앱 웹뷰
+    return false;                                                // 사파리·크롬·파일 미리보기
+  }
+  function promptMsg(){
+    var paste = ((elAdd.paste && elAdd.paste.value) || '').trim();
+    var nm = ((elAdd.name && elAdd.name.value) || '').trim();
+    var lines = [];
+    if (paste) lines.push(paste);
+    if (nm) lines.push('장소 이름: ' + nm);
+    if (lines.length) return '데이트 라이브러리에 이 장소 추가해줘:\n' + lines.join('\n');
+    return '데이트 라이브러리에 새 장소 추가해줘 (아래에 링크 붙여넣기)';
+  }
+  function copyText(txt, cb){
+    function legacy(){
+      var ok = false, ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.contentEditable = 'true';
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0';
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb(!!ok);
+    }
+    var nav = navigator.clipboard;
+    if (nav && nav.writeText && window.isSecureContext) {
+      nav.writeText(txt).then(function(){ cb(true); }, legacy);
+    } else {
+      legacy();
+    }
+  }
+  function showPromptNote(note, txt, ok){
+    if (!note) return;
+    note.innerHTML = '<b>' + (ok ? '📋 요청 문구를 복사했어요!' : '📋 복사가 막혔어요. 아래 문구를 길게 눌러 복사해 주세요.') + '</b>'
+      + (ok ? '피클 채팅창에 붙여넣어 보내주시면 사진·지도까지 깃헙에 바로 추가해 드릴게요.' : '')
+      + '<code>' + esc(txt) + '</code>';
+    note.hidden = false;
+    try { note.scrollIntoView({ block: 'center' }); } catch (e) {}
+  }
+  function bindPromptLink(a, note){
+    if (!a) return;
+    a.addEventListener('click', function(e){
+      if (inPickleApp()) return;          // 피클 앱 안에서는 prompt: 그대로
+      e.preventDefault();
+      var txt = promptMsg();
+      copyText(txt, function(ok){
+        showPromptNote(note, txt, ok);
+        toast(ok ? '📋 요청 문구를 복사했어요' : '📋 아래 문구를 직접 복사해 주세요');
+      });
+    });
+  }
+  bindPromptLink(document.getElementById('addPromptLink'), elAdd.promptNote);
+  bindPromptLink(document.getElementById('footPromptLink'), elAdd.footNote);
 
   buildChips();
   render();
