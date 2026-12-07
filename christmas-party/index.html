@@ -244,7 +244,7 @@
   .stage{
     position:relative;z-index:1;
     min-height:100vh;min-height:100svh;
-    padding:0 0 46px;
+    padding:46px 0 46px;
     display:flex;justify-content:center;align-items:flex-start;
     background:
       radial-gradient(120% 60% at 50% -10%, #1a1012 0%, rgba(11,9,10,0) 65%),
@@ -272,10 +272,9 @@
       0 40px 90px -24px rgba(0,0,0,.85),
       0 2px 0 rgba(255,255,255,.5) inset,
       0 -30px 60px -30px rgba(0,0,0,.35) inset;
-    overflow:hidden;
   }
   .paper::before{ /* paper grain */
-    content:"";position:absolute;inset:0;pointer-events:none;
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:2px;
     background-image:var(--grain);background-size:180px 180px;
     opacity:.055;mix-blend-mode:multiply;
   }
