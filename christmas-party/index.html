@@ -77,16 +77,17 @@
   .lights i{
     position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
     border-radius:50%;
-    background:radial-gradient(circle at 50% 50%, var(--c) 0%, rgba(255,255,255,0) 62%);
+    background:var(--c);
     opacity:var(--o,.5);
     filter:blur(var(--b,2px));
+    box-shadow:0 0 calc(var(--s) * .85) calc(var(--s) * .1) var(--c);
     mix-blend-mode:screen;
     animation:drift var(--d,16s) ease-in-out var(--delay,0s) infinite alternate,
               glow calc(var(--d,16s) * .55) ease-in-out var(--delay,0s) infinite alternate;
   }
   .lights i.small{
     filter:blur(0);
-    box-shadow:0 0 8px 1px var(--c);
+    box-shadow:0 0 9px 2px var(--c);
     animation:twinkle calc(var(--d,6s) * .45) ease-in-out var(--delay,0s) infinite alternate,
               drift var(--d,16s) ease-in-out var(--delay,0s) infinite alternate;
   }
@@ -103,6 +104,12 @@
     to{opacity:var(--o,.7)}
   }
 
+  .env-wrap::before{
+    content:"";position:absolute;left:50%;top:44%;width:150%;height:120%;
+    transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%, rgba(224,160,90,.16) 0%, rgba(160,50,60,.10) 38%, rgba(0,0,0,0) 68%);
+    filter:blur(28px);
+  }
   .env-wrap{
     position:relative;z-index:2;
     padding:0 24px;
@@ -124,8 +131,9 @@
     box-shadow:
       0 34px 70px -18px rgba(0,0,0,.9),
       0 8px 24px rgba(0,0,0,.55),
-      inset 0 1px 0 rgba(255,205,180,.28),
-      inset 0 -14px 26px rgba(0,0,0,.35);
+      inset 0 1px 0 rgba(255,205,180,.22),
+      inset 0 0 70px rgba(0,0,0,.45),
+      inset 0 -14px 26px rgba(0,0,0,.38);
     perspective:900px;
     transform-style:preserve-3d;
     animation:envFloat 6.5s ease-in-out infinite;
@@ -520,14 +528,14 @@
     <i style="--x:34%;--y:74%;--s:280px;--c:#B4703C;--o:.14;--d:30s;--delay:1.6s;--b:42px;--dx:12px;--dy:-16px"></i>
     <i style="--x:56%;--y:18%;--s:200px;--c:#E8B96A;--o:.12;--d:20s;--delay:2.6s;--b:30px;--dx:-12px;--dy:10px"></i>
     <!-- mid bokeh -->
-    <i style="--x:9%;--y:24%;--s:46px;--c:#F2C888;--o:.28;--d:23s;--b:12px;--dx:12px;--dy:-12px"></i>
-    <i style="--x:86%;--y:16%;--s:38px;--c:#FFD79E;--o:.26;--d:19s;--delay:1.4s;--b:10px;--dx:-10px;--dy:10px"></i>
-    <i style="--x:20%;--y:8%;--s:26px;--c:#E8C088;--o:.22;--d:17s;--delay:.6s;--b:7px;--dx:8px;--dy:8px"></i>
-    <i style="--x:64%;--y:6%;--s:52px;--c:#D9A05E;--o:.20;--d:21s;--delay:2.4s;--b:14px;--dx:-14px;--dy:12px"></i>
-    <i style="--x:4%;--y:78%;--s:56px;--c:#9E2233;--o:.26;--d:25s;--delay:1.8s;--b:16px;--dx:10px;--dy:-10px"></i>
-    <i style="--x:92%;--y:72%;--s:44px;--c:#B02A3C;--o:.30;--d:20s;--delay:.8s;--b:12px;--dx:-8px;--dy:12px"></i>
-    <i style="--x:46%;--y:92%;--s:60px;--c:#C98A45;--o:.18;--d:27s;--delay:3.2s;--b:18px;--dx:14px;--dy:-8px"></i>
-    <i style="--x:76%;--y:88%;--s:34px;--c:#E8B96A;--o:.22;--d:18s;--delay:2.2s;--b:9px;--dx:-10px;--dy:-10px"></i>
+    <i style="--x:9%;--y:24%;--s:44px;--c:#F0C079;--o:.34;--d:23s;--b:3px;--dx:12px;--dy:-12px"></i>
+    <i style="--x:86%;--y:16%;--s:34px;--c:#FFD79E;--o:.30;--d:19s;--delay:1.4s;--b:2px;--dx:-10px;--dy:10px"></i>
+    <i style="--x:20%;--y:8%;--s:24px;--c:#E8C088;--o:.26;--d:17s;--delay:.6s;--b:2px;--dx:8px;--dy:8px"></i>
+    <i style="--x:64%;--y:6%;--s:48px;--c:#D9A05E;--o:.24;--d:21s;--delay:2.4s;--b:4px;--dx:-14px;--dy:12px"></i>
+    <i style="--x:4%;--y:78%;--s:52px;--c:#A32334;--o:.30;--d:25s;--delay:1.8s;--b:5px;--dx:10px;--dy:-10px"></i>
+    <i style="--x:92%;--y:72%;--s:40px;--c:#B02A3C;--o:.34;--d:20s;--delay:.8s;--b:3px;--dx:-8px;--dy:12px"></i>
+    <i style="--x:46%;--y:92%;--s:56px;--c:#C99055;--o:.22;--d:27s;--delay:3.2s;--b:6px;--dx:14px;--dy:-8px"></i>
+    <i style="--x:76%;--y:88%;--s:30px;--c:#E8B96A;--o:.26;--d:18s;--delay:2.2s;--b:2px;--dx:-10px;--dy:-10px"></i>
     <!-- sparkles -->
     <i class="small" style="--x:15%;--y:34%;--s:5px;--c:#FFE9C2;--o:.8;--d:6s;--delay:.2s;--dx:6px;--dy:-8px"></i>
     <i class="small" style="--x:29%;--y:14%;--s:4px;--c:#FFF0D2;--o:.7;--d:7s;--delay:1.6s;--dx:-6px;--dy:6px"></i>
