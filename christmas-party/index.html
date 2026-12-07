@@ -744,10 +744,9 @@
       body.classList.remove('locked');
     }, 1500);
   }
-  btn.addEventListener('click', open);
-  intro.addEventListener('click', function(e){
-    if (e.target === intro || e.target.classList.contains('lights') || e.target.tagName === 'I') open();
-  });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(); });
+  intro.addEventListener('click', open);   /* the whole opening screen, wax seal included */
+  document.querySelector('.envelope').style.cursor = 'pointer';
   intro.addEventListener('keydown', function(e){
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
   });
