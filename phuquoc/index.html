@@ -218,12 +218,12 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 .sheetwrap.open{display:block}
 .sheetbd{position:absolute;inset:0;background:rgba(25,31,40,.5);opacity:0;transition:opacity .22s ease}
 .sheetwrap.show .sheetbd{opacity:1}
-.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(101%);transition:transform .3s cubic-bezier(.22,.61,.36,1);max-height:90vh;overflow-y:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;background:#fff;border-radius:26px 26px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(101%);transition:transform .3s cubic-bezier(.22,.61,.36,1);max-height:90vh;overflow-y:auto}
 .sheetwrap.show .sheet{transform:translateY(0)}
 .grip{width:36px;height:4px;border-radius:2px;background:#E0E4E8;margin:0 auto 14px}
 .sheet .cap{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.02em}
-.sheet .nm{margin-top:6px;font-size:30px;font-weight:800;letter-spacing:-0.045em;line-height:1.22;word-break:break-word}
-.sheet .ad{margin-top:10px;font-size:18px;font-weight:700;color:var(--text2);line-height:1.42;letter-spacing:-0.03em;word-break:break-word}
+.sheet .nm{margin-top:6px;font-size:34px;font-weight:800;letter-spacing:-0.045em;line-height:1.2;word-break:break-word}
+.sheet .ad{margin-top:10px;font-size:20px;font-weight:700;color:var(--text2);line-height:1.4;letter-spacing:-0.03em;word-break:break-word}
 .sheet .say{margin-top:14px;background:var(--blue-weak);border-radius:14px;padding:13px 15px;font-size:14px;font-weight:700;color:#1B64CE;line-height:1.45}
 .sheet .say small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:#5B92D6;letter-spacing:-0.01em}
 .sheet .acts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
@@ -290,13 +290,13 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       <div class="two">
         <div>
           <div class="t">현금 필요 (A안)</div>
-          <div class="n">2.53~3.23백만 동</div>
-          <div class="t" style="margin-top:2px">약 13.9만 ~ 17.8만 원</div>
+          <div class="n">약 13.9만~17.8만 원</div>
+          <div class="t" style="margin-top:3px">2,530,000~3,230,000동</div>
         </div>
         <div>
           <div class="t">카드 결제 (A안)</div>
-          <div class="n">12.0~14.8백만 동</div>
-          <div class="t" style="margin-top:2px">약 66.1만 ~ 81.6만 원</div>
+          <div class="n">약 66.1만~81.6만 원</div>
+          <div class="t" style="margin-top:3px">12,010,000~14,840,000동</div>
         </div>
       </div>
       <div class="foot">A안 = 스파 3곳을 사전결제·카드로. 스파를 현장 현금으로 내면(B안) 현금이 6,230,000~6,930,000동까지 늘어납니다. 그랩 카드 연동에 실패하면 택시비 약 136만~152만 동이 현금으로 넘어가요.</div>
@@ -421,6 +421,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
   function fmt(n){ return (Math.round(n)||0).toLocaleString('en-US'); }
   function won(vnd){ return fmt(vnd * RATE) + '원'; }
   function wonStr(n){ return fmt(n) + '원'; }
+  function vndToWon(vnd){ return fmt(vnd * RATE) + '원'; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function maps(q){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
 
@@ -834,8 +835,8 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     for(var i=0;i<BUDGET_DAYS.length;i++){
       var b = BUDGET_DAYS[i];
       html += '<div class="dcard"><div class="dhead"><b>' + b.d + '</b><em>' + b.date + '</em></div>' +
-        '<div class="brow"><span class="k"><i class="dotc cash"></i>현금</span><span class="v">' + fmt(b.cash[0]) + '~' + fmt(b.cash[1]) + '동<small>' + wonStr((b.cash[0]+b.cash[1])/2) + '</small></span></div>' +
-        '<div class="brow"><span class="k"><i class="dotc card"></i>카드</span><span class="v">' + fmt(b.card[0]) + '~' + fmt(b.card[1]) + '동<small>' + wonStr((b.card[0]+b.card[1])/2) + '</small></span></div>' +
+        '<div class="brow"><span class="k"><i class="dotc cash"></i>현금</span><span class="v">' + fmt(b.cash[0]) + '~' + fmt(b.cash[1]) + '동<small>약 ' + vndToWon((b.cash[0]+b.cash[1])/2) + '</small></span></div>' +
+        '<div class="brow"><span class="k"><i class="dotc card"></i>카드</span><span class="v">' + fmt(b.card[0]) + '~' + fmt(b.card[1]) + '동<small>약 ' + vndToWon((b.card[0]+b.card[1])/2) + '</small></span></div>' +
         (b.extra ? '<div class="brow"><span class="k"><i class="dotc spa"></i>스파</span><span class="v">' + b.extra + '</span></div>' : '') +
         '<div class="brow"><span class="k"><i class="dotc env"></i>현금 봉투</span><span class="v">' + fmt(b.env) + '동</span></div>' +
         '<div style="margin-top:9px;font-size:12px;color:var(--text3);line-height:1.5">' + b.memo + '</div></div>';
@@ -859,7 +860,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     $('expList').innerHTML = html;
     $('expCnt').textContent = cnt + '/' + EXPENSES.length;
     $('expBar').style.width = (EXPENSES.length ? (cnt/EXPENSES.length*100) : 0) + '%';
-    $('expSum').textContent = wonStr(sum);
+    $('expSum').textContent = vndToWon(sum);
   }
 
   /* ---------------- mart ---------------- */
@@ -880,7 +881,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     $('martList').innerHTML = html;
     $('martCnt').textContent = cnt;
     $('martBar').style.width = (cnt/MART.length*100) + '%';
-    $('martSum').textContent = wonStr(sum);
+    $('martSum').textContent = vndToWon(sum);
   }
 
   /* ---------------- tips ---------------- */
