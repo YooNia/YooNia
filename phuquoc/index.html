@@ -56,7 +56,7 @@ a{color:inherit;text-decoration:none}
 input{font-family:inherit;letter-spacing:inherit}
 
 /* ---------- layout ---------- */
-#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+#app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
 .topwrap{position:sticky;top:0;z-index:40;background:rgba(242,244,246,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
 .hdr{padding:14px 20px 10px}
 .hdr .eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--blue)}
@@ -98,7 +98,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 .bdg.warn{background:var(--orange-weak);color:var(--orange)}
 .bdg.tip{background:var(--gray-weak);color:var(--text2)}
 .i-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-0.03em;line-height:1.4}
-.i-note{margin:5px 0 0;font-size:13.5px;color:var(--text2);line-height:1.55}
+.i-note{margin:5px 0 0;font-size:13.5px;color:var(--text2);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .i-note b{color:var(--text);font-weight:700}
 .i-acts{display:flex;gap:6px;margin-top:11px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 10px;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;transition:transform .1s ease,background .12s ease}
@@ -168,7 +168,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 .chk.on .box svg{opacity:1;transform:scale(1)}
 .chk .txt{flex:1;min-width:0}
 .chk .nm{display:block;font-size:14px;font-weight:700;letter-spacing:-0.03em;line-height:1.4}
-.chk .ds{display:block;margin-top:2px;font-size:12.5px;color:var(--text2);line-height:1.45}
+.chk .ds{display:block;margin-top:2px;font-size:12.5px;color:var(--text2);line-height:1.45;word-break:keep-all}
 .chk .pr{font-size:12.5px;font-weight:700;color:var(--text3);white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:6px}
 .chk.on .nm{color:var(--text3);text-decoration:line-through;text-decoration-color:#C7CDD4}
 .chk.on .ds{color:#AEB6BF}
@@ -196,13 +196,13 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 .spa li::before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:2px;background:#C7CDD4}
 .spa .acts{display:flex;gap:6px;margin-top:12px}
 
-.note{background:var(--bg);border-radius:14px;padding:13px 15px;font-size:12.5px;color:var(--text2);line-height:1.55}
+.note{background:var(--bg);border-radius:14px;padding:13px 15px;font-size:12.5px;color:var(--text2);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .note b{color:var(--text);font-weight:700}
 .note + .note{margin-top:8px}
 
 /* ---------- tabbar ---------- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-top:1px solid rgba(229,232,235,.9)}
-.tabbar .in{display:flex;width:100%;max-width:480px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;max-width:420px;margin:0 auto;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-top:1px solid rgba(229,232,235,.9)}
+.tabbar .in{display:flex;width:100%;max-width:420px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border-radius:12px;color:#9AA3AD;font-size:11px;font-weight:700;letter-spacing:-0.02em;transition:color .15s ease}
 .tab .ti{display:flex;align-items:center;justify-content:center;height:24px}
 .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -218,7 +218,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 .sheetwrap.open{display:block}
 .sheetbd{position:absolute;inset:0;background:rgba(25,31,40,.5);opacity:0;transition:opacity .22s ease}
 .sheetwrap.show .sheetbd{opacity:1}
-.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;background:#fff;border-radius:26px 26px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(101%);transition:transform .3s cubic-bezier(.22,.61,.36,1);max-height:90vh;overflow-y:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:420px;background:#fff;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(101%);transition:transform .3s cubic-bezier(.22,.61,.36,1);max-height:90vh;overflow-y:auto}
 .sheetwrap.show .sheet{transform:translateY(0)}
 .grip{width:36px;height:4px;border-radius:2px;background:#E0E4E8;margin:0 auto 14px}
 .sheet .cap{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.02em}
@@ -235,6 +235,122 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 .sp{height:10px}
+
+/* ---------- slim phone frame on wide screens ---------- */
+@media (min-width:421px){
+  body{background:#E5E8EB}
+  #app{box-shadow:0 0 0 1px rgba(25,31,40,.05), 0 12px 44px rgba(25,31,40,.09)}
+  .topwrap{border-radius:0}
+}
+
+/* ---------- fx line ---------- */
+.fxline{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--gray-weak);border-radius:12px;padding:9px 11px;margin-bottom:14px;transition:background .12s ease}
+.fxline:active{background:#E8EBEE}
+.fxdot{flex:0 0 6px;width:6px;height:6px;border-radius:3px;background:var(--green)}
+.fxdot.manual{background:var(--orange)}
+.fxdot.stale{background:#B0B8C1}
+.fxmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fxmain b{font-size:12.5px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.fxmain em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--text3);letter-spacing:-0.01em}
+.fxedit{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--blue);background:#fff;border-radius:7px;padding:4px 8px}
+
+/* ---------- ledger summary ---------- */
+.vs{display:flex;gap:8px}
+.vs > div{flex:1;min-width:0;background:var(--bg);border-radius:14px;padding:11px 12px}
+.vs .t{font-size:11px;font-weight:700;color:var(--text3)}
+.vs .n{margin-top:3px;font-size:16px;font-weight:800;letter-spacing:-0.035em;font-variant-numeric:tabular-nums;line-height:1.25}
+.vs .n small{font-size:11px;font-weight:700;color:var(--text3);margin-left:2px}
+.vs .s{margin-top:2px;font-size:10.5px;font-weight:600;color:var(--text3);font-variant-numeric:tabular-nums}
+.vs .n.blue{color:var(--blue)}
+.pbar{height:8px;border-radius:4px;background:#E5E8EB;overflow:hidden;margin:13px 0 9px}
+.pbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--blue);transition:width .3s ease}
+.pbar i.over{background:var(--red)}
+.vsline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:var(--text2)}
+.vsline b{font-size:13px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;white-space:nowrap}
+.vsline b.over{color:var(--red)}
+.vsline b.idle{color:var(--text3)}
+.vsline span em{font-style:normal;color:var(--text3);font-weight:600}
+
+/* ---------- expense rows ---------- */
+.expcard{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px 11px}
+.expline{display:flex;align-items:flex-start;gap:10px}
+.cbox{flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:1.5px solid #D1D6DB;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .15s ease,border-color .15s ease}
+.cbox svg{width:12px;height:12px;opacity:0}
+.expcard.on .cbox{background:var(--blue);border-color:var(--blue)}
+.expcard.on .cbox svg{opacity:1}
+.expline .txt{flex:1;min-width:0}
+.expline .nm{display:block;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-0.03em;word-break:keep-all;overflow-wrap:anywhere}
+.expline .ds{display:block;margin-top:2px;font-size:11.5px;color:var(--text3);font-weight:600}
+.expline .pr{flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:800;color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.expline .pr small{display:block;font-size:10px;font-weight:600;color:var(--text3)}
+.expcard.on .expline .nm{color:var(--text3)}
+.actrow{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2)}
+.actrow .albl{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:-0.01em}
+.ainput{flex:1;min-width:0;width:100%;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;padding:0 9px;font-size:13.5px;font-weight:700;letter-spacing:-0.02em;text-align:right;font-variant-numeric:tabular-nums;outline:none;transition:border-color .12s ease,box-shadow .12s ease}
+.ainput:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
+.ainput::placeholder{color:#C7CED6;font-weight:600}
+.actrow .unit-t{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--text3);min-width:12px;text-align:center}
+.utog{flex:0 0 auto;height:34px;padding:0 8px;border-radius:9px;background:var(--gray-weak);color:var(--text2);font-size:11px;font-weight:800;letter-spacing:-0.02em;transition:background .12s ease}
+.utog:active{background:#E8EBEE}
+.ahint{margin-top:5px;text-align:right;font-size:10.5px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;min-height:0}
+.del{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--red-weak);color:var(--red);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:-2px}
+.addbtn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:44px;border-radius:14px;border:1.5px dashed #C9D1DA;background:transparent;color:var(--text2);font-size:13px;font-weight:800;letter-spacing:-0.02em;margin-top:10px}
+.addbtn:active{background:var(--gray-weak)}
+.empty{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:15px 16px;font-size:12.5px;color:var(--text3);font-weight:600;text-align:center;line-height:1.5}
+.subtot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:9px;padding:0 3px;font-size:11.5px;font-weight:700;color:var(--text3)}
+.subtot b{font-size:12.5px;font-weight:800;color:var(--text2);font-variant-numeric:tabular-nums}
+
+/* ---------- schedule : done + menu ---------- */
+.i-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.i-right .badges{justify-content:flex-end}
+.ck{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:1.5px solid #D1D6DB;background:#fff;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease,border-color .15s ease,transform .1s ease}
+.ck svg{width:12px;height:12px;opacity:0;transition:opacity .15s ease}
+.ck:active{transform:scale(.9)}
+.item.done .ck{background:var(--blue);border-color:var(--blue)}
+.item.done .ck svg{opacity:1}
+.item.done{opacity:.5}
+.item.done .i-title{text-decoration:line-through;text-decoration-color:#B9C2CC}
+.item.done .i-note{color:var(--text3)}
+.dp{font-size:10.5px;font-weight:800;color:var(--text3);background:var(--gray-weak);border-radius:6px;padding:2px 6px;letter-spacing:-0.01em;white-space:nowrap}
+.dp.all{background:var(--green-weak);color:var(--green)}
+.menuToggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:34px;margin-top:10px;padding:0 11px;border-radius:10px;background:var(--bg);color:var(--text2);font-size:12px;font-weight:800;letter-spacing:-0.02em}
+.menuToggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.menuToggle[aria-expanded="true"]{background:var(--blue-weak);color:var(--blue)}
+.menuToggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.menuBody{display:none;margin-top:8px;background:var(--bg);border-radius:12px;padding:11px 12px}
+.menuBody.open{display:block;animation:fade .18s ease}
+.mmenu{list-style:none;margin:0;padding:0}
+.mmenu li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #E9EDF1;font-size:12.5px}
+.mmenu li:last-child{border-bottom:0}
+.mmenu .mn{color:var(--text);font-weight:700;line-height:1.4;flex:1;min-width:0;word-break:keep-all}
+.mmenu .mn i{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--text3);margin-top:1px}
+.mmenu .mp{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mtip{margin-top:9px;background:var(--blue-weak);border-radius:9px;padding:9px 10px;font-size:11.5px;font-weight:600;color:#1B64CE;line-height:1.5;word-break:keep-all}
+.mtip b{font-weight:800}
+
+/* ---------- extra sheets ---------- */
+.sh-title{font-size:18.5px;font-weight:800;letter-spacing:-0.04em;margin:0 0 4px}
+.sh-desc{margin:0 0 12px;font-size:12.5px;color:var(--text2);line-height:1.55;word-break:keep-all}
+.fld{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.fld label{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--text2)}
+.fld input{flex:1;min-width:0;border:0;background:none;padding:0;font-size:20px;font-weight:800;letter-spacing:-0.03em;text-align:right;outline:none;font-variant-numeric:tabular-nums;color:var(--text)}
+.fld input::placeholder{color:#CBD2DA}
+.fld .suf{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--text3)}
+.fld.col{flex-direction:column;align-items:stretch;gap:4px}
+.fld.col input{text-align:left;font-size:16px;letter-spacing:-0.02em}
+.fld.col label{font-size:11px;font-weight:800;color:var(--text3)}
+.chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.chips button{flex:1;min-width:0;height:34px;border-radius:9px;background:var(--gray-weak);color:var(--text2);font-size:12px;font-weight:700;white-space:nowrap}
+.chips button.on{background:var(--blue);color:#fff}
+.fldrow{display:flex;gap:8px;margin-top:10px}
+.fldrow .fld{flex:1}
+.sh-acts{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.sh-acts .btn{height:48px;border-radius:14px;font-size:14px;width:100%}
+.sh-note{margin-top:11px;font-size:11px;color:var(--text3);line-height:1.5;text-align:center}
+select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius:12px;padding:0 12px;font-family:inherit;font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.02em;outline:none;margin-top:8px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8B95A1 50%),linear-gradient(135deg,#8B95A1 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.utogset{display:flex;gap:6px;margin-top:10px}
+.utogset button{flex:1;height:38px;border-radius:10px;background:var(--gray-weak);color:var(--text2);font-size:13px;font-weight:800}
+.utogset button.on{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -260,10 +376,33 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
   <section class="panel" id="panel-budget">
     <div class="sechead">
       <h2>예산·환율</h2>
-      <p>2인 합계 기준 · 10,000동 ≈ 550원</p>
+      <p>2인 합계 기준 · 예상과 실제를 같이 기록</p>
     </div>
 
-    <div class="card calc">
+    <div class="card sum" id="ledgerSum">
+      <div class="big">예상 vs 실제 <span style="color:var(--text3);font-weight:600">현지 지출 · 2인</span></div>
+      <div class="vs" style="margin-top:11px">
+        <div>
+          <div class="t">예상 총 지출</div>
+          <div class="n" id="sumExpected">0<small>동</small></div>
+          <div class="s" id="sumExpectedKrw">약 0원</div>
+        </div>
+        <div>
+          <div class="t">실제 쓴 금액</div>
+          <div class="n blue" id="sumActual">0<small>동</small></div>
+          <div class="s" id="sumActualKrw">약 0원</div>
+        </div>
+      </div>
+      <div class="pbar"><i id="sumBar"></i></div>
+      <div class="vsline"><span id="sumState">아직 실제 지출을 기록하지 않았어요</span><b id="sumDelta">0원</b></div>
+    </div>
+
+    <div class="card calc" style="margin-top:10px">
+      <button type="button" class="fxline" id="fxLine" aria-label="적용 환율 수정">
+        <span class="fxdot" id="fxDot"></span>
+        <span class="fxmain"><b id="fxRate">적용 환율 10,000동 ≈ 550원</b><em id="fxMeta">실시간 환율 불러오는 중…</em></span>
+        <span class="fxedit">수정</span>
+      </button>
       <div class="lbl">동(VND)을 입력하면 바로 원화로</div>
       <div class="vndrow">
         <input id="vndInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="베트남 동 금액">
@@ -280,22 +419,23 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         <div class="v" id="krwOut">0원</div>
         <div class="s" id="krwSub">10,000동 = 550원 · 100,000동 = 5,500원</div>
       </div>
+      <button type="button" class="btn primary wide" id="calcToLedger" style="height:42px;margin-top:13px;font-size:13px">＋ 지출에 바로 기록</button>
     </div>
 
     <h3 class="grp">현지 지출 요약 <span>스파 포함 2인</span></h3>
     <div class="card sum">
       <div class="big">현지에서 쓸 돈 (항공·숙소·사파리 제외)</div>
       <div class="amt">14,540,000<small>~</small>18,070,000<small>동</small></div>
-      <div class="big" style="margin-top:2px">약 80만 ~ 99만 원</div>
+      <div class="big" style="margin-top:2px" id="liveAmtKrw">약 73.4만 ~ 91.2만 원</div>
       <div class="two">
         <div>
           <div class="t">현금 필요 (A안)</div>
-          <div class="n">약 13.9만~17.8만 원</div>
+          <div class="n" id="cashKrw">약 12.8만~16.3만 원</div>
           <div class="t" style="margin-top:3px">2,530,000~3,230,000동</div>
         </div>
         <div>
           <div class="t">카드 결제 (A안)</div>
-          <div class="n">약 66.1만~81.6만 원</div>
+          <div class="n" id="cardKrw">약 60.7만~74.9만 원</div>
           <div class="t" style="margin-top:3px">12,010,000~14,840,000동</div>
         </div>
       </div>
@@ -305,15 +445,15 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     <h3 class="grp">일자별 현금 vs 카드 <span>현금 봉투 기준</span></h3>
     <div class="stack" id="budgetDays"></div>
 
-    <h3 class="grp">지출 체크리스트 <span id="expCnt">0/0</span></h3>
+    <h3 class="grp">예상 지출 <span id="expCnt">0/0 입력</span></h3>
     <div class="prog"><i id="expBar"></i></div>
     <div class="stack" id="expList"></div>
-    <div class="sp"></div>
-    <div class="note">체크한 항목의 금액이 아래에 합산돼요. 결제할 때마다 눌러 두면 남은 예산이 바로 보입니다.</div>
-    <div class="card" style="margin-top:10px;display:flex;align-items:baseline;justify-content:space-between">
-      <span style="font-size:13px;font-weight:700;color:var(--text2)">체크한 지출 합계</span>
-      <span id="expSum" style="font-size:19px;font-weight:800;letter-spacing:-0.03em">0원</span>
-    </div>
+    <div class="subtot"><span>예상 합계</span><b id="expExpected">0동</b></div>
+
+    <h3 class="grp" style="margin-top:22px">현장에서 쓴 지출 <span id="customCnt">0건</span></h3>
+    <div class="stack" id="customList"></div>
+    <button type="button" class="addbtn" id="addExpBtn">＋ 지출 직접 추가</button>
+    <div class="note" style="margin-top:10px">입력한 실제 금액은 이 기기(<b>localStorage</b>)에만 저장돼요. 동으로 넣으면 지금 환율로 원화가 같이 계산되고, 맨 위 요약 카드에 바로 반영됩니다.</div>
   </section>
 
   <!-- ================= 킹콩마트 ================= -->
@@ -390,7 +530,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
 
 <!-- ================= bottom sheet ================= -->
 <div class="sheetwrap" id="sheetWrap" role="dialog" aria-modal="true" aria-labelledby="sheetName">
-  <div class="sheetbd" data-close="1"></div>
+  <div class="sheetbd" data-close="drive"></div>
   <div class="sheet" id="sheet">
     <div class="grip"></div>
     <div class="cap">기사님께 보여주세요 · CHO TÀI XẾ XEM</div>
@@ -403,8 +543,70 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       </div>
       <div class="line">
         <button class="btn ghost" type="button" id="sheetCopy">📋 주소 복사</button>
-        <button class="btn ghost" type="button" data-close="1">닫기</button>
+        <button class="btn ghost" type="button" data-close="drive">닫기</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 환율 설정 sheet ================= -->
+<div class="sheetwrap" id="fxWrap" role="dialog" aria-modal="true" aria-labelledby="fxTitle">
+  <div class="sheetbd" data-close="fx"></div>
+  <div class="sheet">
+    <div class="grip"></div>
+    <h3 class="sh-title" id="fxTitle">환율 직접 설정</h3>
+    <p class="sh-desc">환전 우대율이나 카드 수수료를 반영해서 <b>10,000동이 몇 원</b>인지 넣어 주세요. 계산기·가계부 원화 환산이 모두 이 환율로 바뀝니다.</p>
+    <div class="fld">
+      <label for="fxInput">10,000동 =</label>
+      <input id="fxInput" type="text" inputmode="numeric" autocomplete="off" placeholder="550">
+      <span class="suf">원</span>
+    </div>
+    <div class="chips">
+      <button type="button" data-fxquick="500">500원</button>
+      <button type="button" data-fxquick="520">520원</button>
+      <button type="button" data-fxquick="540">540원</button>
+      <button type="button" data-fxquick="550">550원</button>
+    </div>
+    <div class="sh-acts">
+      <button type="button" class="btn primary" id="fxApply">이 환율로 적용</button>
+      <button type="button" class="btn ghost" id="fxReset">실시간 환율로 되돌리기</button>
+    </div>
+    <div class="sh-note" id="fxLiveNote"></div>
+  </div>
+</div>
+
+<!-- ================= 지출 추가 sheet ================= -->
+<div class="sheetwrap" id="addWrap" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="sheetbd" data-close="add"></div>
+  <div class="sheet">
+    <div class="grip"></div>
+    <h3 class="sh-title" id="addTitle">지출 기록</h3>
+    <p class="sh-desc">현장에서 쓴 금액을 추가해요. 항목명과 Day만 고르면 끝.</p>
+    <div class="fld col">
+      <label for="addName">항목명</label>
+      <input id="addName" type="text" autocomplete="off" placeholder="예) 소나시 야시장 간식">
+    </div>
+    <select class="daysel" id="addDay" aria-label="Day 선택">
+      <option value="Day 1">Day 1 · 12/10 (목)</option>
+      <option value="Day 2">Day 2 · 12/11 (금)</option>
+      <option value="Day 3">Day 3 · 12/12 (토)</option>
+      <option value="Day 4">Day 4 · 12/13 (일)</option>
+      <option value="Day 5">Day 5 · 12/14 (월)</option>
+      <option value="공통">공통 · 항공/교통 등</option>
+    </select>
+    <div class="fld" style="margin-top:10px">
+      <label for="addAmt">금액</label>
+      <input id="addAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      <span class="suf" id="addUnitLabel">동</span>
+    </div>
+    <div class="utogset" id="addUnitSet">
+      <button type="button" data-unitadd="vnd" class="on">동(VND)으로 입력</button>
+      <button type="button" data-unitadd="krw">원(KRW)으로 입력</button>
+    </div>
+    <div class="sh-note" id="addHint" style="text-align:left">금액을 입력하면 환산 금액이 여기에 보여요.</div>
+    <div class="sh-acts">
+      <button type="button" class="btn primary" id="addSave">기록하기</button>
+      <button type="button" class="btn ghost" data-close="add">취소</button>
     </div>
   </div>
 </div>
@@ -416,12 +618,9 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
   "use strict";
 
   /* ---------------- utils ---------------- */
-  var RATE = 0.055; // KRW per 1 VND
+  var RATE_FALLBACK = 0.055;               // KRW per 1 VND, only when nothing else is known
   var $ = function(id){ return document.getElementById(id); };
   function fmt(n){ return (Math.round(n)||0).toLocaleString('en-US'); }
-  function won(vnd){ return fmt(vnd * RATE) + '원'; }
-  function wonStr(n){ return fmt(n) + '원'; }
-  function vndToWon(vnd){ return fmt(vnd * RATE) + '원'; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function maps(q){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
 
@@ -431,7 +630,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2000);
   }
 
   function copyText(text, label){
@@ -460,6 +659,122 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
   }
   function save(key, val){
     try{ localStorage.setItem('pq.v1.' + key, JSON.stringify(val)); }catch(e){}
+  }
+
+  /* ---------------- live FX (VND -> KRW) ---------------- */
+  var FX = {
+    live: store('fxLive', null),     // last successful API answer {rate, ts, src, daily?}
+    used: store('fxUsed', null),     // last rate actually applied
+    manual: store('fxManual', null)  // user override {rate, ts}
+  };
+  var liveFresh = false;             // a live answer arrived in this session
+
+  function hasManual(){ return !!(FX.manual && FX.manual.rate > 0); }
+  function rate(){
+    if(hasManual()) return FX.manual.rate;
+    if(FX.live && FX.live.rate > 0) return FX.live.rate;
+    if(FX.used && FX.used.rate > 0) return FX.used.rate;
+    return RATE_FALLBACK;
+  }
+  function per10k(){ return Math.round(rate() * 10000); }
+  function toWonNum(vnd){ return Math.round(vnd * rate()); }
+  function won(vnd){ return fmt(toWonNum(vnd)) + '원'; }
+  function vndToWon(v){ return won(v); }
+  function manwon(vnd){
+    var w = toWonNum(vnd) / 10000;
+    return (w >= 100 ? String(Math.round(w)) : (Math.round(w*10)/10).toFixed(1)) + '만';
+  }
+  function fmtTS(ts){
+    if(!ts) return '';
+    var d = new Date(ts);
+    if(isNaN(d.getTime())) return '';
+    var p = function(n){ return (n<10?'0':'') + n; };
+    return p(d.getMonth()+1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function renderFx(){
+    var manual = hasManual();
+    $('fxRate').textContent = '적용 환율 10,000동 ≈ ' + fmt(per10k()) + '원';
+    var meta = '', dot = '';
+    if(manual){
+      meta = '직접 설정 · 탭해서 다시 수정';
+      dot = ' manual';
+    } else if(FX.live && FX.live.rate > 0 && liveFresh){
+      meta = '실시간 · ' + fmtTS(FX.live.ts) + ' 기준 (한국시간)';
+    } else if(FX.live && FX.live.rate > 0){
+      meta = '저장된 환율 · ' + fmtTS(FX.live.ts) + ' ' + (FX.live.daily ? '날짜 기준' : '기준');
+    } else if(FX.used && FX.used.rate > 0){
+      meta = '오프라인 · 마지막 저장 환율 ' + fmtTS(FX.used.ts);
+      dot = ' stale';
+    } else {
+      meta = '오프라인 · 기본 환율로 계산 중';
+      dot = ' stale';
+    }
+    $('fxMeta').textContent = meta;
+    $('fxDot').className = 'fxdot' + dot;
+
+    var note;
+    if(FX.live && FX.live.rate > 0){
+      note = '지금 받은 실시간 환율 10,000동 ≈ ' + fmt(Math.round(FX.live.rate*10000)) + '원 · ' + fmtTS(FX.live.ts) + (FX.live.daily ? ' 날짜 기준' : ' 기준');
+    } else {
+      note = '실시간 환율을 아직 못 받았어요. 연결되면 자동으로 다시 받아옵니다.';
+    }
+    $('fxLiveNote').textContent = note;
+  }
+
+  function getJSON(url, ms){
+    return new Promise(function(resolve, reject){
+      var ctrl = null, timer = null;
+      var opts = { cache:'no-store' };
+      if(window.AbortController){ ctrl = new AbortController(); opts.signal = ctrl.signal; }
+      timer = setTimeout(function(){ if(ctrl){ ctrl.abort(); } reject(new Error('timeout')); }, ms || 7000);
+      fetch(url, opts).then(function(r){
+        if(!r.ok){ throw new Error('http ' + r.status); }
+        return r.json();
+      }).then(function(d){ clearTimeout(timer); resolve(d); }, function(e){ clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function loadLiveRate(){
+    getJSON('https://open.er-api.com/v6/latest/VND', 7000).then(function(d){
+      var r = d && d.rates && d.rates.KRW;
+      if(typeof r !== 'number' || !(r > 0)) throw new Error('bad payload');
+      return { rate:r, ts:(d.time_last_update_unix ? d.time_last_update_unix*1000 : Date.now()), src:'live' };
+    }).catch(function(){
+      return getJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/vnd.json', 7000).then(function(d){
+        var r = d && d.vnd && d.vnd.krw;
+        if(typeof r !== 'number' || !(r > 0)) throw new Error('bad payload');
+        var ts = Date.now();
+        if(d.date){
+          var t = Date.parse(d.date + 'T00:00:00+09:00');
+          if(!isNaN(t)) ts = t;
+        }
+        return { rate:r, ts:ts, src:'cdn', daily:true };
+      });
+    }).then(function(x){
+      FX.live = x;
+      liveFresh = true;
+      save('fxLive', x);
+      if(!hasManual()){ FX.used = x; save('fxUsed', x); }
+      renderFx(); refreshMoney();
+    }).catch(function(){
+      liveFresh = false;
+      if(!FX.used){ FX.used = { rate:RATE_FALLBACK, ts:Date.now(), src:'default' }; save('fxUsed', FX.used); }
+      renderFx(); refreshMoney();
+    });
+  }
+
+  function applyManualRate(per10kValue){
+    FX.manual = { rate: per10kValue / 10000, ts: Date.now() };
+    save('fxManual', FX.manual);
+    renderFx(); refreshMoney();
+  }
+  function clearManualRate(){
+    FX.manual = null;
+    save('fxManual', null);
+    if(!FX.live){ loadLiveRate(); }
+    else { FX.used = FX.live; save('fxUsed', FX.used); }
+    renderFx(); refreshMoney();
   }
 
   /* ---------------- data : schedule ---------------- */
@@ -509,7 +824,14 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'Grand World Phú Quốc', addr:'Gành Dầu, Phú Quốc' },
       { t:'12:25', title:'포탐 점심 (에어컨 · 한글 메뉴판)', b:[['cash','현금 필수']],
         note:'소고기 쌀국수·분짜·오징어튀김·공심채 볶음. 2인 40만~50만 동. <b>카드 불가</b>.',
-        vi:'Phở Tâm (Grand World)', addr:'TH1-31 Shanghai, Grand World, Bãi Dài, Phú Quốc' },
+        vi:'Phở Tâm (Grand World)', addr:'TH1-31 Shanghai, Grand World, Bãi Dài, Phú Quốc',
+        menu:{ rows:[
+          ['소고기 쌀국수','Phở bò · 2그릇','8~9만 동'],
+          ['공심채 볶음','Rau muống xào tỏi','6~7만 동'],
+          ['오징어튀김','Mực chiên nước mắm','12~15만 동'],
+          ['코코넛 스무디','2잔','8만 동']
+        ], tip:'<b>분짜는 여기서 참기</b> — 저녁 오케이 비스트로에서 먹어요. 카드 불가라 현금 50만 동 준비, 들어가서 에어컨 안쪽 자리를 요청하세요.' }
+      },
       { t:'13:10', title:'그랜드월드 산책',
         note:'대나무의 전설 → 운하(베니스) 거리 사진. 테디베어 박물관은 생략, 코코넛 스무디는 테이크아웃.',
         vi:'Grand World Phú Quốc', addr:'Gành Dầu, Phú Quốc' },
@@ -522,7 +844,14 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'INK 360 Rooftop Bar · InterContinental (tầng 19)', addr:'Bãi Trường, Dương Tô, Phú Quốc' },
       { t:'18:30', title:'오케이 비스트로 1 - 소나시 저녁', b:[['cash','현금']],
         note:'분짜 + 마늘버터 새우 + 1L 할아버지 맥주. 야외 노상(선풍기)이라 선선한 저녁이 딱. 07:00~23:00.',
-        vi:'Okei Bistro 1 - Sonasea', addr:'4XJJ+5R, Đường Bào, Phú Quốc' },
+        vi:'Okei Bistro 1 - Sonasea', addr:'4XJJ+5R, Đường Bào, Phú Quốc',
+        menu:{ rows:[
+          ['분짜','Bún chả · 2인 세트','12~15만 동'],
+          ['돼지고기 꼬치구이','Thịt nướng xiên · 3꼬치','8~10만 동'],
+          ['할아버지 맥주 1L','Bia Hà Nội','4~5만 동'],
+          ['모닝글로리 볶음','Rau muống xào','5~6만 동']
+        ], tip:'<b>마늘버터 새우는 내일 신짜오에서</b> 제대로 먹어요 — 오늘은 분짜·꼬치로. 야외 노상이라 현금만, 2인 40만 동 안쪽.' }
+      },
       { t:'19:40', title:'소나시 야시장 산책', b:[['cash','현금']],
         note:'땅콩 30여 종 시식 & 철판 아이스크림. 16:00~23:00. 필요하면 도보 3분 킹콩마트 소나시점(22:00까지).',
         vi:'Chợ đêm Sonasea', addr:'Sonasea, Đường Bào, Phú Quốc' },
@@ -542,7 +871,13 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       { t:'10:30', title:'수영장 · 프라이빗 비치', b:[['free','무료 카약']],
         note:'무료 카약·패들보드(운영 상황에 따라).' },
       { t:'12:30', title:'옴브라 / 씨쉑 점심', b:[['card','카드 OK']],
-        note:'풀사이드 화덕피자·버거(옴브라) 또는 해변 레스토랑 씨쉑. 2인 60만~80만 동. 객실 청구(Charge to room)로 묶어두면 체크아웃 때 한 번에 결제.' },
+        note:'풀사이드 화덕피자·버거(옴브라) 또는 해변 레스토랑 씨쉑. 2인 60만~80만 동. 객실 청구(Charge to room)로 묶어두면 체크아웃 때 한 번에 결제.',
+        menu:{ rows:[
+          ['화덕 피자','1판 마르게리타/페퍼로니','25~30만 동'],
+          ['클럽 샌드위치 · 버거','1개','22~26만 동'],
+          ['칵테일 · 주스','2잔','18~22만 동']
+        ], tip:'풀사이드라 <b>젖은 옷 그대로</b> 앉아도 돼요. 객실 청구로 묶어 체크아웃 때 한 번에. 피자는 1판만 — 저녁 새우·해산물(신짜오)을 남겨두세요.' }
+      },
       { t:'14:00', title:'객실 휴식 · 샤워 · 환복',
         note:'15:45 그랩 출발 전까지 여유.' },
       { t:'15:45', title:'그랩 → 즈엉동 (15분)', b:[['card','카드 OK']],
@@ -550,13 +885,27 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'Dương Đông, Phú Quốc', addr:'Dương Đông, Phú Quốc' },
       { t:'16:05', title:'140 비아허이 (지인 추천 낮맥)', b:[['cash','현금']],
         note:'800원 하노이 생맥주 + 크리스피 쌀알 볶음밥 + 두부튀김. 2인 25만~30만 동. 평점 4.9.',
-        vi:'Bia Hơi Hà Nội - Lòng Ngon 140', addr:'140 Trần Hưng Đạo, Dương Đông, Phú Quốc' },
+        vi:'Bia Hơi Hà Nội - Lòng Ngon 140', addr:'140 Trần Hưng Đạo, Dương Đông, Phú Quốc',
+        menu:{ rows:[
+          ['하노이 생맥주','Bia hơi · 잔당','8천~1만 동'],
+          ['크리스피 쌀알 볶음밥','Cơm rang','8~10만 동'],
+          ['두부튀김','Đậu phụ chiên','5~6만 동'],
+          ['삶은 돼지고기 · 내장','Lòng · 지인 추천','7~9만 동']
+        ], tip:'잔이 비면 새로 따라주는 방식이에요. <b>현금 결제</b>, 2인 25~30만 동. 해 지기 전 낮맥이라 16시대에 들르는 게 좋아요.' }
+      },
       { t:'16:50', title:'킹콩마트 본점 (기념품·선물)', b:[['card','카드 OK']],
         note:'140 비아허이 바로 맞은편. 08:00~23:00, 카드 OK, 짐 보관 무료. 리스트는 <b>킹콩마트 탭</b>.',
         vi:'KingKong Mart', addr:'141A Trần Hưng Đạo, Dương Đông, Phú Quốc' },
       { t:'17:30', title:'신짜오 선셋 디너', b:[['card','카드 OK']],
         note:'일몰 17:35~17:50. 테라스 자리는 <b>17:20~17:30에 참</b> → 도착하면 자리부터. 마늘버터 새우 + 가리비 치즈구이 + 게살볶음밥 + 생맥주. 2인 75만~90만 동(VAT 별도).',
-        vi:'Nhà hàng Xin Chào', addr:'66 Trần Hưng Đạo, Dương Đông, Phú Quốc' },
+        vi:'Nhà hàng Xin Chào', addr:'66 Trần Hưng Đạo, Dương Đông, Phú Quốc',
+        menu:{ rows:[
+          ['마늘버터 새우','Tôm bơ tỏi','20~25만 동'],
+          ['가리비 치즈구이','Sò điệp phô mai','18~22만 동'],
+          ['게살 볶음밥','Cơm rang cua','12~15만 동'],
+          ['생맥주','2잔','8만 동']
+        ], tip:'<b>해산물 집중</b> 코스 — 새우·가리비·게. VAT 별도라 계산서 확인. 17:20~17:30에 도착해 테라스 자리를 먼저 잡고 주문하세요.' }
+      },
       { t:'19:20', title:'그랩 → 유주 스파 (3~5분)', b:[['card','카드 OK']],
         note:'약 5만 동.' },
       { t:'19:45', title:'유주 스파 90분 · 프라이빗 커플룸', b:[['warn','카톡 예약'],['cash','현장 결제']],
@@ -577,7 +926,14 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'Bãi Sao (Sao Beach)', addr:'An Thới, Phú Quốc' },
       { t:'12:00', title:'사오 비치 · 파라디소 점심', b:[['cash','선베드 현금'],['card','식당 카드']],
         note:'밀가루 백사장 + 야자수 그네 인생샷. 선베드·파라솔·샤워 20만~30만 동(현금). 점심은 파라디소에서 피자·파스타·볶음밥 50만~70만 동.',
-        vi:'Paradiso Restaurant · Bãi Sao', addr:'Bãi Sao, An Thới, Phú Quốc' },
+        vi:'Paradiso Restaurant · Bãi Sao', addr:'Bãi Sao, An Thới, Phú Quốc',
+        menu:{ rows:[
+          ['화덕 피자','1판','25~30만 동'],
+          ['파스타','1접시','20~25만 동'],
+          ['볶음밥 · 라이스','1접시','15~18만 동'],
+          ['선베드 · 파라솔 · 샤워','현금 별도','20~30만 동']
+        ], tip:'점심은 <b>피자 1판 + 볶음밥 1개</b>로 나눠 주문(2인 50~60만 동). 선베드는 현금. 피자·파스타가 3일 연속이니 저녁 소렌토는 스테이크 쪽으로 가는 게 좋아요.' }
+      },
       { t:'14:00', title:'그랩 → 라 페스타 (15분)', b:[['card','카드 OK']],
         note:'약 9km · 10만 동.' },
       { t:'14:30', title:'라 페스타 푸꾸옥 큐리오 체크인', b:[['booked','예약완료']],
@@ -590,7 +946,13 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'Cầu Hôn (Kiss Bridge)', addr:'Sunset Town, An Thới, Phú Quốc' },
       { t:'18:30', title:'소렌토 or 호텔 테라스 디너', b:[['card','카드 OK']],
         note:'A 소렌토: 화덕피자 + 비프 찹스테이크 + 맥주 약 75만 동. B 호텔 테라스 다이닝: 120만 동+. 소렌토가 4만 원 이상 저렴하고 불꽃놀이 정면.',
-        vi:'Sorrento Restaurant & Bar', addr:'22G4+GV2, Sunset Town, An Thới, Phú Quốc' },
+        vi:'Sorrento Restaurant & Bar', addr:'22G4+GV2, Sunset Town, An Thới, Phú Quốc',
+        menu:{ rows:[
+          ['화덕 피자','1판','26~30만 동'],
+          ['비프 찹스테이크','Beef chop steak','32~38만 동'],
+          ['맥주 · 하이볼','2잔','12~15만 동']
+        ], tip:'불꽃놀이(21:30) <b>정면 테라스</b> — 19:00 전에 앉아요. 심포니 오브 더 씨(19:30)와 키스 오브 더 씨(21:00)를 앉은 자리에서 연속 관람, 2인 약 75만 동.' }
+      },
       { t:'19:30', title:'심포니 오브 더 씨 (무료)', b:[['free','무료']],
         note:'19:30~19:55 (2026-11부터 19:45 → 19:30으로 변경). Sun Bavaria 앞바다·광장.' },
       { t:'21:00', title:'키스 오브 더 씨 · 21:30 불꽃놀이', b:[['free','무료 관람']],
@@ -608,7 +970,13 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'SPA The-L (Sunset Town)', addr:'Sunset Town, An Thới, Phú Quốc (đối diện La Festa)' },
       { t:'12:15', title:'루남 선셋타운 브런치', b:[['card','카드 OK']],
         note:'하노이 크랩 스프링롤 + 삼겹살 파스타 + 에그커피 2잔 약 65만 동. 에어컨 오션뷰.',
-        vi:'RuNam Sunset Town', addr:'Sunset Town, An Thới, Phú Quốc' },
+        vi:'RuNam Sunset Town', addr:'Sunset Town, An Thới, Phú Quốc',
+        menu:{ rows:[
+          ['하노이 크랩 스프링롤','Chả cá · crab roll','18~22만 동'],
+          ['삼겹살 파스타','Pasta','22~26만 동'],
+          ['에그커피','2잔','10~12만 동']
+        ], tip:'에어컨 오션뷰 창가 자리. 12:15에 들어가면 웨이팅 없이, <b>13:30 케이블카</b> 시간에 맞춰 60분 안에 마쳐요.' }
+      },
       { t:'13:30', title:'혼똔섬 케이블카 (오후 첫차)', b:[['warn','티켓 예매']],
         note:'승강장 도보 3분. 운행 09:00~11:30 / <b>13:30~17:00</b>(점심 2시간 중단), 혼똔섬 시설 16:45 마감. 워터파크 패스. 티켓에 키스 브릿지 1회 입장 포함 여부 확인.',
         vi:'Ga cáp treo Hòn Thơm (Sun World)', addr:'Sunset Town, An Thới, Phú Quốc' },
@@ -745,6 +1113,8 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
   /* ---------------- schedule render ---------------- */
   var curDay = 'd1';
   var SHEETS = {};
+  var scheduleDone = store('schedDone', {});
+  var menuOpen = store('menus', {});
 
   function badgeHTML(list){
     if(!list || !list.length) return '';
@@ -765,17 +1135,44 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     $('dayChips').innerHTML = html;
   }
 
+  function menuHTML(sid, m){
+    var open = !!menuOpen[sid];
+    var rows = '';
+    for(var i=0;i<m.rows.length;i++){
+      var r = m.rows[i];
+      rows += '<li><span class="mn">' + r[0] + (r[1] ? '<i>' + r[1] + '</i>' : '') + '</span>' +
+        '<span class="mp">' + r[2] + '</span></li>';
+    }
+    return '<button type="button" class="menuToggle" data-menu="' + sid + '" aria-expanded="' + (open?'true':'false') + '">' +
+      '<span>추천 메뉴 · 주문 팁</span>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>' +
+      '<div class="menuBody' + (open?' open':'') + '" id="menu-' + sid + '">' +
+      '<ul class="mmenu">' + rows + '</ul>' +
+      (m.tip ? '<div class="mtip">' + m.tip + '</div>' : '') + '</div>';
+  }
+
+  function dayDone(id){
+    var d = null, n = 0, i;
+    for(i=0;i<DAYS.length;i++){ if(DAYS[i].id === id){ d = DAYS[i]; } }
+    if(!d) return { n:0, t:0 };
+    for(i=0;i<d.items.length;i++){ if(scheduleDone[id + '-' + i]) n++; }
+    return { n:n, t:d.items.length };
+  }
+
   function renderDay(){
-    var d = null;
-    for(var i=0;i<DAYS.length;i++){ if(DAYS[i].id === curDay){ d = DAYS[i]; } }
+    var d = null, i, j;
+    for(i=0;i<DAYS.length;i++){ if(DAYS[i].id === curDay){ d = DAYS[i]; } }
     if(!d) return;
-    var html = '<div class="dayhead"><div class="row"><span>' + d.label + '</span><em>12월 ' + d.date.split('.')[1] + '일 ' + d.wd + '요일</em></div>' +
+    var prog = dayDone(d.id);
+    var html = '<div class="dayhead"><div class="row"><span>' + d.label + '</span><em>12월 ' + d.date.split('.')[1] + '일 ' + d.wd + '요일</em>' +
+      '<span class="dp' + (prog.t > 0 && prog.n >= prog.t ? ' all' : '') + '" style="margin-left:auto">' + prog.n + '/' + prog.t + ' 완료</span></div>' +
       '<h2>' + esc(d.title) + '</h2><p>' + d.sub + '</p></div><div class="items">';
 
-    for(var j=0;j<d.items.length;j++){
+    for(j=0;j<d.items.length;j++){
       var it = d.items[j];
       var sid = d.id + '-' + j;
       SHEETS[sid] = it;
+      var done = !!scheduleDone[sid];
       var acts = '';
       var hasPlace = !!(it.vi || it.addr);
       if(hasPlace){
@@ -784,10 +1181,14 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       }
       var ctext = it.vi ? (it.vi + (it.addr ? ' · ' + String(it.addr).replace(/&amp;/g,'&') : '')) : (it.addr ? String(it.addr).replace(/&amp;/g,'&') : '');
       if(ctext){ acts += '<button type="button" class="btn ghost" data-copy="' + esc(ctext) + '">📋 주소 복사</button>'; }
-      html += '<article class="item">' +
-        '<div class="i-top"><time>' + it.t + '</time>' + badgeHTML(it.b) + '</div>' +
+      html += '<article class="item' + (done?' done':'') + '" data-sid="' + sid + '">' +
+        '<div class="i-top"><time>' + it.t + '</time><div class="i-right">' + badgeHTML(it.b) +
+          '<button type="button" class="ck" data-done="' + sid + '" aria-label="일정 완료 표시" aria-pressed="' + (done?'true':'false') + '">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button></div></div>' +
         '<h3 class="i-title">' + it.title + '</h3>' +
         (it.note ? '<p class="i-note">' + it.note + '</p>' : '') +
+        (it.menu ? menuHTML(sid, it.menu) : '') +
         (acts ? '<div class="i-acts">' + acts + '</div>' : '') +
         '</article>';
     }
@@ -795,8 +1196,29 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     $('dayBody').innerHTML = html;
   }
 
-  /* ---------------- bottom sheet ---------------- */
+  /* ---------------- bottom sheets ---------------- */
   var lastFocus = null;
+  var WRAP_OF = { drive:'sheetWrap', fx:'fxWrap', add:'addWrap' };
+
+  function openWrap(name){
+    var w = $(name);
+    if(!w) return;
+    lastFocus = document.activeElement;
+    w.classList.add('open');
+    requestAnimationFrame(function(){ w.classList.add('show'); });
+    document.body.style.overflow = 'hidden';
+  }
+  function closeWrap(name){
+    var w = $(name);
+    if(!w) return;
+    w.classList.remove('show');
+    setTimeout(function(){
+      w.classList.remove('open');
+      if(!document.querySelector('.sheetwrap.open')) document.body.style.overflow = '';
+    }, 280);
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+  }
+
   function openSheet(id){
     var it = SHEETS[id];
     if(!it) return;
@@ -810,26 +1232,19 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     $('sheetCopy').onclick = function(){
       copyText(name + (addr ? '\n' + addr : ''), '주소를 복사했어요');
     };
-    var w = $('sheetWrap');
-    lastFocus = document.activeElement;
-    w.classList.add('open');
-    requestAnimationFrame(function(){ w.classList.add('show'); });
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSheet(){
-    var w = $('sheetWrap');
-    w.classList.remove('show');
-    setTimeout(function(){ w.classList.remove('open'); document.body.style.overflow = ''; }, 280);
-    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+    openWrap('sheetWrap');
   }
 
-  /* ---------------- budget ---------------- */
+  /* ---------------- budget : calculator ---------------- */
   var vndVal = 0;
   function renderCalc(){
     $('vndInput').value = vndVal ? fmt(vndVal) : '';
     $('krwOut').textContent = won(vndVal);
-    $('krwSub').textContent = vndVal > 0 ? fmt(vndVal) + '동 ÷ 10,000 × 550원' : '10,000동 = 550원 · 100,000동 = 5,500원';
+    var base = '10,000동 = ' + fmt(per10k()) + '원 · 100,000동 = ' + fmt(per10k()*10) + '원';
+    $('krwSub').textContent = vndVal > 0 ? fmt(vndVal) + '동 × ' + fmt(per10k()) + '원 / 10,000동' : base;
   }
+
+  /* ---------------- budget : daily cash/card ---------------- */
   function renderBudgetDays(){
     var html = '';
     for(var i=0;i<BUDGET_DAYS.length;i++){
@@ -845,22 +1260,175 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       '<div class="brow"><span class="k">귀국 리무진</span><span class="v">32,800원<small>2인</small></span></div></div>';
     $('budgetDays').innerHTML = html;
   }
+
+  function renderLiveCard(){
+    var el = $('liveAmtKrw');
+    if(el) el.textContent = '약 ' + manwon(14540000) + ' ~ ' + manwon(18070000) + ' 원';
+    if($('cashKrw')) $('cashKrw').textContent = '약 ' + manwon(2530000) + '~' + manwon(3230000) + ' 원';
+    if($('cardKrw')) $('cardKrw').textContent = '약 ' + manwon(12010000) + '~' + manwon(14840000) + ' 원';
+  }
+
+  /* ---------------- budget : ledger ---------------- */
   var expState = store('expense', {});
+  var actuals = store('actuals', {});
+  var customs = store('customs', []);
+
+  function entryVND(e){
+    if(!e || !e.v) return 0;
+    return e.u === 'krw' ? Math.round(e.v / rate()) : e.v;
+  }
+  function expVND(i){ return entryVND(actuals[i]); }
+  function customVND(c){ return entryVND(c); }
+
+  function totals(){
+    var expected = 0, actual = 0, filled = 0, i, v;
+    for(i=0;i<EXPENSES.length;i++){ expected += EXPENSES[i].v; }
+    for(i=0;i<EXPENSES.length;i++){ v = expVND(i); if(v > 0){ actual += v; filled++; } }
+    for(i=0;i<customs.length;i++){ v = customVND(customs[i]); if(v > 0){ actual += v; } }
+    return { expected:expected, actual:actual, filled:filled, count:EXPENSES.length };
+  }
+
+  function renderLedger(){
+    var t = totals(), i, custSum = 0;
+    for(i=0;i<customs.length;i++){ custSum += customVND(customs[i]); }
+
+    $('sumExpected').innerHTML = fmt(t.expected) + '<small>동</small>';
+    $('sumExpectedKrw').textContent = '약 ' + fmt(toWonNum(t.expected)) + '원';
+    $('sumActual').innerHTML = fmt(t.actual) + '<small>동</small>';
+    $('sumActualKrw').textContent = '약 ' + fmt(toWonNum(t.actual)) + '원';
+
+    var pct = t.expected ? Math.min(100, t.actual / t.expected * 100) : 0;
+    $('sumBar').style.width = pct + '%';
+    $('sumBar').className = (t.actual > t.expected && t.expected) ? 'over' : '';
+
+    var diff = t.expected - t.actual;
+    if(!t.actual){
+      $('sumState').innerHTML = '아직 실제 지출을 기록하지 않았어요';
+      $('sumDelta').textContent = '0원';
+      $('sumDelta').className = 'idle';
+    } else if(diff >= 0){
+      $('sumState').innerHTML = '남은 예산 <em>' + fmt(diff) + '동</em>';
+      $('sumDelta').textContent = '약 ' + fmt(toWonNum(diff)) + '원';
+      $('sumDelta').className = '';
+    } else {
+      $('sumState').innerHTML = '예상보다 <em>' + fmt(-diff) + '동</em> 더 썼어요';
+      $('sumDelta').textContent = '약 ' + fmt(toWonNum(-diff)) + '원 초과';
+      $('sumDelta').className = 'over';
+    }
+
+    $('expCnt').textContent = t.filled + '/' + t.count + ' 입력';
+    $('expBar').style.width = (t.count ? t.filled / t.count * 100 : 0) + '%';
+    $('expExpected').textContent = fmt(t.expected) + '동';
+    $('customCnt').textContent = customs.length + '건' + (customs.length ? ' · ' + fmt(custSum) + '동' : '');
+  }
+
   function renderExpenses(){
-    var html = '', cnt = 0, sum = 0;
+    var html = '';
     for(var i=0;i<EXPENSES.length;i++){
       var e = EXPENSES[i];
+      var a = actuals[i] || null;
+      var u = (a && a.u) ? a.u : 'vnd';
+      var v = (a && a.v) ? a.v : 0;
       var on = !!expState[i];
-      if(on){ cnt++; sum += e.v; }
-      html += '<button type="button" class="chk' + (on?' on':'') + '" data-exp="' + i + '" aria-pressed="' + (on?'true':'false') + '">' +
-        '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-        '<span class="txt"><span class="nm">' + e.n + '</span><span class="ds">' + e.d + '</span></span>' +
-        '<span class="pr">' + fmt(e.v) + '동</span></button>';
+      var hint = '';
+      if(v){ hint = u === 'vnd' ? '≈ ' + fmt(toWonNum(v)) + '원' : '≈ ' + fmt(Math.round(v / rate())) + '동'; }
+      html += '<div class="expcard' + (on ? ' on' : '') + '" data-card="' + i + '">' +
+        '<div class="expline">' +
+          '<button type="button" class="cbox" data-exp="' + i + '" aria-pressed="' + (on?'true':'false') + '" aria-label="결제 완료">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+          '<span class="txt"><span class="nm">' + e.n + '</span><span class="ds">' + e.d + ' · 예상 ' + fmt(e.v) + '동 · 약 ' + fmt(toWonNum(e.v)) + '원</span></span>' +
+          '<span class="pr">' + fmt(e.v) + '<small>동 예상</small></span>' +
+        '</div>' +
+        '<div class="actrow"><span class="albl">실제</span>' +
+          '<input class="ainput" type="text" inputmode="numeric" autocomplete="off" data-actual="' + i + '" value="' + (v ? fmt(v) : '') + '" placeholder="0" aria-label="' + esc(e.n) + ' 실제 금액">' +
+          '<span class="unit-t">' + (u === 'vnd' ? '동' : '원') + '</span>' +
+          '<button type="button" class="utog" data-unit="' + i + '">' + (u === 'vnd' ? '원으로' : '동으로') + '</button>' +
+        '</div>' +
+        '<div class="ahint" data-hint="' + i + '">' + hint + '</div>' +
+      '</div>';
     }
     $('expList').innerHTML = html;
-    $('expCnt').textContent = cnt + '/' + EXPENSES.length;
-    $('expBar').style.width = (EXPENSES.length ? (cnt/EXPENSES.length*100) : 0) + '%';
-    $('expSum').textContent = vndToWon(sum);
+  }
+
+  function renderCustoms(){
+    if(!customs.length){
+      $('customList').innerHTML = '<div class="empty">아직 직접 추가한 지출이 없어요.<br>간식·추가 그랩처럼 예상에 없던 건 여기에 담아 두세요.</div>';
+      return;
+    }
+    var html = '';
+    for(var i=0;i<customs.length;i++){
+      var c = customs[i];
+      var u = c.u || 'vnd';
+      var v = c.v || 0;
+      var other = v ? (u === 'vnd' ? '≈ ' + fmt(toWonNum(v)) + '원' : '≈ ' + fmt(Math.round(v / rate())) + '동') : '';
+      html += '<div class="expcard" data-ccard="' + c.id + '">' +
+        '<div class="expline">' +
+          '<span class="txt"><span class="nm">' + esc(c.n) + '</span><span class="ds">' + (c.day || '공통') + ' · 직접 추가</span></span>' +
+          '<span class="pr">' + fmt(v) + '<small>' + (u === 'vnd' ? '동' : '원') + '</small></span>' +
+          '<button type="button" class="del" data-del="' + c.id + '" aria-label="삭제">✕</button>' +
+        '</div>' +
+        '<div class="actrow"><span class="albl">금액</span>' +
+          '<input class="ainput" type="text" inputmode="numeric" autocomplete="off" data-cact="' + c.id + '" value="' + (v ? fmt(v) : '') + '" placeholder="0" aria-label="' + esc(c.n) + ' 금액">' +
+          '<span class="unit-t">' + (u === 'vnd' ? '동' : '원') + '</span>' +
+          '<button type="button" class="utog" data-cunit="' + c.id + '">' + (u === 'vnd' ? '원으로' : '동으로') + '</button>' +
+        '</div>' +
+        '<div class="ahint">' + (v ? other : '') + '</div>' +
+      '</div>';
+    }
+    $('customList').innerHTML = html;
+  }
+
+  function padInput(el){
+    var digits = String(el.value || '').replace(/[^\d]/g, '').slice(0, 12);
+    var v = digits ? parseInt(digits, 10) : 0;
+    el.value = v ? fmt(v) : '';
+    return v;
+  }
+
+  /* ---------------- budget : add sheet ---------------- */
+  var addUnit = 'vnd';
+
+  function currentDayLabel(){
+    for(var i=0;i<DAYS.length;i++){ if(DAYS[i].id === curDay) return DAYS[i].label; }
+    return 'Day 1';
+  }
+  function setAddUnit(u){
+    addUnit = u;
+    var btns = document.querySelectorAll('[data-unitadd]');
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-unitadd') === u);
+    }
+    $('addUnitLabel').textContent = (u === 'vnd' ? '동' : '원');
+    updateAddHint();
+  }
+  function updateAddHint(){
+    var el = $('addAmt');
+    var digits = String(el.value || '').replace(/[^\d]/g, '');
+    var v = digits ? parseInt(digits, 10) : 0;
+    if(!v){ $('addHint').textContent = '금액(' + (addUnit === 'vnd' ? '동' : '원') + ')을 입력하면 환산 금액이 여기에 보여요.'; return; }
+    if(addUnit === 'vnd'){
+      $('addHint').textContent = fmt(v) + '동 ≈ ' + fmt(toWonNum(v)) + '원 (적용 환율 기준)';
+    } else {
+      $('addHint').textContent = fmt(v) + '원 ≈ ' + fmt(Math.round(v / rate())) + '동 (적용 환율 기준)';
+    }
+  }
+  function openAdd(pref){
+    var p = pref || {};
+    $('addName').value = p.n || '';
+    $('addAmt').value = p.v ? fmt(p.v) : '';
+    $('addDay').value = p.day || currentDayLabel();
+    setAddUnit(p.u || 'vnd');
+    openWrap('addWrap');
+    setTimeout(function(){
+      if(p.v){ $('addName').focus(); } else { $('addAmt').focus(); }
+    }, 330);
+  }
+
+  /* ---------------- budget : fx sheet ---------------- */
+  function openFx(){
+    $('fxInput').value = fmt(per10k());
+    renderFx();
+    openWrap('fxWrap');
   }
 
   /* ---------------- mart ---------------- */
@@ -931,12 +1499,29 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     $('prepBar').style.width = (cnt/PREP.length*100) + '%';
   }
 
+  /* ---------------- refresh all money-dependent numbers ---------------- */
+  function refreshMoney(){
+    renderFx();
+    renderCalc();
+    renderBudgetDays();
+    renderLiveCard();
+    renderExpenses();
+    renderCustoms();
+    renderLedger();
+    renderMart();
+  }
+
   /* ---------------- events ---------------- */
   document.addEventListener('click', function(ev){
-    var el = ev.target.closest ? ev.target.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-exp],[data-mart],[data-prep],[data-add],[data-reset]') : null;
+    var t = ev.target;
+    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-exp],[data-mart],[data-prep],[data-add],[data-reset],[data-done],[data-menu],[data-del],[data-unit],[data-cunit],[data-fxquick],[data-unitadd]') : null;
     if(!el) return;
 
-    if(el.hasAttribute('data-close')){ ev.preventDefault(); closeSheet(); return; }
+    if(el.hasAttribute('data-close')){
+      ev.preventDefault();
+      closeWrap(WRAP_OF[el.getAttribute('data-close')] || 'sheetWrap');
+      return;
+    }
 
     if(el.hasAttribute('data-tab')){
       var name = el.getAttribute('data-tab');
@@ -959,13 +1544,82 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     if(el.hasAttribute('data-copy')){ copyText(el.getAttribute('data-copy'), '복사했어요'); return; }
     if(el.hasAttribute('data-sheet')){ openSheet(el.getAttribute('data-sheet')); return; }
 
+    if(el.hasAttribute('data-done')){
+      var sid = el.getAttribute('data-done');
+      scheduleDone[sid] = !scheduleDone[sid];
+      save('schedDone', scheduleDone);
+      var card = document.querySelector('.item[data-sid="' + sid + '"]');
+      if(card){ card.classList.toggle('done', !!scheduleDone[sid]); }
+      el.setAttribute('aria-pressed', scheduleDone[sid] ? 'true' : 'false');
+      updateDayProgress();
+      if(scheduleDone[sid]){ toast('완료로 표시했어요'); }
+      return;
+    }
+
+    if(el.hasAttribute('data-menu')){
+      var msid = el.getAttribute('data-menu');
+      var body = $('menu-' + msid);
+      if(!body) return;
+      var open = body.classList.toggle('open');
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuOpen[msid] = open; save('menus', menuOpen);
+      return;
+    }
+
     if(el.hasAttribute('data-exp')){
       var k = el.getAttribute('data-exp');
       expState[k] = !expState[k];
       save('expense', expState);
-      renderExpenses();
+      var ec = document.querySelector('.expcard[data-card="' + k + '"]');
+      if(ec){ ec.classList.toggle('on', !!expState[k]); }
+      el.setAttribute('aria-pressed', expState[k] ? 'true' : 'false');
+      renderLedger();
       return;
     }
+
+    if(el.hasAttribute('data-unit')){
+      var ui = el.getAttribute('data-unit');
+      var cur = actuals[ui] || { v:0, u:'vnd' };
+      if(!cur.u) cur.u = 'vnd';
+      if(cur.v){
+        cur.v = cur.u === 'vnd' ? Math.round(cur.v * rate()) : Math.round(cur.v / rate());
+        cur.u = cur.u === 'vnd' ? 'krw' : 'vnd';
+      } else {
+        cur.u = cur.u === 'vnd' ? 'krw' : 'vnd';
+      }
+      if(cur.v || cur.u !== 'vnd'){ actuals[ui] = cur; }
+      save('actuals', actuals);
+      renderExpenses(); renderLedger();
+      return;
+    }
+
+    if(el.hasAttribute('data-cunit')){
+      var cid = el.getAttribute('data-cunit');
+      for(var n=0;n<customs.length;n++){
+        if(customs[n].id === cid){
+          var c = customs[n];
+          if(!c.u) c.u = 'vnd';
+          if(c.v){ c.v = c.u === 'vnd' ? Math.round(c.v * rate()) : Math.round(c.v / rate()); }
+          c.u = c.u === 'vnd' ? 'krw' : 'vnd';
+        }
+      }
+      save('customs', customs);
+      renderCustoms(); renderLedger();
+      return;
+    }
+
+    if(el.hasAttribute('data-del')){
+      var did = el.getAttribute('data-del');
+      if(!window.confirm('이 지출을 삭제할까요?')) return;
+      var next = [];
+      for(var q=0;q<customs.length;q++){ if(customs[q].id !== did) next.push(customs[q]); }
+      customs = next;
+      save('customs', customs);
+      renderCustoms(); renderLedger();
+      toast('삭제했어요');
+      return;
+    }
+
     if(el.hasAttribute('data-mart')){
       var mk = el.getAttribute('data-mart');
       martState[mk] = !martState[mk];
@@ -990,19 +1644,130 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       renderCalc();
       return;
     }
+    if(el.hasAttribute('data-fxquick')){
+      $('fxInput').value = fmt(el.getAttribute('data-fxquick'));
+      return;
+    }
+    if(el.hasAttribute('data-unitadd')){
+      setAddUnit(el.getAttribute('data-unitadd'));
+      return;
+    }
   });
 
-  $('vndInput').addEventListener('input', function(){
-    var digits = this.value.replace(/[^\d]/g, '');
-    if(digits.length > 12) digits = digits.slice(0,12);
-    vndVal = digits ? parseInt(digits, 10) : 0;
-    this.value = vndVal ? fmt(vndVal) : '';
-    $('krwOut').textContent = won(vndVal);
-    $('krwSub').textContent = vndVal > 0 ? fmt(vndVal) + '동 ÷ 10,000 × 550원' : '10,000동 = 550원 · 100,000동 = 5,500원';
+  function updateDayProgress(){
+    var p = dayDone(curDay);
+    var el = document.querySelector('.dayhead .dp');
+    if(el){
+      el.textContent = p.n + '/' + p.t + ' 완료';
+      el.classList.toggle('all', p.t > 0 && p.n >= p.t);
+    }
+  }
+
+  /* input : calculator + ledger amounts */
+  document.addEventListener('input', function(ev){
+    var el = ev.target;
+    if(!el || !el.getAttribute) return;
+
+    if(el.id === 'vndInput'){
+      var d0 = String(el.value).replace(/[^\d]/g, '').slice(0, 12);
+      vndVal = d0 ? parseInt(d0, 10) : 0;
+      el.value = vndVal ? fmt(vndVal) : '';
+      $('krwOut').textContent = won(vndVal);
+      $('krwSub').textContent = vndVal > 0 ? fmt(vndVal) + '동 × ' + fmt(per10k()) + '원 / 10,000동'
+        : '10,000동 = ' + fmt(per10k()) + '원 · 100,000동 = ' + fmt(per10k()*10) + '원';
+      return;
+    }
+
+    if(el.getAttribute('data-actual') !== null){
+      var i = el.getAttribute('data-actual');
+      var v = padInput(el);
+      var a = actuals[i];
+      if(v){
+        if(!a){ a = { v:v, u:'vnd' }; actuals[i] = a; }
+        else { a.v = v; if(!a.u) a.u = 'vnd'; }
+        expState[i] = true;
+      } else {
+        delete actuals[i];
+        a = { v:0, u:(a && a.u) ? a.u : 'vnd' };
+      }
+      save('actuals', actuals); save('expense', expState);
+      var card = document.querySelector('.expcard[data-card="' + i + '"]');
+      if(card){ card.classList.toggle('on', !!expState[i]); }
+      var unitEl = card ? card.querySelector('.unit-t') : null;
+      var u = (actuals[i] && actuals[i].u) ? actuals[i].u : ((a && a.u) || 'vnd');
+      var h = document.querySelector('[data-hint="' + i + '"]');
+      if(h){ h.textContent = v ? (u === 'vnd' ? '≈ ' + fmt(toWonNum(v)) + '원' : '≈ ' + fmt(Math.round(v / rate())) + '동') : ''; }
+      renderLedger();
+      return;
+    }
+
+    if(el.getAttribute('data-cact') !== null){
+      var cid = el.getAttribute('data-cact');
+      var cv = padInput(el);
+      for(var n=0;n<customs.length;n++){
+        if(customs[n].id === cid){
+          customs[n].v = cv;
+          if(!customs[n].u) customs[n].u = 'vnd';
+          var cc = customs[n];
+          var ccard = document.querySelector('[data-ccard="' + cid + '"]');
+          if(ccard){
+            var pr = ccard.querySelector('.pr');
+            if(pr) pr.innerHTML = fmt(cv) + '<small>' + (cc.u === 'vnd' ? '동' : '원') + '</small>';
+            var ah = ccard.querySelector('.ahint');
+            if(ah) ah.textContent = cv ? (cc.u === 'vnd' ? '≈ ' + fmt(toWonNum(cv)) + '원' : '≈ ' + fmt(Math.round(cv / rate())) + '동') : '';
+          }
+        }
+      }
+      save('customs', customs);
+      renderLedger();
+      return;
+    }
+
+    if(el.id === 'addAmt'){ updateAddHint(); return; }
+    if(el.id === 'fxInput'){ padInput(el); return; }
+  });
+
+  /* calculator -> ledger */
+  $('calcToLedger').addEventListener('click', function(){
+    if(!vndVal){ toast('금액을 먼저 입력해 주세요'); $('vndInput').focus(); return; }
+    openAdd({ n:'', v:vndVal, u:'vnd', day:currentDayLabel() });
+  });
+  $('addExpBtn').addEventListener('click', function(){ openAdd(null); });
+  $('fxLine').addEventListener('click', openFx);
+
+  $('fxApply').addEventListener('click', function(){
+    var v = parseInt(String($('fxInput').value).replace(/[^\d]/g, ''), 10);
+    if(!v || v < 100 || v > 2000){
+      toast('10,000동 기준 100~2,000원 사이로 넣어 주세요');
+      return;
+    }
+    applyManualRate(v);
+    closeWrap('fxWrap');
+    toast('환율 적용 · 10,000동 ≈ ' + fmt(v) + '원');
+  });
+  $('fxReset').addEventListener('click', function(){
+    clearManualRate();
+    closeWrap('fxWrap');
+    toast(FX.live ? '실시간 환율로 돌아왔어요' : '저장된 환율로 돌아왔어요');
+  });
+
+  $('addSave').addEventListener('click', function(){
+    var n = String($('addName').value || '').trim();
+    var v = parseInt(String($('addAmt').value || '').replace(/[^\d]/g, ''), 10) || 0;
+    if(!n){ toast('항목명을 적어 주세요'); $('addName').focus(); return; }
+    if(!v){ toast('금액을 입력해 주세요'); $('addAmt').focus(); return; }
+    customs.push({ id:'c' + Date.now(), n:n, day:$('addDay').value, v:v, u:addUnit, ts:Date.now() });
+    save('customs', customs);
+    renderCustoms(); renderLedger();
+    closeWrap('addWrap');
+    var txt = addUnit === 'vnd' ? fmt(v) + '동 (약 ' + fmt(toWonNum(v)) + '원)' : fmt(v) + '원 (약 ' + fmt(Math.round(v / rate())) + '동)';
+    toast('지출에 기록했어요 · ' + txt);
   });
 
   document.addEventListener('keydown', function(ev){
-    if(ev.key === 'Escape' && $('sheetWrap').classList.contains('open')) closeSheet();
+    if(ev.key !== 'Escape') return;
+    var open = document.querySelector('.sheetwrap.open');
+    if(open){ closeWrap(open.id); }
   });
 
   /* ---------------- header height + dday ---------------- */
@@ -1030,15 +1795,29 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
     }
   }
 
+  /* ---------------- service worker (offline) ---------------- */
+  function registerSW(){
+    if(!('serviceWorker' in navigator)) return;
+    if(location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js', { scope:'./' }).catch(function(){ /* offline cache is optional */ });
+    });
+  }
+
   /* ---------------- init ---------------- */
   setDday();
   renderChips(); renderDay();
-  renderCalc(); renderBudgetDays(); renderExpenses();
+  renderCalc(); renderBudgetDays(); renderLiveCard();
+  renderExpenses(); renderCustoms(); renderLedger();
   renderMart();
   renderSpas(); renderMoney(); renderEmergency(); renderPrep();
+  renderFx();
   setHdrH();
   window.addEventListener('resize', setHdrH);
   window.addEventListener('orientationchange', function(){ setTimeout(setHdrH, 250); });
+
+  loadLiveRate();
+  registerSW();
 })();
 </script>
 </body>
