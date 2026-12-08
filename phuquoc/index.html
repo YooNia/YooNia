@@ -906,10 +906,10 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   var DAYS = [
   {
     id:'d1', label:'Day 1', date:'12.10', wd:'목', title:'푸꾸옥 입성 · 0.5박',
-    sub:'12:40 집 출발 → A4100 공항버스 → 인천 T1 18:00 출발 → 현지 22:15 도착',
+    sub:'13:05 집 출발 → 13:35 A4100 공항버스 → 인천 T1 18:00 출발 → 현지 22:15 도착',
     items:[
-      { t:'12:40', title:'출발 · 공항버스 정류장 이동', b:[['go','출발']],
-        note:'여권·<b>실물 라운지 카드</b>·보조배터리·eSIM 확인 후 정류장으로 이동.' },
+      { t:'13:05', title:'출발 · 망포역 정류장 이동', b:[['go','출발']],
+        note:'여권·<b>실물 라운지 카드</b>·보조배터리·eSIM 확인 후 출발. 도보 약 16~20분(택시 약 5분).' },
       { t:'13:35', title:'공항버스 탑승 (A4100)', b:[['go','약 80분']],
         note:'수원 → 인천공항 제1여객터미널 직행. <b>14:55경 T1 도착 예정</b>.' },
       { t:'14:55', title:'인천 T1 도착 · 체크인 · 짐 수속', b:[['tip','출발 3시간 전']],
@@ -1244,7 +1244,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   var scheduleDone = store('schedDone', {});
   var menuOpen = store('menus', {});
 
-  /* Day 1 맨 앞에 12:40·13:35 카드를 추가하며 항목 index가 2칸 밀렸어요.
+  /* Day 1 맨 앞에 13:05·13:35 카드를 추가하며 항목 index가 2칸 밀렸어요.
      예전에 체크해 둔 완료 표시를 새 위치로 한 번만 옮깁니다. */
   (function migrateD1(){
     if(store('d1shift', false)) return;

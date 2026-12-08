@@ -2,7 +2,7 @@
  * Scope: ./  →  https://yoonia.github.io/YooNia/phuquoc/ (이 폴더 안에서만 동작)
  * 이 폴더 밖의 요청은 절대 가로채지 않습니다.
  */
-var VERSION = 'pq-2026-12-08b';
+var VERSION = 'pq-2026-12-08c';
 var CACHE = 'phuquoc-' + VERSION;
 var SCOPE_PATH = new URL('./', self.location).pathname; // '/YooNia/phuquoc/'
 
