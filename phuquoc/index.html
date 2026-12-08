@@ -580,7 +580,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'Paradiso Restaurant · Bãi Sao', addr:'Bãi Sao, An Thới, Phú Quốc' },
       { t:'14:00', title:'그랩 → 라 페스타 (15분)', b:[['card','카드 OK']],
         note:'약 9km · 10만 동.' },
-      { t:'14:30', title:'라 페스타 푸꾸옥 큐리오 체크인', b:[['booked','예약']],
+      { t:'14:30', title:'라 페스타 푸꾸옥 큐리오 체크인', b:[['booked','예약완료']],
         note:'불꽃놀이 조망 테라스 객실 요청. 투숙객 키스 브릿지·키스 오브 더 씨 무료 티켓 여부를 체크인 때 확인하면 20만 동 이상 절약.',
         vi:'La Festa Phú Quốc, Curio Collection by Hilton', addr:'Sunset Town, An Thới, Phú Quốc' },
       { t:'14:45', title:'호캉스 · 스타벅스 오션뷰', b:[['cash','버기카 현금']],
@@ -621,7 +621,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
         vi:'SPA The-L (Sunset Town)', addr:'Sunset Town, An Thới, Phú Quốc (đối diện La Festa)' },
       { t:'20:30', title:'무료 전용 공항 샌딩', b:[['free','무료 샌딩']],
         note:'약 20분 → 20:50~21:00 공항 도착. 출발 2시간 25분 전, 여유롭게 수속.' },
-      { t:'23:15', title:'푸꾸옥 출국 (직항 5시간 20분)', b:[['booked','예약']],
+      { t:'23:15', title:'푸꾸옥 출국 (직항 5시간 20분)', b:[['booked','예약완료']],
         note:'12/15 06:35 인천 T1 도착. 공항 카페·면세점에서 남은 동을 쓰면 환율상 유리.' ,
         vi:'Sân bay Quốc tế Phú Quốc (PQC)', addr:'Dương Tô, Phú Quốc' }
     ]
@@ -875,7 +875,7 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       html += '<button type="button" class="chk' + (on?' on':'') + '" data-mart="' + i + '" aria-pressed="' + (on?'true':'false') + '">' +
         '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
         '<span class="txt"><span class="nm">' + (i+1) + '. ' + m.n + '</span>' +
-        '<span class="ds">' + m.c + ' · ' + m.vi + '<br>' + m.d + '</span></span>' +
+        '<span class="ds">' + m.c + ' · ' + m.vi + '<br>' + m.d + '<br><b style="color:var(--text2)">약 ' + vndToWon(m.p[0]) + '~' + vndToWon(m.p[1]) + '</b></span></span>' +
         '<span class="pr">' + fmt(m.p[0]) + '~<br>' + fmt(m.p[1]) + '동</span></button>';
     }
     $('martList').innerHTML = html;
