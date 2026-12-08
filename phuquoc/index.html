@@ -776,8 +776,11 @@ main{padding:0 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
       var sid = d.id + '-' + j;
       SHEETS[sid] = it;
       var acts = '';
-      if(it.vi || it.addr){ acts += '<button type="button" class="btn ghost map" data-sheet="' + sid + '">🚕 기사님 보여주기</button>'; }
-      acts += '<a class="btn ghost' + (acts ? '' : ' map') + '" href="' + maps(it.vi || it.title) + '" target="_blank" rel="noopener">📍 구글맵</a>';
+      var hasPlace = !!(it.vi || it.addr);
+      if(hasPlace){
+        acts += '<button type="button" class="btn ghost map" data-sheet="' + sid + '">🚕 기사님 보여주기</button>';
+        acts += '<a class="btn ghost" href="' + maps(it.vi || it.addr) + '" target="_blank" rel="noopener">📍 구글맵</a>';
+      }
       var ctext = it.vi ? (it.vi + (it.addr ? ' · ' + String(it.addr).replace(/&amp;/g,'&') : '')) : (it.addr ? String(it.addr).replace(/&amp;/g,'&') : '');
       if(ctext){ acts += '<button type="button" class="btn ghost" data-copy="' + esc(ctext) + '">📋 주소 복사</button>'; }
       html += '<article class="item">' +
