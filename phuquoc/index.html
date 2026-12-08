@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Phú Quốc Pocket Guide">
-<meta name="description" content="푸꾸옥 4박 6일 포켓 가이드 — 일정·예산·환율·킹콩마트 리스트·현지 팁">
+<meta name="description" content="푸꾸옥 4박 6일 포켓 가이드 — 일정·예산·환율·킹콩마트 리스트·준비물 체크·현지 팁">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yoonia.github.io/YooNia/phuquoc/">
 <meta property="og:title" content="Phú Quốc Pocket Guide 🏝️">
-<meta property="og:description" content="푸꾸옥 4박 6일 — 일정 · 예산·환율 · 킹콩마트 · 현지 팁">
+<meta property="og:description" content="푸꾸옥 4박 6일 — 일정 · 예산·환율 · 킹콩마트 · 준비물 체크 · 현지 팁">
 <title>Phú Quốc Pocket Guide</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -174,6 +174,41 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 .chk.on .nm{color:var(--text3);text-decoration:line-through;text-decoration-color:#C7CDD4}
 .chk.on .ds{color:#AEB6BF}
 .chk.on .pr{color:var(--blue)}
+
+/* ---------- 준비물 체크 ---------- */
+.packsum{padding:17px 20px 15px}
+.psumd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.psumd .k{font-size:12.5px;font-weight:700;color:var(--text3)}
+.psumd .v{margin-top:1px;font-size:25px;font-weight:800;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;line-height:1.15}
+.psumd .v b{color:var(--blue)}
+.psumd .v i{font-style:normal;font-size:15px;font-weight:700;color:var(--text3);margin-left:1px}
+.psumd .pct{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-weak);padding:6px 10px;border-radius:9px;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.packsum .prog{margin:12px 0 0}
+.pwho{display:flex;gap:6px;margin-top:13px}
+.pwho > div{flex:1;background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}
+.pwho .n{font-size:10.5px;font-weight:700;color:var(--text3);letter-spacing:-0.01em}
+.pwho .c{margin-top:2px;font-size:13px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.pwho .c.full{color:var(--green)}
+.pfilter{display:flex;gap:6px;overflow-x:auto;margin:14px -20px 0;padding:2px 20px 4px;scrollbar-width:none;-ms-overflow-style:none}
+.pfilter::-webkit-scrollbar{display:none}
+.ptools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px}
+.ptog{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px 0 11px;border-radius:11px;background:var(--card);box-shadow:var(--shadow);font-size:12.5px;font-weight:800;color:var(--text2);letter-spacing:-0.02em}
+.ptog .sw{position:relative;flex:0 0 32px;width:32px;height:19px;border-radius:10px;background:#DDE1E6;transition:background .15s ease}
+.ptog .sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(25,31,40,.18);transition:transform .15s ease}
+.ptog.on{color:var(--blue)}
+.ptog.on .sw{background:var(--blue)}
+.ptog.on .sw::after{transform:translateX(13px)}
+.preset{flex:0 0 auto;height:36px;padding:0 13px;border-radius:11px;background:var(--card);box-shadow:var(--shadow);font-size:12.5px;font-weight:800;color:var(--text3);letter-spacing:-0.02em;white-space:nowrap}
+.preset.arm{background:var(--red-weak);color:var(--red)}
+.preset:active,.ptog:active{transform:scale(.98)}
+.wtag{display:inline-flex;align-items:center;height:18px;padding:0 6px;margin-right:6px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:-0.02em;vertical-align:1.5px}
+.wtag.b{background:var(--gray-weak);color:var(--text3)}
+.wtag.jm{background:var(--blue-weak);color:#1B64CE}
+.wtag.sy{background:#EFEDFF;color:#6B4EFF}
+.packempty{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);padding:30px 20px;text-align:center}
+.packempty .em{font-size:30px;line-height:1}
+.packempty .t{margin-top:10px;font-size:14.5px;font-weight:800;letter-spacing:-0.02em}
+.packempty .s{margin-top:4px;font-size:12.5px;color:var(--text3)}
 
 /* list rows */
 .list{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
@@ -577,7 +612,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   <section class="panel" id="panel-tips">
     <div class="sechead">
       <h2>현지 팁</h2>
-      <p>스파 예약 · 결제 · 준비물</p>
+      <p>스파 예약 · 결제 · 환전</p>
     </div>
 
     <h3 class="grp" style="margin-top:4px">스파 3곳 예약 포인트 <span>카톡 채널</span></h3>
@@ -589,19 +624,67 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     <h3 class="grp">긴급 연락</h3>
     <div class="list" id="emergencyRows"></div>
 
-    <h3 class="grp">준비물 체크 <span id="prepCnt">0/0</span></h3>
-    <div class="prog"><i id="prepBar"></i></div>
-    <div class="stack" id="prepList"></div>
+    <h3 class="grp">준비물 <span>공통 · 정민 · 은식</span></h3>
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--text3)">준비 완료</div>
+          <div style="margin-top:1px;font-size:20px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums"><span id="tipPackDone">0</span><span style="font-size:13px;font-weight:700;color:var(--text3)"> / <span id="tipPackTotal">0</span>개</span></div>
+        </div>
+        <button type="button" class="btn primary" data-tab="pack" style="height:38px;padding:0 14px;border-radius:11px;font-size:12.5px">체크리스트 열기</button>
+      </div>
+      <div class="prog" style="margin:11px 0 0"><i id="tipPackBar"></i></div>
+    </div>
     <div class="sp"></div>
     <div class="note">여권 만료일이 <b>6개월 이상</b> 남아야 푸꾸옥 직항 무비자(최대 30일) 입국이 됩니다. 그랩·Xanh SM 앱 카드 연동은 출국 전에 끝내두면 현금 부담이 크게 줄어요.</div>
   </section>
 
-  <!-- ================= bottom nav ================= -->
+  <!-- ================= 준비물 ================= -->
+  <section class="panel" id="panel-pack">
+    <div class="sechead">
+      <h2>준비물 체크</h2>
+      <p>12.10(목) 출발 · 공통 / 정민 / 은식 나눠서</p>
+    </div>
+
+    <div class="card packsum">
+      <div class="psumd">
+        <div>
+          <div class="k">준비 완료</div>
+          <div class="v"><b id="packDone">0</b><i> / <span id="packTotal">0</span>개</i></div>
+        </div>
+        <span class="pct" id="packPct">0%</span>
+      </div>
+      <div class="prog"><i id="packBar"></i></div>
+      <div class="pwho">
+        <div><span class="n">공통</span><span class="c" id="pwB">0/0</span></div>
+        <div><span class="n">정민</span><span class="c" id="pwJm">0/0</span></div>
+        <div><span class="n">은식</span><span class="c" id="pwSy">0/0</span></div>
+      </div>
+    </div>
+
+    <div class="pfilter" id="packChips" role="group" aria-label="준비물 필터"></div>
+
+    <div class="ptools">
+      <button type="button" class="ptog" id="packOnly" data-packleft="1" aria-pressed="false"><span class="sw"></span>미완료만 보기</button>
+      <button type="button" class="preset" id="packReset" data-packreset="1">모두 초기화</button>
+    </div>
+
+    <div id="packBody"></div>
+
+    <div class="sp"></div>
+    <div class="note"><b>공통</b>은 한 가방에 하나만 챙기면 되는 것, <b>정민·은식</b>은 각자 가방 기준이에요. 체크는 이 폰에 저장되어 새로고침하거나 다시 열어도 그대로 남습니다. 비행기·리조트 냉방이 강하니 긴팔은 기내 가방에 따로 넣어 두면 편해요.</div>
+  </section>
+
+  <!-- ================= bottom nav ================= --> -->
   <nav class="tabbar" aria-label="주요 메뉴">
     <div class="in">
       <button class="tab on" type="button" data-tab="schedule" aria-label="일정">
         <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10h17M8 3.2v3.4M16 3.2v3.4"/></svg></span>
         <span>일정</span>
+      </button>
+      <button class="tab" type="button" data-tab="pack" aria-label="준비물 체크">
+        <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="7" width="16.8" height="13.2" rx="2.6"/><path d="M9 7V5.1c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7M9.4 7v13.2M14.6 7v13.2"/></svg></span>
+        <span>준비물</span>
       </button>
       <button class="tab" type="button" data-tab="budget" aria-label="예산과 환율">
         <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M7.2 7.6c0-1.9 2-3.2 4.8-3.2s4.8 1.2 4.8 3c0 4.4-9.6 2.4-9.6 6.9 0 1.9 2 3.2 4.8 3.2s4.8-1.2 4.8-3"/></svg></span>
@@ -1221,22 +1304,90 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     { ic:'🏛️', t:'주호치민 대한민국 총영사관', v:'+84-28-3822-5757', tel:'+842838225757' }
   ];
 
-  var PREP = [
-    '여권 (만료 6개월 이상 남았는지)',
-    '라운지 제휴 신용카드 실물카드',
-    '트래블월렛·트래블로그 카드 + 그랩 카드 연동',
-    'Xanh SM(Green SM) 앱 가입·인증',
-    'eSIM 구매·설치',
-    '100달러 신권 (구겨짐·낙서 없는 것)',
-    '여행자보험 증서',
-    '여행용 샤워기 필터 2~3개',
-    '상비약 — 지사제·소화제·해열진통제·방수밴드',
-    '모기 기피제·패치',
-    '선크림·모자·선글라스',
-    '보조배터리·충전기·멀티 어댑터',
-    '수영복·래시가드 (사파리·비치·풀)',
-    '얇은 긴팔 (기내·에어컨 대비)'
+  /* ---------------- data : 준비물 체크 (노션 짐 체크리스트 기반) ----------------
+     who: 'b' = 공통(한 가방에 하나만) · 'jm' = 정민 가방 · 'sy' = 은식 가방 · 'js' = 둘 다 각자
+     개인 물건(여권·칫솔·수영복 등)은 'js'로 두면 정민·은식 칸이 따로 생겨 각자 체크할 수 있습니다. */
+  var PACK = [
+    { e:'💊', t:'상비약·구급', items:[
+      { id:'a01', w:'b', t:'지사제 (스멕타 등)' },
+      { id:'a02', w:'b', t:'정로환 또는 로페라미드' },
+      { id:'a03', w:'b', t:'종합소화제' },
+      { id:'a04', w:'b', t:'알레르기 약 (지르텍·클라리틴 등)' },
+      { id:'a05', w:'b', t:'방수밴드 (수영장용)' },
+      { id:'a06', w:'b', t:'일반 밴드' },
+      { id:'a07', w:'b', t:'상처 연고 (후시딘 등)' },
+      { id:'a08', w:'b', t:'버물리 (모기 물린 데)' },
+      { id:'a09', w:'b', t:'해열·진통제 (타이레놀·이부프로펜)' },
+      { id:'a10', w:'b', t:'목 스프레이 또는 트로키' },
+      { id:'a11', w:'b', t:'멀미약' }
+    ]},
+    { e:'🪪', t:'서류·결제·통신', items:[
+      { id:'b01', w:'js', t:'여권 (만료 6개월 이상)' },
+      { id:'b02', w:'js', t:'여권 사본 사진 (폰에 저장)' },
+      { id:'b03', w:'js', t:'eSIM 구매·설치' },
+      { id:'b04', w:'b', t:'항공권 예약내역 (7C2315 출국 / 7C2316 귀국)' },
+      { id:'b05', w:'b', t:'숙소 바우처 · 첫날 호텔 (레이트 체크인)' },
+      { id:'b06', w:'b', t:'숙소 바우처 · 리조트 (12/11~13)' },
+      { id:'b07', w:'b', t:'숙소 바우처 · 라페스타 (12/13~14)' },
+      { id:'b08', w:'jm', t:'공항버스 모바일 승차권 (12/10 13:35 · 06번)' },
+      { id:'b09', w:'b', t:'여행자보험 증권 확인' },
+      { id:'b10', w:'js', t:'트래블카드 (해외결제 수수료 0%)' },
+      { id:'b11', w:'jm', t:'라운지 제휴 신용카드 실물 (앱 등록 불가)' },
+      { id:'b12', w:'b', t:'현금 (달러·동 — 현금 전용 식당 대비)' },
+      { id:'b13', w:'js', t:'그랩 앱 카드 연동' },
+      { id:'b14', w:'js', t:'Xanh SM 앱 카드 연동' }
+    ]},
+    { e:'👗', t:'옷·물놀이·우천', items:[
+      { id:'c01', w:'js', t:'여름옷 4~5일치' },
+      { id:'c02', w:'js', t:'여벌 1~2벌 (땀·비 대비)' },
+      { id:'c03', w:'js', t:'얇은 가디건·바람막이 (기내 냉방)' },
+      { id:'c04', w:'js', t:'수영복' },
+      { id:'c05', w:'js', t:'래쉬가드' },
+      { id:'c06', w:'js', t:'핸드폰 방수팩' },
+      { id:'c07', w:'js', t:'편한 샌들 또는 쪼리' },
+      { id:'c08', w:'js', t:'편한 운동화 (사파리·케이블카)' },
+      { id:'c09', w:'b', t:'접이식 우산 또는 일회용 우비' }
+    ]},
+    { e:'🧴', t:'뷰티·전자·세면', items:[
+      { id:'d01', w:'js', t:'보조배터리 (기내 반입 · 위탁 불가)' },
+      { id:'d02', w:'b', t:'멀티충전기·케이블 (220V 호환)' },
+      { id:'d03', w:'js', t:'선크림 (자외선 지수 9 대비)' },
+      { id:'d04', w:'js', t:'선글라스' },
+      { id:'d05', w:'js', t:'모자' },
+      { id:'d06', w:'b', t:'모기·벌레 기피제 (현지 킹콩마트 구매 가능)' },
+      { id:'d07', w:'jm', t:'수분크림' },
+      { id:'d08', w:'jm', t:'마스크팩' },
+      { id:'d09', w:'jm', t:'클렌징폼 (또는 클렌징오일)' },
+      { id:'d10', w:'js', t:'칫솔' },
+      { id:'d11', w:'b', t:'치약' },
+      { id:'d12', w:'jm', t:'머리끈' },
+      { id:'d13', w:'b', t:'샤워기 헤드 & 필터 2~3개' },
+      { id:'d14', w:'b', t:'킹콩마트 쇼핑백 또는 에코백' },
+      { id:'d15', w:'b', t:'지퍼백 (젖은 수영복·모래 묻은 옷용)' }
+    ]},
+    { e:'🧳', t:'가방·수납', items:[
+      { id:'e01', w:'js', t:'캐리어' },
+      { id:'e02', w:'js', t:'기내용 가방 (노트북·보조배터리)' },
+      { id:'e03', w:'js', t:'세면도구 파우치' },
+      { id:'e04', w:'b', t:'상비약 파우치' }
+    ]}
   ];
+
+  var PACK_ITEMS = [];
+  (function(){
+    for(var c=0;c<PACK.length;c++){
+      for(var i=0;i<PACK[c].items.length;i++){
+        var it = PACK[c].items[i];
+        if(it.w === 'js'){
+          PACK_ITEMS.push({ id:it.id+'jm', w:'jm', t:it.t, c:c });
+          PACK_ITEMS.push({ id:it.id+'sy', w:'sy', t:it.t, c:c });
+        } else {
+          PACK_ITEMS.push({ id:it.id, w:it.w, t:it.t, c:c });
+        }
+      }
+    }
+  })();
+  var WHO_LABEL = { b:'공통', jm:'정민', sy:'은식' };
 
   /* ---------------- schedule render ---------------- */
   var curDay = 'd1';
@@ -1856,19 +2007,89 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     }
     $('emergencyRows').innerHTML = html;
   }
-  var prepState = store('prep', {});
-  function renderPrep(){
-    var html = '', cnt = 0;
-    for(var i=0;i<PREP.length;i++){
-      var on = !!prepState[i];
-      if(on) cnt++;
-      html += '<button type="button" class="chk' + (on?' on':'') + '" data-prep="' + i + '" aria-pressed="' + (on?'true':'false') + '">' +
-        '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-        '<span class="txt"><span class="nm">' + PREP[i] + '</span></span></button>';
+  /* ---------------- 준비물 체크 (공통 / 정민 / 은식) ---------------- */
+  var packState = store('pack', {});
+  var packWho = store('packWho', 'all');
+  var packLeft = store('packLeft', false);
+  var packArmTimer = null;
+
+  function packCount(who){
+    var d = 0, t = 0;
+    for(var i=0;i<PACK_ITEMS.length;i++){
+      var it = PACK_ITEMS[i];
+      if(who !== 'all' && it.w !== who) continue;
+      t++;
+      if(packState[it.id]) d++;
     }
-    $('prepList').innerHTML = html;
-    $('prepCnt').textContent = cnt + '/' + PREP.length;
-    $('prepBar').style.width = (cnt/PREP.length*100) + '%';
+    return { d:d, t:t };
+  }
+  function packSetCount(id, c){
+    var el = $(id);
+    if(!el) return;
+    el.textContent = c.d + '/' + c.t;
+    el.classList.toggle('full', c.t > 0 && c.d >= c.t);
+  }
+  function packRow(it, on){
+    var tag = (packWho === 'all') ? '<span class="wtag ' + it.w + '">' + WHO_LABEL[it.w] + '</span>' : '';
+    return '<button type="button" class="chk' + (on?' on':'') + '" data-pack="' + it.id + '" aria-pressed="' + (on?'true':'false') + '">' +
+      '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<span class="txt"><span class="nm">' + tag + esc(it.t) + '</span></span></button>';
+  }
+  function renderPack(){
+    var all = packCount('all');
+    $('packDone').textContent = all.d;
+    $('packTotal').textContent = all.t;
+    $('packPct').textContent = all.t ? Math.round(all.d / all.t * 100) + '%' : '0%';
+    $('packBar').style.width = (all.t ? (all.d / all.t * 100) : 0) + '%';
+    packSetCount('pwB', packCount('b'));
+    packSetCount('pwJm', packCount('jm'));
+    packSetCount('pwSy', packCount('sy'));
+
+    /* 필터 칩 — 전체 / 공통 / 정민 / 은식 */
+    var fdefs = [['all','전체'],['b','공통'],['jm','정민'],['sy','은식']];
+    var ch = '';
+    for(var i=0;i<fdefs.length;i++){
+      var cd = packCount(fdefs[i][0]);
+      ch += '<button type="button" class="fchip' + (packWho===fdefs[i][0]?' on':'') + '" data-packwho="' + fdefs[i][0] + '" aria-pressed="' + (packWho===fdefs[i][0]?'true':'false') + '">' +
+        fdefs[i][1] + '<span class="cnt">' + cd.d + '/' + cd.t + '</span></button>';
+    }
+    $('packChips').innerHTML = ch;
+
+    $('packOnly').classList.toggle('on', !!packLeft);
+    $('packOnly').setAttribute('aria-pressed', packLeft ? 'true' : 'false');
+
+    /* 목록 — 카테고리별 */
+    var html = '', groups = 0;
+    for(var c=0;c<PACK.length;c++){
+      var rows = '', cd2 = 0, ct2 = 0;
+      for(var j=0;j<PACK_ITEMS.length;j++){
+        var it = PACK_ITEMS[j];
+        if(it.c !== c) continue;
+        if(packWho !== 'all' && it.w !== packWho) continue;
+        ct2++;
+        var on = !!packState[it.id];
+        if(on) cd2++;
+        if(packLeft && on) continue;
+        rows += packRow(it, on);
+      }
+      if(!rows) continue;
+      groups++;
+      html += '<h3 class="grp">' + PACK[c].e + ' ' + esc(PACK[c].t) + ' <span>' + cd2 + ' / ' + ct2 + '</span></h3>' +
+        '<div class="stack">' + rows + '</div>';
+    }
+    if(!groups){
+      html = '<div class="packempty"><div class="em">🎉</div><div class="t">' +
+        (packLeft ? '다 챙겼어요' : '항목이 없어요') + '</div><div class="s">' +
+        (packLeft ? '미완료만 보기를 끄면 전체 목록을 볼 수 있어요.' : '필터를 전체로 바꿔 보세요.') + '</div></div>';
+    }
+    $('packBody').innerHTML = html;
+
+    /* 현지 팁 탭의 요약 카드도 같이 맞춘다 */
+    if($('tipPackDone')){
+      $('tipPackDone').textContent = all.d;
+      $('tipPackTotal').textContent = all.t;
+      $('tipPackBar').style.width = (all.t ? (all.d / all.t * 100) : 0) + '%';
+    }
   }
 
   /* ---------------- refresh all money-dependent numbers ---------------- */
@@ -1884,7 +2105,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   /* ---------------- events ---------------- */
   document.addEventListener('click', function(ev){
     var t = ev.target;
-    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-mart],[data-prep],[data-add],[data-reset],[data-done],[data-menu],[data-fxquick],[data-unitadd],[data-seg],[data-lfilter],[data-dir],[data-expsheet],[data-csheet],[data-exunit]') : null;
+    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-mart],[data-pack],[data-packwho],[data-packleft],[data-packreset],[data-add],[data-reset],[data-done],[data-menu],[data-fxquick],[data-unitadd],[data-seg],[data-lfilter],[data-dir],[data-expsheet],[data-csheet],[data-exunit]') : null;
     if(!el) return;
 
     if(el.hasAttribute('data-close')){
@@ -1896,7 +2117,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     if(el.hasAttribute('data-tab')){
       var name = el.getAttribute('data-tab');
       var tabs = document.querySelectorAll('.tab');
-      for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle('on', tabs[i] === el); }
+      for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === name); }
       var panels = document.querySelectorAll('.panel');
       for(var j=0;j<panels.length;j++){ panels[j].classList.toggle('on', panels[j].id === 'panel-' + name); }
       window.scrollTo({ top:0, behavior:'smooth' });
@@ -1957,11 +2178,45 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
       renderMart();
       return;
     }
-    if(el.hasAttribute('data-prep')){
-      var pk = el.getAttribute('data-prep');
-      prepState[pk] = !prepState[pk];
-      save('prep', prepState);
-      renderPrep();
+    if(el.hasAttribute('data-pack')){
+      var pk = el.getAttribute('data-pack');
+      packState[pk] = !packState[pk];
+      if(!packState[pk]) delete packState[pk];
+      save('pack', packState);
+      renderPack();
+      if(packState[pk] && packCount('all').d === packCount('all').t){ toast('준비물 다 챙겼어요 🎉'); }
+      return;
+    }
+    if(el.hasAttribute('data-packwho')){
+      packWho = el.getAttribute('data-packwho');
+      save('packWho', packWho);
+      renderPack();
+      return;
+    }
+    if(el.hasAttribute('data-packleft')){
+      packLeft = !packLeft;
+      save('packLeft', packLeft);
+      renderPack();
+      return;
+    }
+    if(el.hasAttribute('data-packreset')){
+      if(!el.classList.contains('arm')){
+        el.classList.add('arm');
+        el.textContent = '한 번 더 누르면 초기화';
+        clearTimeout(packArmTimer);
+        packArmTimer = setTimeout(function(){
+          el.classList.remove('arm');
+          el.textContent = '모두 초기화';
+        }, 4000);
+        return;
+      }
+      clearTimeout(packArmTimer);
+      packState = {};
+      save('pack', packState);
+      el.classList.remove('arm');
+      el.textContent = '모두 초기화';
+      renderPack();
+      toast('체크를 모두 지웠어요');
       return;
     }
     if(el.hasAttribute('data-add')){
@@ -2107,7 +2362,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   renderCalc(); renderBudgetDays(); renderLiveCard();
   renderBudget();
   renderMart();
-  renderSpas(); renderMoney(); renderEmergency(); renderPrep();
+  renderSpas(); renderMoney(); renderEmergency(); renderPack();
   renderFx();
   setSeg(CUR_SEG);
   setHdrH();
