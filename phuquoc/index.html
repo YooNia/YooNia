@@ -186,8 +186,8 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 .packsum .prog{margin:12px 0 0}
 .pwho{display:flex;gap:6px;margin-top:13px}
 .pwho > div{flex:1;background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}
-.pwho .n{font-size:10.5px;font-weight:700;color:var(--text3);letter-spacing:-0.01em}
-.pwho .c{margin-top:2px;font-size:13px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.pwho .n{display:block;font-size:10.5px;font-weight:700;color:var(--text3);letter-spacing:-0.01em}
+.pwho .c{display:block;margin-top:2px;font-size:13px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
 .pwho .c.full{color:var(--green)}
 .pfilter{display:flex;gap:6px;overflow-x:auto;margin:14px -20px 0;padding:2px 20px 4px;scrollbar-width:none;-ms-overflow-style:none}
 .pfilter::-webkit-scrollbar{display:none}
@@ -239,7 +239,8 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 /* ---------- tabbar ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;max-width:420px;margin:0 auto;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-top:1px solid rgba(229,232,235,.9)}
 .tabbar .in{display:flex;width:100%;max-width:420px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border-radius:12px;color:#9AA3AD;font-size:11px;font-weight:700;letter-spacing:-0.02em;transition:color .15s ease}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border-radius:12px;color:#9AA3AD;font-size:11px;font-weight:700;letter-spacing:-0.02em;transition:color .15s ease}
+.tab > span:last-child{white-space:nowrap;font-size:10.5px;letter-spacing:-0.04em}
 .tab .ti{display:flex;align-items:center;justify-content:center;height:24px}
 .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--blue)}
