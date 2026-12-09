@@ -227,10 +227,10 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 .paddin .go:disabled{background:#DCE3EB}
 .whosel{display:flex;gap:6px;margin-top:9px}
 .whosel button{flex:1;height:38px;border-radius:11px;background:var(--gray-weak);color:var(--text2);font-size:12.5px;font-weight:800;letter-spacing:-0.02em;transition:background .12s ease,color .12s ease}
-.whosel button.on{box-shadow:inset 0 0 0 1.5px currentColor}
-.whosel button[data-addwho="b"].on{background:#EDEFF2;color:#3A434E}
-.whosel button[data-addwho="jm"].on{background:var(--blue-weak);color:#1B64CE}
-.whosel button[data-addwho="sy"].on{background:#EFEDFF;color:#6B4EFF}
+.whosel button.on{color:#fff}
+.whosel button[data-addwho="b"].on{background:#4E5968}
+.whosel button[data-addwho="jm"].on{background:var(--blue)}
+.whosel button[data-addwho="sy"].on{background:#6B4EFF}
 .whosel button:active{transform:scale(.98)}
 .paddhint{margin-top:8px;font-size:11px;font-weight:600;color:var(--text3);line-height:1.45;letter-spacing:-0.01em}
 /* 준비물 행 + 삭제 버튼 */
@@ -240,8 +240,8 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 .pdel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round}
 .pdel:active{background:var(--red-weak);color:var(--red)}
 /* 되돌리기 바 */
-.undobar{position:fixed;left:0;right:0;bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom));z-index:150;display:flex;justify-content:center;padding:0 20px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-.undobar.show{opacity:1;transform:none;pointer-events:auto}
+.undobar{position:fixed;left:0;right:0;bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom));z-index:150;display:flex;justify-content:center;padding:0 20px;opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.undobar.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .undobar .in{display:flex;align-items:center;gap:10px;width:100%;max-width:380px;background:rgba(25,31,40,.94);border-radius:14px;padding:10px 10px 10px 15px;box-shadow:0 8px 24px rgba(25,31,40,.22)}
 .undobar .t{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#fff;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .undobar button{flex:0 0 auto;height:32px;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.17);color:#fff;font-size:12px;font-weight:800;letter-spacing:-0.02em}
@@ -2185,7 +2185,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     $('packUndoTxt').textContent = txt;
     bar.classList.add('show');
     clearTimeout(packUndoTimer);
-    packUndoTimer = setTimeout(packHideUndo, 5000);
+    packUndoTimer = setTimeout(packHideUndo, 6000);
   }
 
   function packRemove(id){
