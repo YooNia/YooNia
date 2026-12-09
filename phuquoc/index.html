@@ -233,6 +233,11 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 .whosel button[data-addwho="sy"].on{background:#6B4EFF}
 .whosel button:active{transform:scale(.98)}
 .paddhint{margin-top:8px;font-size:11px;font-weight:600;color:var(--text3);line-height:1.45;letter-spacing:-0.01em}
+.prestore{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px}
+.prestore span{font-size:12.5px;font-weight:700;color:var(--text3);letter-spacing:-0.02em}
+.prestore b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}
+.prestore button{flex:0 0 auto;height:33px;padding:0 12px;border-radius:9px;background:var(--blue-weak);color:var(--blue);font-size:12px;font-weight:800;letter-spacing:-0.02em}
+.prestore button:active{transform:scale(.97)}
 /* 준비물 행 + 삭제 버튼 */
 .prow{display:flex;align-items:stretch;gap:3px}
 .prow .chk{flex:1;min-width:0}
@@ -729,7 +734,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     <div id="packBody"></div>
 
     <div class="sp"></div>
-    <div class="note"><b>공통</b>은 한 가방에 하나만 챙기면 되는 것, <b>정민·은식</b>은 각자 가방 기준이에요. <b>준비물 추가</b>로 직접 넣거나 행 오른쪽 <b>×</b>로 지울 수 있고, 지운 건 바로 아래 <b>되돌리기</b>로 살릴 수 있어요. 체크·추가·삭제는 모두 이 폰에 저장되어 새로고침하거나 다시 열어도 그대로 남습니다. 비행기·리조트 냉방이 강하니 긴팔은 기내 가방에 따로 넣어 두면 편해요.</div>
+    <div class="note"><b>공통</b>은 한 가방에 하나만 챙기면 되는 것, <b>정민·은식</b>은 각자 가방 기준이에요. <b>준비물 추가</b>로 직접 넣거나 행 오른쪽 <b>×</b>로 지울 수 있고, 지운 항목은 잠깐 뜨는 <b>되돌리기</b>나 목록 맨 아래 <b>되살리기</b>로 돌릴 수 있어요. 체크·추가·삭제는 모두 이 폰에 저장되어 새로고침하거나 다시 열어도 그대로 남습니다. 비행기·리조트 냉방이 강하니 긴팔은 기내 가방에 따로 넣어 두면 편해요.</div>
   </section>
 
   <!-- ================= bottom nav ================= -->
@@ -2275,6 +2280,14 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
         (packLeft ? '다 챙겼어요' : '항목이 없어요') + '</div><div class="s">' +
         (packLeft ? '미완료만 보기를 끄면 전체 목록을 볼 수 있어요.' : '필터를 전체로 바꾸거나 준비물을 추가해 보세요.') + '</div></div>';
     }
+
+    /* 지운 기본 항목 되살리기 — 체크·직접 추가한 항목은 건드리지 않음 */
+    var delCount = 0;
+    for(var dk in packDel){ if(packDel.hasOwnProperty(dk)){ delCount++; } }
+    if(delCount){
+      html += '<div class="prestore"><span>지운 기본 항목 <b>' + delCount + '</b>개</span>' +
+        '<button type="button" data-packrestore="1">되살리기</button></div>';
+    }
     $('packBody').innerHTML = html;
 
     /* 현지 팁 탭의 요약 카드도 같이 맞춘다 */
@@ -2298,7 +2311,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   /* ---------------- events ---------------- */
   document.addEventListener('click', function(ev){
     var t = ev.target;
-    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-mart],[data-pack],[data-packwho],[data-packleft],[data-packreset],[data-packdel],[data-addwho],[data-add],[data-reset],[data-done],[data-menu],[data-fxquick],[data-unitadd],[data-seg],[data-lfilter],[data-dir],[data-expsheet],[data-csheet],[data-exunit]') : null;
+    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-mart],[data-pack],[data-packwho],[data-packleft],[data-packreset],[data-packdel],[data-packrestore],[data-addwho],[data-add],[data-reset],[data-done],[data-menu],[data-fxquick],[data-unitadd],[data-seg],[data-lfilter],[data-dir],[data-expsheet],[data-csheet],[data-exunit]') : null;
     if(!el) return;
 
     if(el.hasAttribute('data-close')){
@@ -2374,6 +2387,16 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     if(el.hasAttribute('data-packdel')){
       ev.preventDefault();
       packRemove(el.getAttribute('data-packdel'));
+      return;
+    }
+    if(el.hasAttribute('data-packrestore')){
+      var snapDel = packDel;
+      packDel = {}; save('packDel', packDel);
+      renderPack();
+      packShowUndo('지운 기본 항목을 되살렸어요', function(){
+        packDel = snapDel; save('packDel', packDel);
+        renderPack();
+      });
       return;
     }
     if(el.hasAttribute('data-pack')){
