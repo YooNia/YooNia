@@ -209,6 +209,43 @@ section.panel{padding:0 20px calc(var(--tabbar-h) + 28px + env(safe-area-inset-b
 .packempty .em{font-size:30px;line-height:1}
 .packempty .t{margin-top:10px;font-size:14.5px;font-weight:800;letter-spacing:-0.02em}
 .packempty .s{margin-top:4px;font-size:12.5px;color:var(--text3)}
+/* 준비물 추가 폼 */
+.paddbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;margin-top:12px;border-radius:14px;border:1.5px dashed #C9D1DA;background:transparent;color:var(--text2);font-size:13.5px;font-weight:800;letter-spacing:-0.02em;transition:background .12s ease}
+.paddbtn:active{background:var(--gray-weak)}
+.paddbtn .plus{font-size:17px;font-weight:700;color:var(--blue);line-height:1;margin-top:-1px}
+.paddform{margin-top:12px;background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);padding:14px 16px 14px}
+.paddtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.paddtop .lab{font-size:11.5px;font-weight:800;color:var(--text3);letter-spacing:-0.01em}
+.paddtop .x{height:24px;padding:0 3px;font-size:11.5px;font-weight:800;color:var(--text3);letter-spacing:-0.02em}
+.paddtop .x:active{color:var(--text2)}
+.paddin{display:flex;gap:6px;margin-top:8px}
+#packAddName{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:16px;font-weight:600;letter-spacing:-0.02em;outline:none;transition:border-color .12s ease,box-shadow .12s ease}
+#packAddName:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
+#packAddName::placeholder{color:#C7CED6;font-weight:600}
+.paddin .go{flex:0 0 auto;height:44px;padding:0 15px;border-radius:12px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;transition:transform .1s ease,background .12s ease}
+.paddin .go:active{transform:scale(.97)}
+.paddin .go:disabled{background:#DCE3EB}
+.whosel{display:flex;gap:6px;margin-top:9px}
+.whosel button{flex:1;height:38px;border-radius:11px;background:var(--gray-weak);color:var(--text2);font-size:12.5px;font-weight:800;letter-spacing:-0.02em;transition:background .12s ease,color .12s ease}
+.whosel button.on{box-shadow:inset 0 0 0 1.5px currentColor}
+.whosel button[data-addwho="b"].on{background:#EDEFF2;color:#3A434E}
+.whosel button[data-addwho="jm"].on{background:var(--blue-weak);color:#1B64CE}
+.whosel button[data-addwho="sy"].on{background:#EFEDFF;color:#6B4EFF}
+.whosel button:active{transform:scale(.98)}
+.paddhint{margin-top:8px;font-size:11px;font-weight:600;color:var(--text3);line-height:1.45;letter-spacing:-0.01em}
+/* 준비물 행 + 삭제 버튼 */
+.prow{display:flex;align-items:stretch;gap:3px}
+.prow .chk{flex:1;min-width:0}
+.pdel{flex:0 0 36px;width:36px;border-radius:13px;color:#C2C9D1;display:inline-flex;align-items:center;justify-content:center;transition:background .12s ease,color .12s ease}
+.pdel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round}
+.pdel:active{background:var(--red-weak);color:var(--red)}
+/* 되돌리기 바 */
+.undobar{position:fixed;left:0;right:0;bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom));z-index:150;display:flex;justify-content:center;padding:0 20px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.undobar.show{opacity:1;transform:none;pointer-events:auto}
+.undobar .in{display:flex;align-items:center;gap:10px;width:100%;max-width:380px;background:rgba(25,31,40,.94);border-radius:14px;padding:10px 10px 10px 15px;box-shadow:0 8px 24px rgba(25,31,40,.22)}
+.undobar .t{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#fff;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.undobar button{flex:0 0 auto;height:32px;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.17);color:#fff;font-size:12px;font-weight:800;letter-spacing:-0.02em}
+.undobar button:active{background:rgba(255,255,255,.28)}
 
 /* list rows */
 .list{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
@@ -663,6 +700,25 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
       </div>
     </div>
 
+    <button type="button" class="paddbtn" id="packAddOpen" aria-expanded="false" aria-controls="packAddForm"><span class="plus">+</span> 준비물 추가</button>
+
+    <div class="paddform" id="packAddForm" hidden>
+      <div class="paddtop">
+        <span class="lab">준비물 추가</span>
+        <button type="button" class="x" id="packAddClose">닫기</button>
+      </div>
+      <div class="paddin">
+        <input id="packAddName" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="예) 우산, 멀미약">
+        <button type="button" class="go" id="packAddBtn">추가</button>
+      </div>
+      <div class="whosel" id="packAddWho" role="group" aria-label="누구 준비물인지 선택">
+        <button type="button" data-addwho="b" aria-pressed="true">공통</button>
+        <button type="button" data-addwho="jm" aria-pressed="false">정민</button>
+        <button type="button" data-addwho="sy" aria-pressed="false">은식</button>
+      </div>
+      <div class="paddhint" id="packAddHint">공통으로 추가 · 이 폰에만 저장돼요</div>
+    </div>
+
     <div class="pfilter" id="packChips" role="group" aria-label="준비물 필터"></div>
 
     <div class="ptools">
@@ -673,10 +729,10 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     <div id="packBody"></div>
 
     <div class="sp"></div>
-    <div class="note"><b>공통</b>은 한 가방에 하나만 챙기면 되는 것, <b>정민·은식</b>은 각자 가방 기준이에요. 체크는 이 폰에 저장되어 새로고침하거나 다시 열어도 그대로 남습니다. 비행기·리조트 냉방이 강하니 긴팔은 기내 가방에 따로 넣어 두면 편해요.</div>
+    <div class="note"><b>공통</b>은 한 가방에 하나만 챙기면 되는 것, <b>정민·은식</b>은 각자 가방 기준이에요. <b>준비물 추가</b>로 직접 넣거나 행 오른쪽 <b>×</b>로 지울 수 있고, 지운 건 바로 아래 <b>되돌리기</b>로 살릴 수 있어요. 체크·추가·삭제는 모두 이 폰에 저장되어 새로고침하거나 다시 열어도 그대로 남습니다. 비행기·리조트 냉방이 강하니 긴팔은 기내 가방에 따로 넣어 두면 편해요.</div>
   </section>
 
-  <!-- ================= bottom nav ================= --> -->
+  <!-- ================= bottom nav ================= -->
   <nav class="tabbar" aria-label="주요 메뉴">
     <div class="in">
       <button class="tab on" type="button" data-tab="schedule" aria-label="일정">
@@ -818,6 +874,8 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     <button type="button" class="sh-del" id="exDel" style="display:none">이 지출 삭제</button>
   </div>
 </div>
+
+<div class="undobar" id="packUndo" aria-live="polite"><div class="in"><span class="t" id="packUndoTxt"></span><button type="button" id="packUndoBtn">되돌리기</button></div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -2012,12 +2070,36 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   var packState = store('pack', {});
   var packWho = store('packWho', 'all');
   var packLeft = store('packLeft', false);
+  var packAdd = store('packAdd', []);      // 직접 추가한 항목 [{id,w,t}]
+  var packDel = store('packDel', {});      // 지운 기본 항목 id -> 1
+  if(!(packAdd instanceof Array)) packAdd = [];
+  if(!packDel || typeof packDel !== 'object') packDel = {};
+  var packAddWho = 'b';
   var packArmTimer = null;
+  var packUndoFn = null;
+  var packUndoTimer = null;
 
-  function packCount(who){
+  /* 화면에 보이는 목록 = 직접 추가한 항목 + 기본 항목 중 지우지 않은 것 */
+  function packItems(){
+    var out = [], i, it;
+    for(i=0;i<packAdd.length;i++){
+      it = packAdd[i];
+      if(!it || !it.id || !it.t || !WHO_LABEL[it.w]) continue;
+      out.push({ id:it.id, w:it.w, t:it.t, c:-1, mine:true });
+    }
+    for(i=0;i<PACK_ITEMS.length;i++){
+      it = PACK_ITEMS[i];
+      if(packDel[it.id]) continue;
+      out.push(it);
+    }
+    return out;
+  }
+
+  function packCount(who, items){
+    items = items || packItems();
     var d = 0, t = 0;
-    for(var i=0;i<PACK_ITEMS.length;i++){
-      var it = PACK_ITEMS[i];
+    for(var i=0;i<items.length;i++){
+      var it = items[i];
       if(who !== 'all' && it.w !== who) continue;
       t++;
       if(packState[it.id]) d++;
@@ -2032,25 +2114,124 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   }
   function packRow(it, on){
     var tag = (packWho === 'all') ? '<span class="wtag ' + it.w + '">' + WHO_LABEL[it.w] + '</span>' : '';
-    return '<button type="button" class="chk' + (on?' on':'') + '" data-pack="' + it.id + '" aria-pressed="' + (on?'true':'false') + '">' +
-      '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-      '<span class="txt"><span class="nm">' + tag + esc(it.t) + '</span></span></button>';
+    return '<div class="prow">' +
+      '<button type="button" class="chk' + (on?' on':'') + '" data-pack="' + it.id + '" aria-pressed="' + (on?'true':'false') + '">' +
+        '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '<span class="txt"><span class="nm">' + tag + esc(it.t) + '</span></span></button>' +
+      '<button type="button" class="pdel" data-packdel="' + it.id + '" aria-label="' + esc(it.t) + ' 삭제">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>' +
+      '</div>';
+  }
+
+  /* 추가 폼 */
+  function packTargetUI(){
+    var box = $('packAddWho');
+    if(!box) return;
+    var bs = box.querySelectorAll('[data-addwho]');
+    for(var i=0;i<bs.length;i++){
+      var on = bs[i].getAttribute('data-addwho') === packAddWho;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if($('packAddHint')){
+      $('packAddHint').textContent = WHO_LABEL[packAddWho] +
+        (packAddWho === 'b' ? '으로 추가 · 이 폰에만 저장돼요' : ' 가방으로 추가 · 이 폰에만 저장돼요');
+    }
+  }
+  function packOpenAdd(open){
+    var form = $('packAddForm'), btn = $('packAddOpen');
+    if(!form || !btn) return;
+    if(open) packAddWho = (packWho === 'all') ? 'b' : packWho;
+    form.hidden = !open;
+    btn.style.display = open ? 'none' : 'flex';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){
+      packTargetUI();
+      setTimeout(function(){ try{ $('packAddName').focus(); }catch(e){} }, 40);
+    }
+  }
+  function packDoAdd(){
+    var inp = $('packAddName');
+    if(!inp) return;
+    var name = String(inp.value || '').replace(/\s+/g, ' ').trim();
+    if(!name){ toast('준비물 이름을 적어 주세요'); inp.focus(); return; }
+    if(name.length > 40) name = name.slice(0, 40);
+    var items = packItems(), norm = name.replace(/\s+/g, '');
+    for(var i=0;i<items.length;i++){
+      if(items[i].w === packAddWho && items[i].t.replace(/\s+/g, '') === norm){
+        toast('이미 있는 항목이에요'); inp.select(); return;
+      }
+    }
+    packAdd.push({ id:'u' + Date.now().toString(36) + Math.floor(Math.random()*1296).toString(36), w:packAddWho, t:name, ts:Date.now() });
+    save('packAdd', packAdd);
+    if(packWho !== 'all' && packWho !== packAddWho){ packWho = packAddWho; save('packWho', packWho); }
+    inp.value = '';
+    renderPack();
+    toast('‘' + name + '’ 추가했어요');
+    inp.focus();
+  }
+
+  /* 되돌리기 바 (삭제·초기화 공통) */
+  function packHideUndo(){
+    clearTimeout(packUndoTimer);
+    packUndoFn = null;
+    var bar = $('packUndo');
+    if(bar) bar.classList.remove('show');
+  }
+  function packShowUndo(txt, fn){
+    var bar = $('packUndo');
+    if(!bar){ if(typeof fn === 'function') fn(); return; }
+    packUndoFn = fn;
+    $('packUndoTxt').textContent = txt;
+    bar.classList.add('show');
+    clearTimeout(packUndoTimer);
+    packUndoTimer = setTimeout(packHideUndo, 5000);
+  }
+
+  function packRemove(id){
+    var items = packItems(), it = null, i;
+    for(i=0;i<items.length;i++){ if(items[i].id === id){ it = items[i]; break; } }
+    if(!it) return;
+    var was = !!packState[id], addIdx = -1;
+    if(it.mine){
+      for(i=0;i<packAdd.length;i++){ if(packAdd[i].id === id){ addIdx = i; break; } }
+      if(addIdx < 0) return;
+      packAdd.splice(addIdx, 1);
+      save('packAdd', packAdd);
+    } else {
+      packDel[id] = 1;
+      save('packDel', packDel);
+    }
+    if(was){ delete packState[id]; save('pack', packState); }
+    renderPack();
+    packShowUndo('‘' + it.t + '’ 삭제했어요', function(){
+      if(it.mine){
+        packAdd.splice(Math.min(addIdx, packAdd.length), 0, { id:it.id, w:it.w, t:it.t, ts:Date.now() });
+        save('packAdd', packAdd);
+      } else {
+        delete packDel[id];
+        save('packDel', packDel);
+      }
+      if(was){ packState[id] = true; save('pack', packState); }
+      renderPack();
+    });
   }
   function renderPack(){
-    var all = packCount('all');
+    var items = packItems();
+    var all = packCount('all', items);
     $('packDone').textContent = all.d;
     $('packTotal').textContent = all.t;
     $('packPct').textContent = all.t ? Math.round(all.d / all.t * 100) + '%' : '0%';
     $('packBar').style.width = (all.t ? (all.d / all.t * 100) : 0) + '%';
-    packSetCount('pwB', packCount('b'));
-    packSetCount('pwJm', packCount('jm'));
-    packSetCount('pwSy', packCount('sy'));
+    packSetCount('pwB', packCount('b', items));
+    packSetCount('pwJm', packCount('jm', items));
+    packSetCount('pwSy', packCount('sy', items));
 
     /* 필터 칩 — 전체 / 공통 / 정민 / 은식 */
     var fdefs = [['all','전체'],['b','공통'],['jm','정민'],['sy','은식']];
     var ch = '';
     for(var i=0;i<fdefs.length;i++){
-      var cd = packCount(fdefs[i][0]);
+      var cd = packCount(fdefs[i][0], items);
       ch += '<button type="button" class="fchip' + (packWho===fdefs[i][0]?' on':'') + '" data-packwho="' + fdefs[i][0] + '" aria-pressed="' + (packWho===fdefs[i][0]?'true':'false') + '">' +
         fdefs[i][1] + '<span class="cnt">' + cd.d + '/' + cd.t + '</span></button>';
     }
@@ -2059,13 +2240,11 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     $('packOnly').classList.toggle('on', !!packLeft);
     $('packOnly').setAttribute('aria-pressed', packLeft ? 'true' : 'false');
 
-    /* 목록 — 카테고리별 */
-    var html = '', groups = 0;
-    for(var c=0;c<PACK.length;c++){
+    function rowsFor(match){
       var rows = '', cd2 = 0, ct2 = 0;
-      for(var j=0;j<PACK_ITEMS.length;j++){
-        var it = PACK_ITEMS[j];
-        if(it.c !== c) continue;
+      for(var j=0;j<items.length;j++){
+        var it = items[j];
+        if(!match(it)) continue;
         if(packWho !== 'all' && it.w !== packWho) continue;
         ct2++;
         var on = !!packState[it.id];
@@ -2073,15 +2252,28 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
         if(packLeft && on) continue;
         rows += packRow(it, on);
       }
-      if(!rows) continue;
+      return { rows:rows, d:cd2, t:ct2 };
+    }
+
+    /* 목록 — 직접 추가한 항목 먼저, 그 아래 카테고리별 */
+    var html = '', groups = 0, g;
+    g = rowsFor(function(it){ return !!it.mine; });
+    if(g.rows){
       groups++;
-      html += '<h3 class="grp">' + PACK[c].e + ' ' + esc(PACK[c].t) + ' <span>' + cd2 + ' / ' + ct2 + '</span></h3>' +
-        '<div class="stack">' + rows + '</div>';
+      html += '<h3 class="grp">✍️ 내가 추가 <span>' + g.d + ' / ' + g.t + '</span></h3>' +
+        '<div class="stack">' + g.rows + '</div>';
+    }
+    for(var c=0;c<PACK.length;c++){
+      g = rowsFor(function(it){ return !it.mine && it.c === c; });
+      if(!g.rows) continue;
+      groups++;
+      html += '<h3 class="grp">' + PACK[c].e + ' ' + esc(PACK[c].t) + ' <span>' + g.d + ' / ' + g.t + '</span></h3>' +
+        '<div class="stack">' + g.rows + '</div>';
     }
     if(!groups){
       html = '<div class="packempty"><div class="em">🎉</div><div class="t">' +
         (packLeft ? '다 챙겼어요' : '항목이 없어요') + '</div><div class="s">' +
-        (packLeft ? '미완료만 보기를 끄면 전체 목록을 볼 수 있어요.' : '필터를 전체로 바꿔 보세요.') + '</div></div>';
+        (packLeft ? '미완료만 보기를 끄면 전체 목록을 볼 수 있어요.' : '필터를 전체로 바꾸거나 준비물을 추가해 보세요.') + '</div></div>';
     }
     $('packBody').innerHTML = html;
 
@@ -2106,7 +2298,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
   /* ---------------- events ---------------- */
   document.addEventListener('click', function(ev){
     var t = ev.target;
-    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-mart],[data-pack],[data-packwho],[data-packleft],[data-packreset],[data-add],[data-reset],[data-done],[data-menu],[data-fxquick],[data-unitadd],[data-seg],[data-lfilter],[data-dir],[data-expsheet],[data-csheet],[data-exunit]') : null;
+    var el = (t && t.closest) ? t.closest('[data-tab],[data-day],[data-copy],[data-sheet],[data-close],[data-mart],[data-pack],[data-packwho],[data-packleft],[data-packreset],[data-packdel],[data-addwho],[data-add],[data-reset],[data-done],[data-menu],[data-fxquick],[data-unitadd],[data-seg],[data-lfilter],[data-dir],[data-expsheet],[data-csheet],[data-exunit]') : null;
     if(!el) return;
 
     if(el.hasAttribute('data-close')){
@@ -2179,6 +2371,11 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
       renderMart();
       return;
     }
+    if(el.hasAttribute('data-packdel')){
+      ev.preventDefault();
+      packRemove(el.getAttribute('data-packdel'));
+      return;
+    }
     if(el.hasAttribute('data-pack')){
       var pk = el.getAttribute('data-pack');
       packState[pk] = !packState[pk];
@@ -2203,7 +2400,7 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
     if(el.hasAttribute('data-packreset')){
       if(!el.classList.contains('arm')){
         el.classList.add('arm');
-        el.textContent = '한 번 더 누르면 초기화';
+        el.textContent = '한 번 더 누르면 처음으로';
         clearTimeout(packArmTimer);
         packArmTimer = setTimeout(function(){
           el.classList.remove('arm');
@@ -2212,12 +2409,24 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
         return;
       }
       clearTimeout(packArmTimer);
-      packState = {};
-      save('pack', packState);
       el.classList.remove('arm');
       el.textContent = '모두 초기화';
+      var snap = { pack:packState, add:packAdd, del:packDel };
+      packState = {}; save('pack', packState);
+      packAdd = []; save('packAdd', packAdd);
+      packDel = {}; save('packDel', packDel);
       renderPack();
-      toast('체크를 모두 지웠어요');
+      packShowUndo('처음 상태로 되돌렸어요', function(){
+        packState = snap.pack; save('pack', packState);
+        packAdd = snap.add; save('packAdd', packAdd);
+        packDel = snap.del; save('packDel', packDel);
+        renderPack();
+      });
+      return;
+    }
+    if(el.hasAttribute('data-addwho')){
+      packAddWho = el.getAttribute('data-addwho');
+      packTargetUI();
       return;
     }
     if(el.hasAttribute('data-add')){
@@ -2278,6 +2487,19 @@ select.daysel{width:100%;height:42px;border:0;background:var(--bg);border-radius
 
     if(el.id === 'addAmt'){ updateAddHint(); return; }
     if(el.id === 'fxInput'){ padInput(el); return; }
+  });
+
+  /* 준비물 추가 폼 · 되돌리기 */
+  if($('packAddOpen')) $('packAddOpen').addEventListener('click', function(){ packOpenAdd(true); });
+  if($('packAddClose')) $('packAddClose').addEventListener('click', function(){ packOpenAdd(false); });
+  if($('packAddBtn')) $('packAddBtn').addEventListener('click', packDoAdd);
+  if($('packAddName')) $('packAddName').addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter'){ ev.preventDefault(); packDoAdd(); }
+  });
+  if($('packUndoBtn')) $('packUndoBtn').addEventListener('click', function(){
+    var fn = packUndoFn;
+    packHideUndo();
+    if(fn){ fn(); toast('되돌렸어요'); }
   });
 
   /* calculator -> ledger */
