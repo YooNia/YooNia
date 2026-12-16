@@ -848,12 +848,29 @@
   var body = document.body,
       intro = document.getElementById('intro'),
       btn = document.getElementById('openBtn'),
-      opened = false;
+      opened = false,
+      KEY = 'hw-opened';
+
+  function remember(){
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function already(){
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  /* 카톡 인앱에서 새로고침·복귀해도 카드부터 (한 번 연 사람은 다시 잠기지 않음) */
+  if (already() || location.hash === '#card') {
+    opened = true;
+    body.classList.add('opened');
+    intro.classList.add('done');
+    body.classList.remove('locked');
+    remember();
+  }
 
   function open(){
     if (opened) return;
     opened = true;
     body.classList.add('opened');
+    remember();
     setTimeout(function(){
       intro.classList.add('done');
       body.classList.remove('locked');
@@ -865,7 +882,6 @@
   intro.addEventListener('keydown', function(e){
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
   });
-  if (location.hash === '#card') open();
 })();
 </script>
 </body>
